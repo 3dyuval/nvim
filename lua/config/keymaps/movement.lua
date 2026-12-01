@@ -118,5 +118,9 @@ local function _20_()
   return require("workspace.mcp-virtual-text").prev()
 end
 lset("n", "[i", _20_, { desc = "Prev MCP virtual text" })
+local function _21_()
+  return require("workspace.mcp-virtual-text").qf()
+end
+lset("n", "<leader>iv", _21_, { desc = "Inspect: MCP virtual text (quickfix)" })
 lset("n", "<C-S-A>", "<C-e>", { desc = "Scroll line down" })
 return lset("n", "<C-S-E>", "<C-y>", { desc = "Scroll line up" })

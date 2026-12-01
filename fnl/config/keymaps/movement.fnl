@@ -112,6 +112,9 @@
       {:desc "Next MCP virtual text"})
 (lset :n "[i" (fn [] ((. (require :workspace.mcp-virtual-text) :prev)))
       {:desc "Prev MCP virtual text"})
+;; cross-buffer: list all mcp virtual-text marks in the quickfix list
+(lset :n :<leader>iv (fn [] ((. (require :workspace.mcp-virtual-text) :qf)))
+      {:desc "Inspect: MCP virtual text (quickfix)"})
 
 ;; scroll one line (HAEI vertical: a=down, e=up).
 ;; explicit, else <C-S-A/E> fall through to native scroll on unmapped key.

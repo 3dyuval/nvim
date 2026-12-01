@@ -23,6 +23,7 @@
     rows))
 
 (fn jump [dir]
+  "In-buffer hop to the next/prev mark row, wrapping at the ends."
   (let [rows (mark-rows)]
     (when (> (length rows) 0)
       (let [cur (- (vim.fn.line ".") 1)]
@@ -34,10 +35,44 @@
             (each [_ r (ipairs rows)]
               (when (< r cur)
                 (set target r))))
-        (when target
-          (vim.api.nvim_win_set_cursor 0 [(+ target 1) 0]))))))
+        ;; wrap: next past the last mark -> first; prev before the first -> last
+        (when (= target nil)
+          (set target (if (= dir :next) (. rows 1) (. rows (length rows)))))
+        (vim.api.nvim_win_set_cursor 0 [(+ target 1) 0])))))
+
+(fn all-mark-items []
+  "Quickfix items for every mcp_virtual_text extmark across all loaded, named
+  buffers — column-accurate, with the annotation text as the entry message."
+  (let [ns (vim.api.nvim_create_namespace :mcp_virtual_text)
+        items []]
+    (each [_ buf (ipairs (vim.api.nvim_list_bufs))]
+      (when (and (vim.api.nvim_buf_is_loaded buf)
+                 (not= (vim.api.nvim_buf_get_name buf) ""))
+        (let [marks (vim.api.nvim_buf_get_extmarks buf ns 0 -1 {:details true})]
+          (each [_ m (ipairs marks)]
+            (let [row (. m 2)
+                  col (. m 3)
+                  details (. m 4)
+                  vt (and details details.virt_text)
+                  text (if (and vt (. vt 1)) (. (. vt 1) 1) "mcp virtual text")]
+              (table.insert items
+                {:bufnr buf
+                 :lnum (+ row 1)
+                 :col (+ col 1)
+                 :text text}))))))
+    items))
 
 (fn M.next [] (jump :next))
 (fn M.prev [] (jump :prev))
+
+(fn M.qf []
+  "Populate the quickfix list with all mcp virtual-text marks (cross-buffer)
+  and open it. Then ]q / [q / :cnext navigate them natively."
+  (let [items (all-mark-items)]
+    (if (= (length items) 0)
+        (vim.notify "No MCP virtual text marks" vim.log.levels.INFO)
+        (do
+          (vim.fn.setqflist [] " " {:title "MCP virtual text" :items items})
+          (vim.cmd "copen")))))
 
 M
