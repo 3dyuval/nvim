@@ -159,12 +159,6 @@ map({
 -- (gD/gR dropped — deprecated to native grt/grr in lsp/setup.fnl)
 
 map({
-  ["<leader>sr"] = {
-    function()
-      Snacks.picker.recent()
-    end,
-    desc = "Recent files",
-  },
   [ctrl] = {
     w = {
       function()

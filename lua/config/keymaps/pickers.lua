@@ -17,10 +17,18 @@ local function _4_()
 end
 lset("n", "<leader>rp", _4_, { desc = "Run package.json script -> quickfix" })
 local function _5_()
+  return Snacks.picker.recent()
+end
+lset("n", "<leader><leader>", _5_, { desc = "Recent files" })
+local function _6_()
   return Snacks.picker.pickers()
 end
-lset("n", "<leader><leader>", _5_, { desc = "Pickers (picker of pickers)" })
-local function _6_()
+lset("n", "<leader>ss", _6_, { desc = "Pickers (all snacks pickers)" })
+local function _7_()
+  return Snacks.picker.resume()
+end
+lset("n", "<leader>sr", _7_, { desc = "Resume last picker" })
+local function _8_()
   return Snacks.picker.git_files()
 end
-return lset("n", "<leader>fg", _6_, { desc = "Find git files" })
+return lset("n", "<leader>fg", _8_, { desc = "Find git files" })

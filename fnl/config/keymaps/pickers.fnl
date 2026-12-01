@@ -17,8 +17,16 @@
       {:desc "Run package.json script -> quickfix"})
 
 (lset :n :<leader><leader>
+      (fn [] (Snacks.picker.recent))
+      {:desc "Recent files"})
+
+(lset :n :<leader>ss
       (fn [] (Snacks.picker.pickers))
-      {:desc "Pickers (picker of pickers)"})
+      {:desc "Pickers (all snacks pickers)"})
+
+(lset :n :<leader>sr
+      (fn [] (Snacks.picker.resume))
+      {:desc "Resume last picker"})
 
 (lset :n :<leader>fg
       (fn [] (Snacks.picker.git_files))
