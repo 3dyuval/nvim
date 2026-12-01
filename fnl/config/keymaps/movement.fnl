@@ -112,7 +112,7 @@
       {:desc "Next MCP virtual text"})
 (lset :n "[i" (fn [] ((. (require :workspace.mcp-virtual-text) :prev)))
       {:desc "Prev MCP virtual text"})
-;; <leader>iv (cross-buffer quickfix list) lives in the inspect group
+;; <leader>ii (cross-buffer quickfix list) lives in the inspect group
 ;; (config/keymaps/inspect.fnl) with the other <leader>i* inspect keys.
 
 ;; quickfix list next/prev (alternative to ]q/[q), error-safe at the ends.

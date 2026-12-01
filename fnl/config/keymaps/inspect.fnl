@@ -15,7 +15,7 @@
    :t {:cmd (fn []
               (vim.treesitter.inspect_tree)
               (vim.api.nvim_input "I"))               :desc "Inspect Tree"}
-   :v {:cmd (fn [] ((. (require :workspace.mcp-virtual-text) :qf)))
+   :i {:cmd (fn [] ((. (require :workspace.mcp-virtual-text) :qf)))
        :desc "MCP virtual text (quickfix)"}
    :a {:cmd (aerial-toggle true)  :desc "Aerial (Outline, expanded)"}
    :h {:cmd (aerial-toggle false) :desc "Aerial (Outline, collapsed)"}
