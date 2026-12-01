@@ -116,6 +116,18 @@
 (lset :n :<leader>iv (fn [] ((. (require :workspace.mcp-virtual-text) :qf)))
       {:desc "Inspect: MCP virtual text (quickfix)"})
 
+;; quickfix list next/prev (alternative to ]q/[q), error-safe at the ends.
+(lset :n "]l"
+      (fn []
+        (let [(ok err) (pcall vim.cmd.cnext)]
+          (when (not ok) (vim.notify err vim.log.levels.ERROR))))
+      {:desc "Next quickfix item"})
+(lset :n "[l"
+      (fn []
+        (let [(ok err) (pcall vim.cmd.cprev)]
+          (when (not ok) (vim.notify err vim.log.levels.ERROR))))
+      {:desc "Prev quickfix item"})
+
 ;; scroll one line (HAEI vertical: a=down, e=up).
 ;; explicit, else <C-S-A/E> fall through to native scroll on unmapped key.
 (lset :n :<C-S-A> "<C-e>" {:desc "Scroll line down"})
