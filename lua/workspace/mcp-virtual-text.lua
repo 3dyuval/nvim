@@ -50,6 +50,22 @@ local function jump(dir)
     return nil
   end
 end
+local function chunks__3etext(chunks)
+  local parts = {}
+  for _, c in ipairs(chunks) do
+    table.insert(parts, c[1])
+  end
+  return table.concat(parts)
+end
+local function mark_text(details)
+  if details.virt_text and details.virt_text[1] then
+    return chunks__3etext(details.virt_text)
+  elseif details.virt_lines and details.virt_lines[1] then
+    return chunks__3etext(details.virt_lines[1])
+  else
+    return "mcp virtual text"
+  end
+end
 local function all_mark_items()
   local ns = vim.api.nvim_create_namespace("mcp_virtual_text")
   local items = {}
@@ -57,17 +73,7 @@ local function all_mark_items()
     if vim.api.nvim_buf_is_loaded(buf) and (vim.api.nvim_buf_get_name(buf) ~= "") then
       local marks = vim.api.nvim_buf_get_extmarks(buf, ns, 0, -1, { details = true })
       for _0, m in ipairs(marks) do
-        local row = m[2]
-        local col = m[3]
-        local details = m[4]
-        local vt = (details and details.virt_text)
-        local text
-        if vt and vt[1] then
-          text = vt[1][1]
-        else
-          text = "mcp virtual text"
-        end
-        table.insert(items, { bufnr = buf, lnum = (row + 1), col = (col + 1), text = text })
+        table.insert(items, { bufnr = buf, lnum = (m[2] + 1), col = (m[3] + 1), text = mark_text(m[4]) })
       end
     else
     end

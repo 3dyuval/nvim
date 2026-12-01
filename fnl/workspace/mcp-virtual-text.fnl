@@ -40,6 +40,22 @@
           (set target (if (= dir :next) (. rows 1) (. rows (length rows)))))
         (vim.api.nvim_win_set_cursor 0 [(+ target 1) 0])))))
 
+(fn chunks->text [chunks]
+  "Join the text parts of an extmark virt_text / virt_line chunk list."
+  (let [parts []]
+    (each [_ c (ipairs chunks)]
+      (table.insert parts (. c 1)))
+    (table.concat parts)))
+
+(fn mark-text [details]
+  "Annotation text for a mark, whether stored as inline virt_text or as a
+  virt_lines block below the line."
+  (if (and details.virt_text (. details.virt_text 1))
+      (chunks->text details.virt_text)
+      (and details.virt_lines (. details.virt_lines 1))
+      (chunks->text (. details.virt_lines 1))
+      "mcp virtual text"))
+
 (fn all-mark-items []
   "Quickfix items for every mcp_virtual_text extmark across all loaded, named
   buffers — column-accurate, with the annotation text as the entry message."
@@ -50,16 +66,11 @@
                  (not= (vim.api.nvim_buf_get_name buf) ""))
         (let [marks (vim.api.nvim_buf_get_extmarks buf ns 0 -1 {:details true})]
           (each [_ m (ipairs marks)]
-            (let [row (. m 2)
-                  col (. m 3)
-                  details (. m 4)
-                  vt (and details details.virt_text)
-                  text (if (and vt (. vt 1)) (. (. vt 1) 1) "mcp virtual text")]
-              (table.insert items
-                {:bufnr buf
-                 :lnum (+ row 1)
-                 :col (+ col 1)
-                 :text text}))))))
+            (table.insert items
+              {:bufnr buf
+               :lnum (+ (. m 2) 1)
+               :col (+ (. m 3) 1)
+               :text (mark-text (. m 4))})))))
     items))
 
 (fn M.next [] (jump :next))
