@@ -8,13 +8,15 @@
       (aerial.toggle)
       (if expand? (aerial.tree_open_all) (aerial.tree_close_all)))))
 
-(register "<leader>a"
+(register "<leader>i"
   {:group "Inspect"
    :o {:cmd (fn [] ((. (require :textobject-hud) :open))) :desc "Textobject HUD"}
    :p {:cmd vim.show_pos                                  :desc "Inspect Pos"}
    :t {:cmd (fn []
               (vim.treesitter.inspect_tree)
               (vim.api.nvim_input "I"))               :desc "Inspect Tree"}
+   :v {:cmd (fn [] ((. (require :workspace.mcp-virtual-text) :qf)))
+       :desc "MCP virtual text (quickfix)"}
    :a {:cmd (aerial-toggle true)  :desc "Aerial (Outline, expanded)"}
    :h {:cmd (aerial-toggle false) :desc "Aerial (Outline, collapsed)"}
    :f {:cmd "<Cmd>AerialFocus<CR>" :desc "Aerial (Focus)"}

@@ -119,10 +119,6 @@ local function _20_()
 end
 lset("n", "[i", _20_, { desc = "Prev MCP virtual text" })
 local function _21_()
-  return require("workspace.mcp-virtual-text").qf()
-end
-lset("n", "<leader>iv", _21_, { desc = "Inspect: MCP virtual text (quickfix)" })
-local function _22_()
   local ok, err = pcall(vim.cmd.cnext)
   if not ok then
     return vim.notify(err, vim.log.levels.ERROR)
@@ -130,8 +126,8 @@ local function _22_()
     return nil
   end
 end
-lset("n", "]l", _22_, { desc = "Next quickfix item" })
-local function _24_()
+lset("n", "]l", _21_, { desc = "Next quickfix item" })
+local function _23_()
   local ok, err = pcall(vim.cmd.cprev)
   if not ok then
     return vim.notify(err, vim.log.levels.ERROR)
@@ -139,6 +135,6 @@ local function _24_()
     return nil
   end
 end
-lset("n", "[l", _24_, { desc = "Prev quickfix item" })
+lset("n", "[l", _23_, { desc = "Prev quickfix item" })
 lset("n", "<C-S-A>", "<C-e>", { desc = "Scroll line down" })
 return lset("n", "<C-S-E>", "<C-y>", { desc = "Scroll line up" })
