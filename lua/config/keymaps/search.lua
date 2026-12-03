@@ -1,13 +1,16 @@
 -- [nfnl] fnl/config/keymaps/search.fnl
 local lset = vim.keymap.set
 local _local_1_ = require("config.keymaps.register")
-local register_very_lazy = _local_1_["register-very-lazy"]
 local del_very_lazy = _local_1_["del-very-lazy"]
 del_very_lazy("n", { "<leader>fE" })
 local function _2_()
-  return Snacks.explorer()
+  return require("utils.picker-extensions").open_explorer({
+    layout = { preset = "sidebar" },
+    focus = "list",
+    auto_close = false,
+  })
 end
-register_very_lazy("<leader>s", { E = { cmd = _2_, desc = "Explorer Snacks (cwd)" } })
+lset("n", "<leader>sE", _2_, { desc = "Explorer (persistent, no auto-close)" })
 local function _3_()
   local grug_far = require("grug-far")
   local entry = grug_far.get_last_history_entry()

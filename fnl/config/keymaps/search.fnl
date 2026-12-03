@@ -1,9 +1,12 @@
 (local lset vim.keymap.set)
-(local {: register-very-lazy : del-very-lazy} (require :config.keymaps.register))
+(local {: del-very-lazy} (require :config.keymaps.register))
 
 (del-very-lazy :n [:<leader>fE])
-(register-very-lazy "<leader>s"
-  {:E {:cmd (fn [] (Snacks.explorer)) :desc "Explorer Snacks (cwd)"}})
+(lset :n :<leader>sE
+      (fn []
+        ((. (require :utils.picker-extensions) :open_explorer)
+         {:layout {:preset :sidebar} :focus :list :auto_close false}))
+      {:desc "Explorer (persistent, no auto-close)"})
 
 (lset :n :<leader>rg
       (fn []
