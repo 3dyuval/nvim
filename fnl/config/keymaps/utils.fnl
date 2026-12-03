@@ -28,6 +28,19 @@
 (lset :n :<leader>gs ":Gitsigns stage_hunk<CR>"
       {:desc "Stage hunk (Gitsigns)"})
 
+(fn reset-hunk-head [range?]
+  (let [gs (require :gitsigns)
+        rng (when range? [(vim.fn.line ".") (vim.fn.line "v")])]
+    (gs.change_base "HEAD" false
+      (fn []
+        (gs.reset_hunk rng nil
+          (fn [] (gs.change_base nil false)))))))
+
+(lset :n :<leader>gx (fn [] (reset-hunk-head false))
+      {:desc "Reset hunk (incl. staged)"})
+(lset :x :<leader>gx (fn [] (reset-hunk-head true))
+      {:desc "Reset hunk (incl. staged)"})
+
 (lset :n :<leader>gh (fn [] (vim.cmd "DiffviewFileHistory ."))
       {:desc "Diffview repo log"})
 (lset :n :P (fn [] ((. (require :hover) :open)))

@@ -116,7 +116,6 @@ map({
     f = { cmd = "DiffviewFileHistory", desc = "File history" },
     F = { cmd = "DiffviewFileHistory % --base=LOCAL", exec = false, desc = "File history (working tree on right)" },
     s = { cmd = "DiffviewFileHistory -g --range=stash", desc = "Diff view stash" },
-    x = { [mode] = { "n", "x" }, cmd = "Gitsigns reset_hunk", desc = "Reset Hunk" },
 
     z = { git.lazygit_root, desc = "Lazygit (Root Dir)" },
     Z = { git.lazygit_cwd, desc = "Lazygit (cwd)" },

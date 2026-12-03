@@ -17,15 +17,39 @@ local function _3_()
 end
 lset("n", "<leader>gl", _3_, { desc = "Neogit log" })
 lset("n", "<leader>gs", ":Gitsigns stage_hunk<CR>", { desc = "Stage hunk (Gitsigns)" })
-local function _4_()
+local function reset_hunk_head(range_3f)
+  local gs = require("gitsigns")
+  local rng
+  if range_3f then
+    rng = { vim.fn.line("."), vim.fn.line("v") }
+  else
+    rng = nil
+  end
+  local function _5_()
+    local function _6_()
+      return gs.change_base(nil, false)
+    end
+    return gs.reset_hunk(rng, nil, _6_)
+  end
+  return gs.change_base("HEAD", false, _5_)
+end
+local function _7_()
+  return reset_hunk_head(false)
+end
+lset("n", "<leader>gx", _7_, { desc = "Reset hunk (incl. staged)" })
+local function _8_()
+  return reset_hunk_head(true)
+end
+lset("x", "<leader>gx", _8_, { desc = "Reset hunk (incl. staged)" })
+local function _9_()
   return vim.cmd("DiffviewFileHistory .")
 end
-lset("n", "<leader>gh", _4_, { desc = "Diffview repo log" })
-local function _5_()
+lset("n", "<leader>gh", _9_, { desc = "Diffview repo log" })
+local function _10_()
   return require("hover").open()
 end
-lset("n", "P", _5_, { desc = "Hover" })
-local function _6_()
+lset("n", "P", _10_, { desc = "Hover" })
+local function _11_()
   return require("conform").format({ lsp_format = "fallback" })
 end
-return lset({ "n", "x" }, "<leader>cf", _6_, { desc = "Format" })
+return lset({ "n", "x" }, "<leader>cf", _11_, { desc = "Format" })
