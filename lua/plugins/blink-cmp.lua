@@ -20,6 +20,7 @@ return {
       "becknik/blink-cmp-luasnip-choice",
       "archie-judd/blink-cmp-words",
       { "saghen/blink.compat", version = "*", opts = {} },
+      "L3MON4D3/LuaSnip",
     },
     opts = {
       snippets = { preset = "luasnip" },

@@ -7,7 +7,8 @@
   :dependencies ["ribru17/blink-cmp-spell"
                  "becknik/blink-cmp-luasnip-choice"
                  "archie-judd/blink-cmp-words"
-                 {1 "saghen/blink.compat" :version "*" :opts {}}]
+                 {1 "saghen/blink.compat" :version "*" :opts {}}
+                 "L3MON4D3/LuaSnip"]
   :opts
   {:snippets {:preset :luasnip}
    :sources
