@@ -106,6 +106,7 @@ return {
         completion = { list = { selection = { preselect = true } }, menu = { auto_show = _3_ } },
       },
       completion = {
+        list = { selection = { auto_insert = false, preselect = false } },
         trigger = { show_on_insert = true, prefetch_on_insert = true, show_in_snippet = false },
         keyword = { range = "full" },
         accept = {
