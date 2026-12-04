@@ -55,7 +55,7 @@
      {:score_offset 10
       :opts {:friendly_snippets false
              :search_paths [(.. (vim.fn.stdpath :config) :/snippets)
-                            (.. (vim.fn.stdpath :data) :/lazy/friendly-snippets/snippets)]
+                            (.. (vim.fn.stdpath :data) :/lazy/friendly-snippets)]
              :filter_snippets filter-snippets}}
      :choice  {:name "LuaSnip Choice Nodes" :module :blink-cmp-luasnip-choice :opts {}}
      :lsp     {:name :lsp :enabled true :module :blink.cmp.sources.lsp :fallbacks [:buffer]}

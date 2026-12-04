@@ -83,7 +83,7 @@ return {
             opts = {
               search_paths = {
                 (vim.fn.stdpath("config") .. "/snippets"),
-                (vim.fn.stdpath("data") .. "/lazy/friendly-snippets/snippets"),
+                (vim.fn.stdpath("data") .. "/lazy/friendly-snippets"),
               },
               filter_snippets = filter_snippets,
               friendly_snippets = false,
