@@ -1,0 +1,42 @@
+{
+  "useState": {
+    "prefix": "rus",
+    "body": ["const [${1:state}, set${2:State}] = useState(${3:initialValue})"],
+    "description": "React useState hook"
+  },
+  "useEffect": {
+    "prefix": "rue",
+    "body": ["useEffect(() => {", "  $1", "}, [$2])"],
+    "description": "React useEffect hook"
+  },
+  "useEffect with cleanup": {
+    "prefix": "ruec",
+    "body": ["useEffect(() => {", "  $1", "  return () => {", "    $2", "  }", "}, [$3])"],
+    "description": "React useEffect hook with cleanup"
+  },
+  "useRef": {
+    "prefix": "rur",
+    "body": ["const ${1:ref} = useRef<${2:HTMLElement}>(${3:null})"],
+    "description": "React useRef hook"
+  },
+  "useCallback": {
+    "prefix": "rucb",
+    "body": ["const ${1:callback} = useCallback(($2) => {", "  $3", "}, [$4])"],
+    "description": "React useCallback hook"
+  },
+  "useMemo": {
+    "prefix": "rum",
+    "body": ["const ${1:value} = useMemo(() => {", "  $2", "}, [$3])"],
+    "description": "React useMemo hook"
+  },
+  "useContext": {
+    "prefix": "ruc",
+    "body": ["const ${1:value} = useContext(${2:Context})"],
+    "description": "React useContext hook"
+  },
+  "React Function Component": {
+    "prefix": "rfc",
+    "body": ["type Props = {", "  $1", "}", "", "export default function ${2:Component}({ $3 }: Props) {", "  return (", "    $0", "  )", "}"],
+    "description": "React function component with typed props"
+  }
+}

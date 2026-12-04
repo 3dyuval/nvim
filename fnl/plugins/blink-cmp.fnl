@@ -4,7 +4,7 @@
   (if (not (file:find :friendly-snippets 1 true))
       true
       (let [allowed {:typescript          [:javascript/typescript.json :javascript/tsdoc.json]
-                     :typescriptreact     [:javascript/react-ts.json :javascript/typescript.json :javascript/tsdoc.json]
+                     :typescriptreact     [:javascript/typescript.json :javascript/tsdoc.json]
                      :elixir              [:elixir.json]
                      :sh                  [:shell/shell.json]
                      :bash                [:shell/shell.json]
