@@ -59,8 +59,7 @@
 
 ;; ── open_explorer ─────────────────────────────────────────────────────────
 (fn M.open_explorer [opts]
-  (let [old-shortmess vim.o.shortmess]
-    (set vim.o.shortmess (.. vim.o.shortmess "A"))
+  (do
     (when (and opts opts.layout opts.layout.preset)
       (set explorer-layout opts.layout.preset)
       (set vim.g.explorer_layout explorer-layout))
@@ -100,8 +99,7 @@
                                                        (picker.list:view i)
                                                        (set found true))))})))))}
                    (or opts {}))]
-      (Snacks.picker.explorer config)
-      (set vim.o.shortmess old-shortmess))))
+      (Snacks.picker.explorer config))))
 
 ;; ── current item / branch name ─────────────────────────────────────────────
 (fn M.get_current_item [picker]
