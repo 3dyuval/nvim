@@ -52,7 +52,8 @@
      :AvanteInput      [:avante_commands :avante_mentions :avante_files :avante_shortcuts]}
     :providers
     {:snippets
-     {:opts {:friendly_snippets false
+     {:score_offset 10
+      :opts {:friendly_snippets false
              :search_paths [(.. (vim.fn.stdpath :config) :/snippets)
                             (.. (vim.fn.stdpath :data) :/lazy/friendly-snippets/snippets)]
              :filter_snippets filter-snippets}}
