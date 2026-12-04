@@ -1,4 +1,5 @@
 local text_filetypes = { "markdown", "text", "feature", "gitcommit" }
+local render_filetypes = vim.list_extend(vim.list_slice(text_filetypes), { "typescript", "typescriptreact" })
 
 return {
   -- markdown-preview.nvim (from LazyVim) - add keymaps
@@ -51,10 +52,10 @@ return {
   },
   {
     "MeanderingProgrammer/render-markdown.nvim",
-    ft = text_filetypes,
+    ft = render_filetypes,
     opts = {
       enabled = true,
-      -- file_types = text_filetypes,
+      file_types = render_filetypes,
       code = {
         sign = false,
         width = "block",
@@ -64,9 +65,13 @@ return {
         sign = false,
         icons = { "󰲡 ", "󰲣 ", "󰲥 ", "󰲧 ", "󰲩 ", "󰲫 " },
       },
+      overrides = {
+        filetype = {
+          typescript = { enabled = false },
+          typescriptreact = { enabled = false },
+        },
+      },
     },
-    keys = {
-      { "<leader>uM", ":RenderMarkdown toggle<cr>", ft = text_filetypes, desc = "Toggle render markdown" },
-    },
+    keys = {},
   },
 }

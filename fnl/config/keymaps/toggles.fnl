@@ -12,6 +12,9 @@
 (lset :n :<leader>ul (fn [] ((. (require :lensline) :toggle_view)))
       {:desc "Toggle lensline"})
 
+(lset :n :<leader>ur (fn [] ((. (require :render-markdown) :buf_toggle)))
+      {:desc "Toggle render markdown (buffer)"})
+
 (lset :n :<leader>um ":Neominimap Toggle<CR>"
       {:desc "Toggle minimap"})
 

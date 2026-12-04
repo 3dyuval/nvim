@@ -17,20 +17,24 @@ local function _2_()
   return require("lensline").toggle_view()
 end
 lset("n", "<leader>ul", _2_, { desc = "Toggle lensline" })
-lset("n", "<leader>um", ":Neominimap Toggle<CR>", { desc = "Toggle minimap" })
 local function _3_()
+  return require("render-markdown").buf_toggle()
+end
+lset("n", "<leader>ur", _3_, { desc = "Toggle render markdown (buffer)" })
+lset("n", "<leader>um", ":Neominimap Toggle<CR>", { desc = "Toggle minimap" })
+local function _4_()
   return require("snacks").notifier.hide()
 end
 register(
   "<leader>un",
   {
     group = "Notifications",
-    n = { cmd = _3_, desc = "Dismiss All Notifications" },
+    n = { cmd = _4_, desc = "Dismiss All Notifications" },
     a = { cmd = ":NoiceAll<CR>", desc = "Show all notifications" },
     l = { cmd = ":NoiceLast<CR>", desc = "Show last notification" },
   }
 )
-local function _4_()
+local function _5_()
   local messages = require("noice.message.manager").get({}, { history = true, sort = true })
   local last = messages[#messages]
   if last then
@@ -40,4 +44,4 @@ local function _4_()
     return nil
   end
 end
-return lset("n", "<leader>unp", _4_, { desc = "Copy last notification to clipboard" })
+return lset("n", "<leader>unp", _5_, { desc = "Copy last notification to clipboard" })
