@@ -79,7 +79,7 @@
     :completion {:list {:selection {:preselect true}}
                  :menu {:auto_show (fn [] (= (vim.fn.getcmdtype) ":"))}}}
    :completion
-   {:trigger {:show_on_insert true :prefetch_on_insert true}
+   {:trigger {:show_on_insert true :prefetch_on_insert true :show_in_snippet false}
     :keyword {:range :full}
     :accept
     {:auto_brackets
