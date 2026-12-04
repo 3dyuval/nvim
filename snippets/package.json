@@ -16,6 +16,10 @@
       {
         "language": "gitcommit",
         "path": "./gitcommit.json"
+      },
+      {
+        "language": "typescriptreact",
+        "path": "./typescriptreact.json"
       }
     ]
   }
