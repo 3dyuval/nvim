@@ -1,24 +1,5 @@
 (local js-ft [:typescriptreact :javascriptreact :typescript :javascript])
 
-(fn filter-snippets [filetype file]
-  (if (not (file:find :friendly-snippets 1 true))
-      true
-      (let [allowed {:typescript          [:javascript/typescript.json :javascript/tsdoc.json]
-                     :typescriptreact     [:javascript/typescript.json :javascript/tsdoc.json]
-                     :elixir              [:elixir.json]
-                     :sh                  [:shell/shell.json]
-                     :bash                [:shell/shell.json]
-                     :zsh                 [:shell/shell.json]
-                     :fennel              [:fennel.json]
-                     :lua                 [:lua/lua.json :lua/luadoc.json]}
-            files (. allowed filetype)]
-        (if (not files)
-            false
-            (do (var found false)
-                (each [_ f (ipairs files) :until found]
-                  (when (file:find f 1 true) (set found true)))
-                found)))))
-
 [{1 "rafamadriz/friendly-snippets" :lazy true}
 
  {1 "saghen/blink.cmp"
@@ -28,7 +9,8 @@
                  "archie-judd/blink-cmp-words"
                  {1 "saghen/blink.compat" :version "*" :opts {}}]
   :opts
-  {:sources
+  {:snippets {:preset :luasnip}
+   :sources
    {:per_filetype
     {:sql              [:dadbod :buffer]
      :markdown         [:lsp :buffer :spell :thesaurus]
@@ -52,11 +34,7 @@
      :AvanteInput      [:avante_commands :avante_mentions :avante_files :avante_shortcuts]}
     :providers
     {:snippets
-     {:score_offset 10
-      :opts {:friendly_snippets false
-             :search_paths [(.. (vim.fn.stdpath :config) :/snippets)
-                            (.. (vim.fn.stdpath :data) :/lazy/friendly-snippets)]
-             :filter_snippets filter-snippets}}
+     {:score_offset 10}
      :choice  {:name "LuaSnip Choice Nodes" :module :blink-cmp-luasnip-choice :opts {}}
      :lsp     {:name :lsp :enabled true :module :blink.cmp.sources.lsp :fallbacks [:buffer]}
      :dadbod  {:name :Dadbod :module :vim_dadbod_completion.blink}

@@ -1,45 +1,13 @@
 -- [nfnl] fnl/plugins/blink-cmp.fnl
 local js_ft = { "typescriptreact", "javascriptreact", "typescript", "javascript" }
-local function filter_snippets(filetype, file)
-  if not file:find("friendly-snippets", 1, true) then
-    return true
-  else
-    local allowed = {
-      typescript = { "javascript/typescript.json", "javascript/tsdoc.json" },
-      typescriptreact = { "javascript/typescript.json", "javascript/tsdoc.json" },
-      elixir = { "elixir.json" },
-      sh = { "shell/shell.json" },
-      bash = { "shell/shell.json" },
-      zsh = { "shell/shell.json" },
-      fennel = { "fennel.json" },
-      lua = { "lua/lua.json", "lua/luadoc.json" },
-    }
-    local files = allowed[filetype]
-    if not files then
-      return false
-    else
-      local found = false
-      for _, f in ipairs(files) do
-        if found then
-          break
-        end
-        if file:find(f, 1, true) then
-          found = true
-        else
-        end
-      end
-      return found
-    end
-  end
-end
-local function _4_()
+local function _1_()
   if vim.fn.getcmdtype() == ":" then
     return { "cmdline" }
   else
     return {}
   end
 end
-local function _6_()
+local function _3_()
   return (vim.fn.getcmdtype() == ":")
 end
 return {
@@ -54,6 +22,7 @@ return {
       { "saghen/blink.compat", version = "*", opts = {} },
     },
     opts = {
+      snippets = { preset = "luasnip" },
       sources = {
         per_filetype = {
           sql = { "dadbod", "buffer" },
@@ -78,17 +47,7 @@ return {
           AvanteInput = { "avante_commands", "avante_mentions", "avante_files", "avante_shortcuts" },
         },
         providers = {
-          snippets = {
-            score_offset = 10,
-            opts = {
-              search_paths = {
-                (vim.fn.stdpath("config") .. "/snippets"),
-                (vim.fn.stdpath("data") .. "/lazy/friendly-snippets"),
-              },
-              filter_snippets = filter_snippets,
-              friendly_snippets = false,
-            },
-          },
+          snippets = { score_offset = 10 },
           choice = { name = "LuaSnip Choice Nodes", module = "blink-cmp-luasnip-choice", opts = {} },
           lsp = { name = "lsp", enabled = true, module = "blink.cmp.sources.lsp", fallbacks = { "buffer" } },
           dadbod = { name = "Dadbod", module = "vim_dadbod_completion.blink" },
@@ -133,7 +92,7 @@ return {
       },
       cmdline = {
         enabled = true,
-        sources = _4_,
+        sources = _1_,
         keymap = {
           preset = "none",
           ["<Up>"] = { "select_prev", "fallback" },
@@ -143,7 +102,7 @@ return {
           ["<C-p>"] = { "select_prev", "fallback" },
           ["<C-n>"] = { "select_next", "fallback" },
         },
-        completion = { list = { selection = { preselect = true } }, menu = { auto_show = _6_ } },
+        completion = { list = { selection = { preselect = true } }, menu = { auto_show = _3_ } },
       },
       completion = {
         trigger = { show_on_insert = true, prefetch_on_insert = true },
