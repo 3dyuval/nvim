@@ -1,5 +1,5 @@
 local text_filetypes = { "markdown", "text", "feature", "gitcommit" }
-local render_filetypes = vim.list_extend(vim.list_slice(text_filetypes), { "typescript", "typescriptreact" })
+local render_filetypes = vim.list_extend(vim.list_slice(text_filetypes), { "typescript", "typescriptreact", "vue" })
 
 return {
   -- markdown-preview.nvim (from LazyVim) - add keymaps
@@ -69,6 +69,7 @@ return {
         filetype = {
           typescript = { enabled = false },
           typescriptreact = { enabled = false },
+          vue = { enabled = false },
         },
       },
     },
