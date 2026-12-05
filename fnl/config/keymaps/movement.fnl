@@ -84,6 +84,12 @@
 (lset [ :n :o :x ] "k" :t {:desc "Till before"} )
 (lset [ :n :o :x ] "K" :T {:desc "Till before backward"} )
 
+;; SPEC.md Layer 2 G1 — word motions are native w/b, pinned here so the
+;; retired keymaps.lua no longer owns them. B = prev WORD.
+(lset [ :n :o :x ] :w :w {:desc "Word forward" :noremap true})
+(lset [ :n :o :x ] :b :b {:desc "Word back" :noremap true})
+(lset [ :n :o :x ] :B :B {:desc "WORD back" :noremap true})
+
 ;; buffer paging, wraps at ends.
 (lset :n :<C-k> "<cmd>bprevious<cr>" {:desc "Previous buffer"})
 (lset :n :<C-y> "<cmd>bnext<cr>" {:desc "Next buffer"})

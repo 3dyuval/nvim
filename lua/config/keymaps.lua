@@ -432,17 +432,8 @@ kmu.safe_del({ "n", "x" }, "s")
 vim.keymap.set({ "n" }, "j", "o", { desc = "Open line below" })
 vim.keymap.set({ "n" }, "J", "O", { desc = "Open line above" })
 
-vim.keymap.set({ "n" }, "b", "r", { desc = "Replace single char" })
-vim.keymap.set({ "n" }, "B", "R", { desc = "Replace mode" })
-
-vim.keymap.set({ "v" }, "B", "r", { desc = "Replace selected text" })
-
 vim.keymap.set({ "n" }, "o", "<C-o>", { desc = "Jumplist backward" })
 vim.keymap.set({ "n" }, "O", "<C-i>", { desc = "Jumplist forward" })
-
-vim.keymap.set({ "n", "o", "x" }, "l", "b", { desc = "Word back" })
-vim.keymap.set({ "n", "o", "x" }, "L", "B", { desc = "WORD back" })
-vim.keymap.set({ "n", "o", "x" }, "D", "W", { desc = "WORD forward" })
 
 vim.keymap.set({ "n" }, "'", "gv", { desc = "Repeat last visual selection" })
 vim.keymap.set({ "n", "o", "x" }, "%", "%", { desc = "Jump to matching bracket" })

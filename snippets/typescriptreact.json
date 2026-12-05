@@ -1,7 +1,7 @@
 {
   "useState": {
     "prefix": "rus",
-    "body": ["const [${1:state}, set${2:State}] = useState(${3:initialValue})"],
+    "body": ["const [${1:state}, set${1/(.*)/${1:/capitalize}/}] = useState(${2:initialValue})"],
     "description": "React useState hook"
   },
   "useEffect": {
