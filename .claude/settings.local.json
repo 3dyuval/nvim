@@ -48,7 +48,9 @@
       "WebSearch",
       "mcp__nvim-mcp__get_state_brief",
       "Bash(git merge *)",
-      "Bash(git stash *)"
+      "Bash(git stash *)",
+      "Read(//home/yuv/learn/wix-prep/**)",
+      "Read(//home/yuv/learn/**)"
     ]
   },
   "enableAllProjectMcpServers": true,

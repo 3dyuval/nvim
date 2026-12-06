@@ -11,15 +11,16 @@
                      (pcall vim.api.nvim_win_close win false)
                      (lua :return)))))})
 
-(vim.api.nvim_create_autocmd :FocusGained
-  {:callback (fn []
-               (each [_ win (ipairs (vim.api.nvim_list_wins))]
-                 (local buf (vim.api.nvim_win_get_buf win))
-                 (local name (vim.api.nvim_buf_get_name buf))
-                 (when (and (name:match :claude)
-                            (= (. vim.bo buf :buftype) :terminal))
-                   (vim.api.nvim_set_current_win win)
-                   (vim.cmd :startinsert)
-                   (lua :return))))})
+;; Disabled: stole focus from yazi and other modals on FocusGained.
+;; (vim.api.nvim_create_autocmd :FocusGained
+;;   {:callback (fn []
+;;                (each [_ win (ipairs (vim.api.nvim_list_wins))]
+;;                  (local buf (vim.api.nvim_win_get_buf win))
+;;                  (local name (vim.api.nvim_buf_get_name buf))
+;;                  (when (and (name:match :claude)
+;;                             (= (. vim.bo buf :buftype) :terminal))
+;;                    (vim.api.nvim_set_current_win win)
+;;                    (vim.cmd :startinsert)
+;;                    (lua :return))))})
 
 {}

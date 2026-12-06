@@ -72,8 +72,8 @@
                                                                 :configNamespace :typescript}]}}
                             :typescript {:preferences {:importModuleSpecifier :relative}
                                          :inlayHints {:parameterNames {:enabled :literals}
-                                                      :variableTypes {:enabled true}
-                                                      :propertyDeclarationTypes {:enabled true}
+                                                      :variableTypes {:enabled false}
+                                                      :propertyDeclarationTypes {:enabled false}
                                                       :enumMemberValues {:enabled true}}}
                             :javascript {:implicitProjectConfig {:checkJs true
                                                                  :strictNullChecks false

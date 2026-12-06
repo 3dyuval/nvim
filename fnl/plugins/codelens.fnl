@@ -21,16 +21,15 @@
             bufnr func-info
             (fn [references]
               (if references
-                  (let [count (length references)
-                        [text hl] (if (= count 0)
-                                      [(.. (utils.if_nerdfont_else "󰌸 " "") " No references")
-                                       :LensLineZero]
-                                      (= count 1)
-                                      [(.. (utils.if_nerdfont_else "󰌷 " "") count " references")
-                                       :LensLineLow]
-                                      [(.. (utils.if_nerdfont_else "" "") count " references")
-                                       :LensLineHigh])]
-                    (callback {:line func-info.line :text text :highlight hl}))
+                  (let [count (length references)]
+                    (if (= count 0)
+                        (callback nil)
+                        (let [[text hl] (if (= count 1)
+                                            [(.. (utils.if_nerdfont_else "󰌷 " "") count " references")
+                                             :LensLineLow]
+                                            [(.. (utils.if_nerdfont_else "" "") count " references")
+                                             :LensLineHigh])]
+                          (callback {:line func-info.line :text text :highlight hl}))))
                   (callback nil))))))})
 
    (local complexity-provider
@@ -51,14 +50,15 @@
                 (each [_ pattern (ipairs patterns)]
                   (each [_ (code:gmatch pattern)]
                     (set score (+ score 1))))
-                (let [[icon label hl]
-                      (if (<= score 3) [(utils.if_nerdfont_else "󰔶 " "") "simple" :LensLineLow]
-                          (<= score 8) [(utils.if_nerdfont_else "󰔷 " "") "moderate" :LensLine]
-                          (<= score 15) [(utils.if_nerdfont_else "󰔸 " "") "complex" :LensLineHigh]
-                          [(utils.if_nerdfont_else "󰀦 " "!") "very complex" :LensLineComplexity])]
-                  (callback {:line func-info.line
-                             :text (.. icon score " " label)
-                             :highlight hl}))))))})
+                (if (<= score 3)
+                    (callback nil)
+                    (let [[icon label hl]
+                          (if (<= score 8) [(utils.if_nerdfont_else "󰔷 " "") "moderate" :LensLine]
+                              (<= score 15) [(utils.if_nerdfont_else "󰔸 " "") "complex" :LensLineHigh]
+                              [(utils.if_nerdfont_else "󰀦 " "!") "very complex" :LensLineComplexity])]
+                      (callback {:line func-info.line
+                                 :text (.. icon score " " label)
+                                 :highlight hl})))))))})
 
    (local style {:highlight "LensLine" :placement "inline" :prefix ""})
 

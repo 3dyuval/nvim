@@ -105,8 +105,8 @@ vim.lsp.config(
         preferences = { importModuleSpecifier = "relative" },
         inlayHints = {
           parameterNames = { enabled = "literals" },
-          variableTypes = { enabled = true },
-          propertyDeclarationTypes = { enabled = true },
+          variableTypes = { enabled = false },
+          propertyDeclarationTypes = { enabled = false },
           enumMemberValues = { enabled = true },
         },
       },

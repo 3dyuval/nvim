@@ -12,6 +12,11 @@
         :change_neovim_cwd_on_close false
         :floating_window_scaling_factor 0.9
         :keymaps {:show_help :<f1>}
+        :set_keymappings_function (fn [buf _config _ctx]
+                                    (vim.keymap.set :t :<Esc> :<Esc>
+                                                    {:buffer buf :noremap false :desc "Pass Esc to yazi"})
+                                    (vim.keymap.set :t :<C-/> :q
+                                                    {:buffer buf :desc "Quit yazi"}))
         ;; Use snacks.nvim (already installed) for grep-from-yazi results.
         :integrations {:grep_in_directory :snacks.picker
                        :grep_in_selected_files :snacks.picker}}
