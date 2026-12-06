@@ -25,3 +25,13 @@
 ;; Paste over a visual selection without the selection clobbering the register.
 (lset :x :p "\"_dP" {:desc "Paste over selection (keep yank)"})
 (lset :x :P "\"_dp" {:desc "Paste over selection (keep yank)"})
+
+;; Insert newline at cursor without staying in insert mode.
+(lset :n :<C-j>
+      (fn []
+        (vim.api.nvim_buf_set_text 0
+          (- (vim.fn.line ".") 1) (vim.fn.col ".")
+          (- (vim.fn.line ".") 1) (vim.fn.col ".")
+          ["" ""])
+        (vim.fn.cursor (+ (vim.fn.line ".") 1) 1))
+      {:desc "Split line here"})

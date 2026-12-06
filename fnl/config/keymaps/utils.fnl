@@ -2,6 +2,13 @@
 
 (lset :n :<leader>rk (. (require :utils.editor) :reload_keymaps) {:desc "Reload keymaps"})
 
+(lset :n :<leader>rb
+      (fn []
+        (let [file (vim.fn.expand "%:p")
+              test-file (file:gsub "(%.[^.]+)$" ".test%1")]
+          (vim.cmd (.. "split | terminal bun test " test-file))))
+      {:desc "Bun test (current file)"})
+
 (lset :n :<leader>st ":ScratchIssues <CR>"
       {:desc "Scratch: All Issues"})
 

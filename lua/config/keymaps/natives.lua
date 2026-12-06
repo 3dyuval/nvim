@@ -13,4 +13,16 @@ lset({ "n", "x" }, "x", "d", { desc = "Cut (into register)" })
 lset("n", "xx", "dd", { desc = "Cut line (into register)" })
 lset({ "n", "x" }, "X", "D", { desc = "Cut to EOL (into register)" })
 lset("x", "p", '"_dP', { desc = "Paste over selection (keep yank)" })
-return lset("x", "P", '"_dp', { desc = "Paste over selection (keep yank)" })
+lset("x", "P", '"_dp', { desc = "Paste over selection (keep yank)" })
+local function _1_()
+  vim.api.nvim_buf_set_text(
+    0,
+    (vim.fn.line(".") - 1),
+    vim.fn.col("."),
+    (vim.fn.line(".") - 1),
+    vim.fn.col("."),
+    { "", "" }
+  )
+  return vim.fn.cursor((vim.fn.line(".") + 1), 1)
+end
+return lset("n", "<C-j>", _1_, { desc = "Split line here" })
