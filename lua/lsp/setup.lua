@@ -206,7 +206,6 @@ vim.keymap.set("n", "grT", vim.lsp.buf.definition, { desc = "Go to definition (l
 vim.diagnostic.config({
   underline = true,
   severity_sort = true,
-  virtual_text = { spacing = 4, source = "if_many", prefix = "\226\151\143" },
   signs = {
     text = {
       [vim.diagnostic.severity.ERROR] = " ",
@@ -216,6 +215,7 @@ vim.diagnostic.config({
     },
   },
   update_in_insert = false,
+  virtual_text = false,
 })
 local function _12_(ev)
   local client = vim.lsp.get_client_by_id(ev.data.client_id)

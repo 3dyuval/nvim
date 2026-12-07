@@ -22,14 +22,11 @@
             (fn [references]
               (if references
                   (let [count (length references)]
-                    (if (= count 0)
+                    (if (<= count 1)
                         (callback nil)
-                        (let [[text hl] (if (= count 1)
-                                            [(.. (utils.if_nerdfont_else "󰌷 " "") count " references")
-                                             :LensLineLow]
-                                            [(.. (utils.if_nerdfont_else "" "") count " references")
-                                             :LensLineHigh])]
-                          (callback {:line func-info.line :text text :highlight hl}))))
+                        (callback {:line func-info.line
+                                   :text (.. (utils.if_nerdfont_else "" "") count " references")
+                                   :highlight :LensLineHigh})))
                   (callback nil))))))})
 
    (local complexity-provider

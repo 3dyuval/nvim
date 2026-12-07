@@ -18,23 +18,34 @@ local function _2_()
 end
 lset("n", "<leader>ul", _2_, { desc = "Toggle lensline" })
 local function _3_()
+  local current = vim.diagnostic.config().virtual_text
+  if current then
+    vim.diagnostic.config({ virtual_text = false })
+    return vim.notify("Diagnostic virtual text off")
+  else
+    vim.diagnostic.config({ virtual_text = { spacing = 4, source = "if_many", prefix = "\226\151\143" } })
+    return vim.notify("Diagnostic virtual text on")
+  end
+end
+lset("n", "<leader>uD", _3_, { desc = "Toggle diagnostic virtual text" })
+local function _5_()
   return require("render-markdown").buf_toggle()
 end
-lset("n", "<leader>ur", _3_, { desc = "Toggle render markdown (buffer)" })
+lset("n", "<leader>ur", _5_, { desc = "Toggle render markdown (buffer)" })
 lset("n", "<leader>um", ":Neominimap Toggle<CR>", { desc = "Toggle minimap" })
-local function _4_()
+local function _6_()
   return require("snacks").notifier.hide()
 end
 register(
   "<leader>un",
   {
     group = "Notifications",
-    n = { cmd = _4_, desc = "Dismiss All Notifications" },
+    n = { cmd = _6_, desc = "Dismiss All Notifications" },
     a = { cmd = ":NoiceAll<CR>", desc = "Show all notifications" },
     l = { cmd = ":NoiceLast<CR>", desc = "Show last notification" },
   }
 )
-local function _5_()
+local function _7_()
   local messages = require("noice.message.manager").get({}, { history = true, sort = true })
   local last = messages[#messages]
   if last then
@@ -44,4 +55,4 @@ local function _5_()
     return nil
   end
 end
-return lset("n", "<leader>unp", _5_, { desc = "Copy last notification to clipboard" })
+return lset("n", "<leader>unp", _7_, { desc = "Copy last notification to clipboard" })

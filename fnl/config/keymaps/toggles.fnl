@@ -12,6 +12,16 @@
 (lset :n :<leader>ul (fn [] ((. (require :lensline) :toggle_view)))
       {:desc "Toggle lensline"})
 
+(lset :n :<leader>uD
+      (fn []
+        (let [current (. (vim.diagnostic.config) :virtual_text)]
+          (if current
+              (do (vim.diagnostic.config {:virtual_text false})
+                  (vim.notify "Diagnostic virtual text off"))
+              (do (vim.diagnostic.config {:virtual_text {:spacing 4 :source :if_many :prefix "●"}})
+                  (vim.notify "Diagnostic virtual text on")))))
+      {:desc "Toggle diagnostic virtual text"})
+
 (lset :n :<leader>ur (fn [] ((. (require :render-markdown) :buf_toggle)))
       {:desc "Toggle render markdown (buffer)"})
 

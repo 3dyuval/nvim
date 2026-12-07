@@ -13,20 +13,14 @@ local function _1_()
     local function _3_(references)
       if references then
         local count = #references
-        if count == 0 then
+        if count <= 1 then
           return callback(nil)
         else
-          local function _4_()
-            if count == 1 then
-              return { (utils.if_nerdfont_else("\243\176\140\183 ", "") .. count .. " references"), "LensLineLow" }
-            else
-              return { (utils.if_nerdfont_else("", "") .. count .. " references"), "LensLineHigh" }
-            end
-          end
-          local _let_5_ = _4_()
-          local text = _let_5_[1]
-          local hl = _let_5_[2]
-          return callback({ line = func_info.line, text = text, highlight = hl })
+          return callback({
+            line = func_info.line,
+            text = (utils.if_nerdfont_else("", "") .. count .. " references"),
+            highlight = "LensLineHigh",
+          })
         end
       else
         return callback(nil)
@@ -37,7 +31,7 @@ local function _1_()
   refs_provider =
     { name = "references_with_warning", enabled = true, event = { "LspAttach", "BufWritePost" }, handler = _2_ }
   local complexity_provider
-  local function _8_(bufnr, func_info, _provider_config, callback)
+  local function _6_(bufnr, func_info, _provider_config, callback)
     local utils = require("lensline.utils")
     local lines = utils.get_function_lines(bufnr, func_info)
     if not lines or (#lines == 0) then
@@ -71,7 +65,7 @@ local function _1_()
       if score <= 3 then
         return callback(nil)
       else
-        local function _9_()
+        local function _7_()
           if score <= 8 then
             return { utils.if_nerdfont_else("\243\176\148\183 ", ""), "moderate", "LensLine" }
           elseif score <= 15 then
@@ -80,16 +74,16 @@ local function _1_()
             return { utils.if_nerdfont_else("\243\176\128\166 ", "!"), "very complex", "LensLineComplexity" }
           end
         end
-        local _let_10_ = _9_()
-        local icon = _let_10_[1]
-        local label = _let_10_[2]
-        local hl = _let_10_[3]
+        local _let_8_ = _7_()
+        local icon = _let_8_[1]
+        local label = _let_8_[2]
+        local hl = _let_8_[3]
         return callback({ line = func_info.line, text = (icon .. score .. " " .. label), highlight = hl })
       end
     end
   end
   complexity_provider =
-    { name = "complexity_score", enabled = true, event = { "BufWritePost", "TextChanged" }, handler = _8_ }
+    { name = "complexity_score", enabled = true, event = { "BufWritePost", "TextChanged" }, handler = _6_ }
   local style = { highlight = "LensLine", placement = "inline", prefix = "" }
   return require("lensline").setup({
     profiles = {
