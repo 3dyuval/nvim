@@ -1,6 +1,6 @@
 ;; claudecode.nvim — Claude Code in a right sidebar split.
 {1 "coder/claudecode.nvim"
- :enabled true
+ :enabled false
  :config
  (fn []
    ((. (require :claudecode) :setup)
