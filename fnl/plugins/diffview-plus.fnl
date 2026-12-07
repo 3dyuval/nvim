@@ -6,7 +6,7 @@
 ;;   <C-S-A>/<C-S-E> next / prev commit entry     file_history
 ;;   <C-A> / <C-E>   window down / up (smart-split)  all
 ;;   <C-Down>/<C-Up> next / prev hunk or conflict    view, inline, both panels
-;;   <C-M-S-Down/Up> take THEIRS / OURS (conflict)   view
+;;   <M-C-Down/Up>   take THEIRS / OURS (conflict)   view
 ;;   dp              put hunk to other (OURS)        view
 ;;   <CR> / o        open diff for entry             file_panel, file_history
 ;;   <S-Esc>         toggle files list panel         view, both panels
@@ -64,13 +64,13 @@
               :view
               ;; conflict resolve — action, not motion: single-window diff1_plain
               ;; has no left/right geometry, so down/up = choose theirs/ours.
-              [["n" "<C-M-S-Down>"
+              [["n" "<M-C-Down>"
                 (fn []
                   (if (~= (vim.fn.search "^<<<<<<< " :nw) 0)
                     (actions.conflict_choose :theirs)
                     (vim.cmd "diffget")))
                 {:desc "Take THEIRS (get)"}]
-               ["n" "<C-M-S-Up>"
+               ["n" "<M-C-Up>"
                 (fn []
                   (if (~= (vim.fn.search "^<<<<<<< " :nw) 0)
                     (actions.conflict_choose :ours)
