@@ -10,27 +10,39 @@ local function lsp_action(kind)
   })
 end
 
--- Helper to execute vtsls command with current file path
-local function vtsls_cmd(command)
-  local filepath = vim.api.nvim_buf_get_name(0)
-  vim.lsp.buf.execute_command({
+-- Helper to execute a vtsls workspace command.
+-- vim.lsp.buf.execute_command was removed in nvim 0.11; use the client method.
+local function vtsls_cmd(command, arguments)
+  local bufnr = vim.api.nvim_get_current_buf()
+  local client = vim.lsp.get_clients({ bufnr = bufnr, name = "vtsls" })[1]
+  if not client then
+    vim.notify("vtsls not attached to this buffer", vim.log.levels.WARN)
+    return
+  end
+  client:exec_cmd({
     command = command,
-    arguments = { filepath },
-  })
+    arguments = arguments or { vim.api.nvim_buf_get_name(bufnr) },
+  }, { bufnr = bufnr })
 end
 
--- vtsls commands for import management (take filePath argument)
+-- Import management via source code actions (uniform across vtsls + .vue).
 M.organize_imports = function()
-  vtsls_cmd("typescript.organizeImports")
+  lsp_action("source.organizeImports")
 end
 
 M.remove_unused_imports = function()
-  vtsls_cmd("typescript.removeUnusedImports")
+  lsp_action("source.removeUnusedImports")
 end
 
--- Code actions for source fixes
 M.add_missing_imports = function()
   lsp_action("source.addMissingImports.ts")
+end
+
+M.add_missing_and_remove_unused = function()
+  lsp_action("source.addMissingImports.ts")
+  vim.schedule(function()
+    lsp_action("source.removeUnusedImports")
+  end)
 end
 
 M.fix_all = function()
@@ -38,9 +50,9 @@ M.fix_all = function()
 end
 
 M.organize_imports_and_fix = function()
-  vtsls_cmd("typescript.organizeImports")
+  lsp_action("source.organizeImports")
   vim.schedule(function()
-    vtsls_cmd("typescript.removeUnusedImports")
+    lsp_action("source.removeUnusedImports")
     vim.schedule(function()
       lsp_action("source.fixAll.ts")
     end)
@@ -49,23 +61,16 @@ end
 
 -- vtsls commands (workspace/executeCommand)
 M.select_ts_version = function()
-  vim.lsp.buf.execute_command({ command = "typescript.selectTypeScriptVersion" })
+  vtsls_cmd("typescript.selectTypeScriptVersion", {})
 end
 
 M.go_to_source_definition = function()
-  local params = vim.lsp.util.make_position_params()
-  vim.lsp.buf.execute_command({
-    command = "typescript.goToSourceDefinition",
-    arguments = { params.textDocument.uri, params.position },
-  })
+  local params = vim.lsp.util.make_position_params(0, "utf-8")
+  vtsls_cmd("typescript.goToSourceDefinition", { params.textDocument.uri, params.position })
 end
 
 M.file_references = function()
-  local uri = vim.uri_from_bufnr(0)
-  vim.lsp.buf.execute_command({
-    command = "typescript.findAllFileReferences",
-    arguments = { uri },
-  })
+  vtsls_cmd("typescript.findAllFileReferences", { vim.uri_from_bufnr(0) })
 end
 
 -- LSP SymbolKind numbers to names

@@ -47,7 +47,9 @@
        (.. (vim.fn.stdpath :data)
            "/mason/packages/vue-language-server/node_modules/@vue/language-server"))
 
-(local ignored-diag-codes {7047 true 7044 true 6133 true})
+;; 7044/7047: implicit-any spread/rest inference noise. 6133 (unused) was here
+;; too but it hid unused imports/vars in .vue — kept now.
+(local ignored-diag-codes {7047 true 7044 true})
 
 ;; Root on the nearest tsconfig/jsconfig (then package.json) BEFORE .git. The
 ;; global "*" config roots on .git, but this monorepo has .git at ~/gc/web while
@@ -131,21 +133,42 @@
 ;; usable document symbols in this mode — the .vue outline comes from treesitter
 ;; (aerial.nvim), not LSP. rename is owned by vtsls; documentSymbol on vue_ls is
 ;; disabled so the picker doesn't query a server that returns nothing.
+;;
+;; The tsserver/request handler is the forwarding bridge current vue-language-
+;; server (3.3.x) requires: for features vue_ls fronts but needs tsserver for
+;; (completion, inlay hints, signature help, template-side code actions) it emits
+;; a tsserver/request; without this handler those requests never resolve and
+;; HANG — which is why .vue autocomplete returned nothing. Forward each to vtsls
+;; via typescript.tsserverRequest and notify the body back on tsserver/response.
+(fn tsserver-request-handler [_ result ctx]
+  (let [vtsls (. (vim.lsp.get_clients {:bufnr ctx.bufnr :name :vtsls}) 1)]
+    (when vtsls
+      (let [vue (vim.lsp.get_client_by_id ctx.client_id)
+            [[id command payload]] result]
+        (vtsls:exec_cmd
+          {:title "vue_request_forward"
+           :command "typescript.tsserverRequest"
+           :arguments [command payload]}
+          {:bufnr ctx.bufnr}
+          (fn [_ r]
+            (let [response (and r r.body)]
+              (vue:notify "tsserver/response" [[id response]]))))))))
+
 (vim.lsp.config :vue_ls {:filetypes [:vue]
                          :root_markers ts-root-markers
                          :init_options {:vue {:hybridMode true}}
                          :settings {:vue {:complete {:casing {:tags :kebab
                                                               :props :kebab}}}}
                          :on_init (fn [client]
-                                    ;; vtsls is the sole authority for TS-semantic features on .vue.
-                                    ;; vue_ls advertises these but stalls direct requests in hybrid
-                                    ;; mode, which hangs vim.lsp.buf aggregation — grr/gra/gd appear
-                                    ;; broken. Disable them so only vtsls (which answers correctly)
-                                    ;; responds. vue_ls keeps template/style completion + diagnostics.
+                                    (tset client.handlers "tsserver/request"
+                                          tsserver-request-handler)
+                                    ;; vtsls is the sole authority for nav/hover on .vue (it attaches
+                                    ;; directly and answers those). Keep them disabled on vue_ls so
+                                    ;; grr/gra/gd don't double-answer. Completion/inlay/signatureHelp
+                                    ;; stay ON — they route through the bridge above.
                                     (each [_ cap (ipairs [:renameProvider
                                                           :documentSymbolProvider
                                                           :referencesProvider
-                                                          :codeActionProvider
                                                           :definitionProvider
                                                           :implementationProvider
                                                           :typeDefinitionProvider
@@ -259,15 +282,15 @@
                                        vim.diagnostic.severity.HINT " "
                                        vim.diagnostic.severity.INFO " "}}})
 
-;; Enable inlay hints on attach (vtsls requests them); skip vue per prior config.
+;; Enable inlay hints on attach. .vue is no longer excluded: the tsserver/request
+;; bridge above lets vue_ls resolve hints through vtsls, so they work in SFCs now.
 (vim.api.nvim_create_autocmd :LspAttach
                              {:callback (fn [ev]
                                           (let [client (vim.lsp.get_client_by_id ev.data.client_id)
                                                 buf ev.buf]
                                             (when (and client
                                                        (client:supports_method :textDocument/inlayHint)
-                                                       (= (. vim.bo buf :buftype) "")
-                                                       (not= (. vim.bo buf :filetype) :vue))
+                                                       (= (. vim.bo buf :buftype) ""))
                                               (vim.lsp.inlay_hint.enable true {:bufnr buf}))))})
 
 ;; Keymaps that were declared in lua/plugins/lsp.lua via LazyVim's keys spec but
