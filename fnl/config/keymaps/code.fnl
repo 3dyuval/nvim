@@ -4,9 +4,9 @@
 
 (register "<leader>c"
   {:group "Code"
-   :o {:cmd code.organize_imports          :desc "Organize + Remove Unused Imports"}
    :O {:cmd code.organize_imports_and_fix  :desc "Organize Imports + Fix All Diagnostics"}
-   :I {:cmd code.add_missing_imports       :desc "Add missing imports"}
+   :i {:cmd code.add_missing_imports            :desc "Add missing imports"}
+   :I {:cmd code.add_missing_and_remove_unused  :desc "Add missing + remove unused imports"}
    :u {:cmd code.remove_unused_imports     :desc "Remove unused imports"}
    :F {:cmd code.fix_all                   :desc "Fix all diagnostics"}
    :V {:cmd code.select_ts_version         :desc "Select TS workspace version"}
