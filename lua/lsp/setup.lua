@@ -17,37 +17,33 @@ vim.lsp.enable({
   "vue_ls",
   "expert",
   "cssls",
+  "html",
+  "emmet_language_server",
   "jsonls",
   "kcl_lsp",
   "shuck",
   "fennel_ls",
   "clangd",
 })
-vim.lsp.config(
-  "lua_ls",
-  {
-    settings = {
-      Lua = {
-        runtime = { version = "LuaJIT" },
-        diagnostics = { globals = { "vim" } },
-        workspace = { checkThirdParty = false },
-        telemetry = { enable = false },
-      },
+vim.lsp.config("lua_ls", {
+  settings = {
+    Lua = {
+      runtime = { version = "LuaJIT" },
+      diagnostics = { globals = { "vim" } },
+      workspace = { checkThirdParty = false },
+      telemetry = { enable = false },
     },
-  }
-)
-vim.lsp.config(
-  "rust_analyzer",
-  {
-    settings = {
-      ["rust-analyzer"] = {
-        cargo = { allFeatures = true, loadOutDirsFromCheck = true, buildScripts = { enable = true } },
-        checkOnSave = { command = "clippy" },
-        procMacro = { enable = true },
-      },
+  },
+})
+vim.lsp.config("rust_analyzer", {
+  settings = {
+    ["rust-analyzer"] = {
+      cargo = { allFeatures = true, loadOutDirsFromCheck = true, buildScripts = { enable = true } },
+      checkOnSave = { command = "clippy" },
+      procMacro = { enable = true },
     },
-  }
-)
+  },
+})
 local vue_plugin_location = (
   vim.fn.stdpath("data") .. "/mason/packages/vue-language-server/node_modules/@vue/language-server"
 )
@@ -82,42 +78,39 @@ local function _5_(err, result, ctx, config)
   end
   return vim.lsp.handlers["textDocument/documentSymbol"](err, result0, ctx, config)
 end
-vim.lsp.config(
-  "vtsls",
-  {
-    root_markers = ts_root_markers,
-    filetypes = { "typescript", "typescriptreact", "javascript", "javascriptreact", "vue" },
-    settings = {
-      vtsls = {
-        tsserver = {
-          globalPlugins = {
-            {
-              name = "@vue/typescript-plugin",
-              location = vue_plugin_location,
-              languages = { "vue" },
-              configNamespace = "typescript",
-            },
+vim.lsp.config("vtsls", {
+  root_markers = ts_root_markers,
+  filetypes = { "typescript", "typescriptreact", "javascript", "javascriptreact", "vue" },
+  settings = {
+    vtsls = {
+      tsserver = {
+        globalPlugins = {
+          {
+            name = "@vue/typescript-plugin",
+            location = vue_plugin_location,
+            languages = { "vue" },
+            configNamespace = "typescript",
           },
         },
-        autoUseWorkspaceTsdk = false,
       },
-      typescript = {
-        preferences = { importModuleSpecifier = "relative" },
-        inlayHints = {
-          parameterNames = { enabled = "literals" },
-          variableTypes = { enabled = false },
-          propertyDeclarationTypes = { enabled = false },
-          enumMemberValues = { enabled = true },
-        },
-      },
-      javascript = {
-        implicitProjectConfig = { checkJs = true, strictFunctionTypes = false, strictNullChecks = false },
-        lib = { "ES2020", "DOM" },
+      autoUseWorkspaceTsdk = false,
+    },
+    typescript = {
+      preferences = { importModuleSpecifier = "relative" },
+      inlayHints = {
+        parameterNames = { enabled = "literals" },
+        variableTypes = { enabled = false },
+        propertyDeclarationTypes = { enabled = false },
+        enumMemberValues = { enabled = true },
       },
     },
-    handlers = { ["textDocument/publishDiagnostics"] = _2_, ["textDocument/documentSymbol"] = _5_ },
-  }
-)
+    javascript = {
+      implicitProjectConfig = { checkJs = true, strictFunctionTypes = false, strictNullChecks = false },
+      lib = { "ES2020", "DOM" },
+    },
+  },
+  handlers = { ["textDocument/publishDiagnostics"] = _2_, ["textDocument/documentSymbol"] = _5_ },
+})
 local function _8_(client)
   for _, cap in ipairs({
     "renameProvider",
@@ -133,51 +126,39 @@ local function _8_(client)
   end
   return nil
 end
-vim.lsp.config(
-  "vue_ls",
-  {
-    filetypes = { "vue" },
-    root_markers = ts_root_markers,
-    init_options = { vue = { hybridMode = true } },
-    settings = { vue = { complete = { casing = { tags = "kebab", props = "kebab" } } } },
-    on_init = _8_,
-  }
-)
+vim.lsp.config("vue_ls", {
+  filetypes = { "vue" },
+  root_markers = ts_root_markers,
+  init_options = { vue = { hybridMode = true } },
+  settings = { vue = { complete = { casing = { tags = "kebab", props = "kebab" } } } },
+  on_init = _8_,
+})
 vim.lsp.config(
   "shuck",
   { cmd = { "shuck", "server", "--config", (vim.fn.stdpath("config") .. "/formatters/shuck.toml") } }
 )
-vim.lsp.config(
-  "cssls",
-  {
-    filetypes = { "css", "scss", "less" },
-    settings = { css = { validate = true }, scss = { validate = true }, less = { validate = true } },
-  }
-)
+vim.lsp.config("cssls", {
+  filetypes = { "css", "scss", "less" },
+  settings = { css = { validate = true }, scss = { validate = true }, less = { validate = true } },
+})
 vim.lsp.config(
   "jsonls",
   { settings = { json = { schemas = require("schemastore").json.schemas(), validate = { enable = true } } } }
 )
-vim.lsp.config(
-  "kcl_lsp",
-  {
-    cmd = { vim.fn.expand("~/.local/bin/kcl-language-server"), "server", "-s" },
-    filetypes = { "kcl" },
-    root_markers = { ".git" },
-    single_file_support = true,
-  }
-)
-vim.lsp.config(
-  "clangd",
-  {
-    cmd = {
-      "clangd",
-      ("--query-driver=" .. vim.fn.expand("~/.platformio/packages/toolchain-*/bin/*-gcc") .. ",/usr/bin/*"),
-    },
-    filetypes = { "c", "cpp", "objc", "objcpp", "cuda" },
-    root_markers = { "platformio.ini", "compile_commands.json", ".clangd" },
-  }
-)
+vim.lsp.config("kcl_lsp", {
+  cmd = { vim.fn.expand("~/.local/bin/kcl-language-server"), "server", "-s" },
+  filetypes = { "kcl" },
+  root_markers = { ".git" },
+  single_file_support = true,
+})
+vim.lsp.config("clangd", {
+  cmd = {
+    "clangd",
+    ("--query-driver=" .. vim.fn.expand("~/.platformio/packages/toolchain-*/bin/*-gcc") .. ",/usr/bin/*"),
+  },
+  filetypes = { "c", "cpp", "objc", "objcpp", "cuda" },
+  root_markers = { "platformio.ini", "compile_commands.json", ".clangd" },
+})
 local lsp_nudges = { ["<leader>ca"] = "gra  (code action)", gD = "grt  (go to definition)", gR = "grr  (references)" }
 for lhs, target in pairs(lsp_nudges) do
   local function _9_()

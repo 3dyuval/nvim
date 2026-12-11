@@ -22,6 +22,8 @@
                  :vue_ls
                 :expert
                   :cssls
+                  :html
+                  :emmet_language_server
                   :jsonls
                   :kcl_lsp
                   :shuck

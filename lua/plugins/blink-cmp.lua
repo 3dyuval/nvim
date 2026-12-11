@@ -36,7 +36,7 @@ return {
           typescript = { "lsp", "path", "snippets", "buffer" },
           typescriptreact = { "lsp", "path", "snippets", "buffer" },
           vue = { "lsp", "path", "snippets", "buffer" },
-          html = { "lsp", "path", "buffer" },
+          html = { "lsp", "snippets", "path", "buffer" },
           css = { "lsp", "path", "buffer" },
           scss = { "lsp", "path", "buffer" },
           json = { "lsp", "path", "buffer" },
