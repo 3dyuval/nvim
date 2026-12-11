@@ -220,7 +220,12 @@ local jq_flags = {
   { label = "-j", detail = "Join output (no newlines)" },
   { label = "--arg", detail = "Set variable", insertText = "--arg $1 $2", insertTextFormat = 2 },
   { label = "--argjson", detail = "Set JSON variable", insertText = "--argjson $1 $2", insertTextFormat = 2 },
-  { label = "--slurpfile", detail = "Slurp file into variable", insertText = "--slurpfile $1 $2", insertTextFormat = 2 },
+  {
+    label = "--slurpfile",
+    detail = "Slurp file into variable",
+    insertText = "--slurpfile $1 $2",
+    insertTextFormat = 2,
+  },
   { label = "--rawfile", detail = "Read raw file into variable", insertText = "--rawfile $1 $2", insertTextFormat = 2 },
   { label = "--jsonargs", detail = "Treat remaining args as JSON" },
   { label = "--args", detail = "Treat remaining args as strings" },
@@ -267,7 +272,12 @@ local yq_flags = {
   { label = "-e", detail = "Exit status: 1 if last value was null/false" },
   { label = "--exit-status", detail = "Exit status based on result" },
   { label = "-f", detail = "Evaluate expression from a file", insertText = "-f=$1", insertTextFormat = 2 },
-  { label = "--from-file", detail = "Read expression from a file", insertText = "--from-file=$1", insertTextFormat = 2 },
+  {
+    label = "--from-file",
+    detail = "Read expression from a file",
+    insertText = "--from-file=$1",
+    insertTextFormat = 2,
+  },
   { label = "-v", detail = "Verbose output" },
   { label = "--header-preprocess", detail = "Auto-process the doc header" },
   {
@@ -292,16 +302,13 @@ local yq_flags = {
 local function build_items(defs, kind)
   local out = {}
   for _, d in ipairs(defs) do
-    table.insert(
-      out,
-      {
-        label = d.label,
-        detail = d.detail,
-        kind = kind,
-        insertText = d.insertText,
-        insertTextFormat = d.insertTextFormat,
-      }
-    )
+    table.insert(out, {
+      label = d.label,
+      detail = d.detail,
+      kind = kind,
+      insertText = d.insertText,
+      insertTextFormat = d.insertTextFormat,
+    })
   end
   return out
 end

@@ -2,17 +2,14 @@
 local _local_1_ = require("config.keymaps.register")
 local register = _local_1_.register
 local lset = vim.keymap.set
-register(
-  "<leader>ug",
-  {
-    group = "Git Signs",
-    g = { cmd = "<leader>uG", desc = "Toggle Git Signs" },
-    l = { cmd = ":Gitsigns toggle_linehl<CR>", desc = "Toggle line highlights" },
-    n = { cmd = ":Gitsigns toggle_numhl<CR>", desc = "Toggle number highlights" },
-    w = { cmd = ":Gitsigns toggle_word_diff<CR>", desc = "Toggle word diff" },
-    b = { cmd = ":Gitsigns toggle_current_line_blame<CR>", desc = "Toggle current line blame" },
-  }
-)
+register("<leader>ug", {
+  group = "Git Signs",
+  g = { cmd = "<leader>uG", desc = "Toggle Git Signs" },
+  l = { cmd = ":Gitsigns toggle_linehl<CR>", desc = "Toggle line highlights" },
+  n = { cmd = ":Gitsigns toggle_numhl<CR>", desc = "Toggle number highlights" },
+  w = { cmd = ":Gitsigns toggle_word_diff<CR>", desc = "Toggle word diff" },
+  b = { cmd = ":Gitsigns toggle_current_line_blame<CR>", desc = "Toggle current line blame" },
+})
 local function _2_()
   return require("lensline").toggle_view()
 end
@@ -36,15 +33,12 @@ lset("n", "<leader>um", ":Neominimap Toggle<CR>", { desc = "Toggle minimap" })
 local function _6_()
   return require("snacks").notifier.hide()
 end
-register(
-  "<leader>un",
-  {
-    group = "Notifications",
-    n = { cmd = _6_, desc = "Dismiss All Notifications" },
-    a = { cmd = ":NoiceAll<CR>", desc = "Show all notifications" },
-    l = { cmd = ":NoiceLast<CR>", desc = "Show last notification" },
-  }
-)
+register("<leader>un", {
+  group = "Notifications",
+  n = { cmd = _6_, desc = "Dismiss All Notifications" },
+  a = { cmd = ":NoiceAll<CR>", desc = "Show all notifications" },
+  l = { cmd = ":NoiceLast<CR>", desc = "Show last notification" },
+})
 local function _7_()
   local messages = require("noice.message.manager").get({}, { history = true, sort = true })
   local last = messages[#messages]

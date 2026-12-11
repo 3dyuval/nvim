@@ -25,17 +25,14 @@ end
 local function _6_()
   return require("workspace.mcp-virtual-text").qf()
 end
-return register(
-  "<leader>i",
-  {
-    group = "Inspect",
-    o = { cmd = _4_, desc = "Textobject HUD" },
-    p = { cmd = vim.show_pos, desc = "Inspect Pos" },
-    t = { cmd = _5_, desc = "Inspect Tree" },
-    i = { cmd = _6_, desc = "MCP virtual text (quickfix)" },
-    a = { cmd = aerial_toggle(true), desc = "Aerial (Outline, expanded)" },
-    h = { cmd = aerial_toggle(false), desc = "Aerial (Outline, collapsed)" },
-    f = { cmd = "<Cmd>AerialFocus<CR>", desc = "Aerial (Focus)" },
-    c = { cmd = "<Cmd>AerialClose<CR>", desc = "Aerial (Close)" },
-  }
-)
+return register("<leader>i", {
+  group = "Inspect",
+  o = { cmd = _4_, desc = "Textobject HUD" },
+  p = { cmd = vim.show_pos, desc = "Inspect Pos" },
+  t = { cmd = _5_, desc = "Inspect Tree" },
+  i = { cmd = _6_, desc = "MCP virtual text (quickfix)" },
+  a = { cmd = aerial_toggle(true), desc = "Aerial (Outline, expanded)" },
+  h = { cmd = aerial_toggle(false), desc = "Aerial (Outline, collapsed)" },
+  f = { cmd = "<Cmd>AerialFocus<CR>", desc = "Aerial (Focus)" },
+  c = { cmd = "<Cmd>AerialClose<CR>", desc = "Aerial (Close)" },
+})
