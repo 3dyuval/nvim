@@ -94,8 +94,8 @@ local function _1_()
     keymaps = {
       disable_defaults = true,
       view = {
-        { "n", "<C-M-S-Down>", _13_, { desc = "Take THEIRS (get)" } },
-        { "n", "<C-M-S-Up>", _15_, { desc = "Take OURS (put)" } },
+        { "n", "<M-C-Down>", _13_, { desc = "Take THEIRS (get)" } },
+        { "n", "<M-C-Up>", _15_, { desc = "Take OURS (put)" } },
         { "n", "dp", "<Cmd>diffput<CR>", { desc = "Put hunk to other (OURS)" } },
         { "n", "<C-A>", win_down, { desc = "Window down" } },
         { "n", "<C-E>", win_up, { desc = "Window up" } },

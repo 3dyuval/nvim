@@ -28,6 +28,13 @@
 (lset :n :<leader>um ":Neominimap Toggle<CR>"
       {:desc "Toggle minimap"})
 
+(lset :n :<leader>uh
+      (fn []
+        (let [b (vim.api.nvim_get_current_buf)]
+          (vim.lsp.inlay_hint.enable (not (vim.lsp.inlay_hint.is_enabled {:bufnr b}))
+                                     {:bufnr b})))
+      {:desc "Toggle inlay hints"})
+
 (register "<leader>un"
   {:group "Notifications"
    :n {:cmd (fn [] ((. (require :snacks) :notifier :hide))) :desc "Dismiss All Notifications"}

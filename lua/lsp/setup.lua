@@ -47,7 +47,7 @@ vim.lsp.config("rust_analyzer", {
 local vue_plugin_location = (
   vim.fn.stdpath("data") .. "/mason/packages/vue-language-server/node_modules/@vue/language-server"
 )
-local ignored_diag_codes = { [7047] = true, [7044] = true, [6133] = true }
+local ignored_diag_codes = { [7047] = true, [7044] = true }
 local ts_root_markers = { "tsconfig.json", "jsconfig.json", "package.json", ".git" }
 local function _2_(err, result, ctx)
   if result and result.diagnostics then
@@ -112,12 +112,33 @@ vim.lsp.config("vtsls", {
   },
   handlers = { ["textDocument/publishDiagnostics"] = _2_, ["textDocument/documentSymbol"] = _5_ },
 })
-local function _8_(client)
+local function tsserver_request_handler(_, result, ctx)
+  local vtsls = vim.lsp.get_clients({ bufnr = ctx.bufnr, name = "vtsls" })[1]
+  if vtsls then
+    local vue = vim.lsp.get_client_by_id(ctx.client_id)
+    local _let_8_ = result[1]
+    local id = _let_8_[1]
+    local command = _let_8_[2]
+    local payload = _let_8_[3]
+    local function _9_(_0, r)
+      local response = (r and r.body)
+      return vue:notify("tsserver/response", { { id, response } })
+    end
+    return vtsls:exec_cmd(
+      { title = "vue_request_forward", command = "typescript.tsserverRequest", arguments = { command, payload } },
+      { bufnr = ctx.bufnr },
+      _9_
+    )
+  else
+    return nil
+  end
+end
+local function _11_(client)
+  client.handlers["tsserver/request"] = tsserver_request_handler
   for _, cap in ipairs({
     "renameProvider",
     "documentSymbolProvider",
     "referencesProvider",
-    "codeActionProvider",
     "definitionProvider",
     "implementationProvider",
     "typeDefinitionProvider",
@@ -132,7 +153,7 @@ vim.lsp.config("vue_ls", {
   root_markers = ts_root_markers,
   init_options = { vue = { hybridMode = true } },
   settings = { vue = { complete = { casing = { tags = "kebab", props = "kebab" } } } },
-  on_init = _8_,
+  on_init = _11_,
 })
 vim.lsp.config(
   "shuck",
@@ -162,17 +183,17 @@ vim.lsp.config("clangd", {
 })
 local lsp_nudges = { ["<leader>ca"] = "gra  (code action)", gD = "grt  (go to definition)", gR = "grr  (references)" }
 for lhs, target in pairs(lsp_nudges) do
-  local function _9_()
+  local function _12_()
     return vim.notify(
       ("Deprecated keymap \226\128\148 use " .. target),
       vim.log.levels.WARN,
       { title = "LSP keymap moved" }
     )
   end
-  vim.keymap.set("n", lhs, _9_, { desc = ("moved -> " .. target), silent = true })
+  vim.keymap.set("n", lhs, _12_, { desc = ("moved -> " .. target), silent = true })
 end
 local function goto_definition_first()
-  local function _10_(o)
+  local function _13_(o)
     local it = o.items[1]
     if it then
       vim.fn.setqflist({}, " ", { title = o.title, items = { it } })
@@ -181,7 +202,7 @@ local function goto_definition_first()
       return nil
     end
   end
-  return vim.lsp.buf.definition({ on_list = _10_ })
+  return vim.lsp.buf.definition({ on_list = _13_ })
 end
 vim.keymap.set("n", "grt", goto_definition_first, { desc = "Go to definition (first)" })
 vim.keymap.set("n", "grT", vim.lsp.buf.definition, { desc = "Go to definition (list)" })
@@ -199,23 +220,18 @@ vim.diagnostic.config({
   update_in_insert = false,
   virtual_text = false,
 })
-local function _12_(ev)
+local function _15_(ev)
   local client = vim.lsp.get_client_by_id(ev.data.client_id)
   local buf = ev.buf
-  if
-    client
-    and client:supports_method("textDocument/inlayHint")
-    and (vim.bo[buf].buftype == "")
-    and (vim.bo[buf].filetype ~= "vue")
-  then
+  if client and client:supports_method("textDocument/inlayHint") and (vim.bo[buf].buftype == "") then
     return vim.lsp.inlay_hint.enable(true, { bufnr = buf })
   else
     return nil
   end
 end
-vim.api.nvim_create_autocmd("LspAttach", { callback = _12_ })
-local function _14_()
+vim.api.nvim_create_autocmd("LspAttach", { callback = _15_ })
+local function _17_()
   return require("utils.files").smart_references()
 end
-vim.keymap.set("n", "<leader>cx", _14_, { desc = "Smart References" })
+vim.keymap.set("n", "<leader>cx", _17_, { desc = "Smart References" })
 return vim.keymap.set("n", "<leader>cL", "<cmd>LspInfo<cr>", { desc = "LSP Info" })
