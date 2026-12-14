@@ -74,6 +74,7 @@
                                                                 :configNamespace :typescript}]}}
                             :typescript {:preferences {:importModuleSpecifier :relative}
                                          :inlayHints {:parameterNames {:enabled :literals}
+                                                      :parameterTypes {:enabled true}
                                                       :variableTypes {:enabled false}
                                                       :propertyDeclarationTypes {:enabled false}
                                                       :enumMemberValues {:enabled true}}}
