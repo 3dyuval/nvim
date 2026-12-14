@@ -1,13 +1,42 @@
 -- [nfnl] fnl/plugins/blink-cmp.fnl
 local js_ft = { "typescriptreact", "javascriptreact", "typescript", "javascript" }
-local function _1_()
+local function in_string_or_comment_3f()
+  local ok, hit
+  local function _1_()
+    local node = vim.treesitter.get_node()
+    local found = false
+    while node and not found do
+      do
+        local t = node:type()
+        if t:match("string") or t:match("comment") then
+          found = true
+        else
+        end
+      end
+      node = node:parent()
+    end
+    return found
+  end
+  ok, hit = pcall(_1_)
+  return (ok and hit)
+end
+local function drop_region_snippets(_ctx, items)
+  local function _3_(i)
+    return not ((i.label == "#region") or (i.label == "#endregion"))
+  end
+  return vim.tbl_filter(_3_, items)
+end
+local function _4_()
+  return not in_string_or_comment_3f()
+end
+local function _5_()
   if vim.fn.getcmdtype() == ":" then
     return { "cmdline" }
   else
     return {}
   end
 end
-local function _3_()
+local function _7_()
   return (vim.fn.getcmdtype() == ":")
 end
 return {
@@ -48,9 +77,15 @@ return {
           AvanteInput = { "avante_commands", "avante_mentions", "avante_files", "avante_shortcuts" },
         },
         providers = {
-          snippets = { score_offset = 10 },
+          snippets = { score_offset = 10, enabled = _4_, transform_items = drop_region_snippets },
           choice = { name = "LuaSnip Choice Nodes", module = "blink-cmp-luasnip-choice", opts = {} },
-          lsp = { name = "lsp", enabled = true, module = "blink.cmp.sources.lsp", fallbacks = { "buffer" } },
+          lsp = {
+            name = "lsp",
+            enabled = true,
+            module = "blink.cmp.sources.lsp",
+            fallbacks = { "buffer" },
+            score_offset = 20,
+          },
           dadbod = { name = "Dadbod", module = "vim_dadbod_completion.blink" },
           curl = { name = "curl", module = "blink.sources.curl" },
           jq = { name = "jq", module = "blink.sources.jq" },
@@ -93,7 +128,7 @@ return {
       },
       cmdline = {
         enabled = true,
-        sources = _1_,
+        sources = _5_,
         keymap = {
           preset = "none",
           ["<Up>"] = { "select_prev", "fallback" },
@@ -103,7 +138,7 @@ return {
           ["<C-p>"] = { "select_prev", "fallback" },
           ["<C-n>"] = { "select_next", "fallback" },
         },
-        completion = { list = { selection = { preselect = true } }, menu = { auto_show = _3_ } },
+        completion = { list = { selection = { preselect = true } }, menu = { auto_show = _7_ } },
       },
       completion = {
         list = { selection = { auto_insert = false, preselect = false } },

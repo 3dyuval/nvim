@@ -1,5 +1,21 @@
 (local js-ft [:typescriptreact :javascriptreact :typescript :javascript])
 
+(fn in-string-or-comment? []
+  (let [(ok hit) (pcall (fn []
+                          (var node (vim.treesitter.get_node))
+                          (var found false)
+                          (while (and node (not found))
+                            (let [t (node:type)]
+                              (when (or (t:match :string) (t:match :comment))
+                                (set found true)))
+                            (set node (node:parent)))
+                          found))]
+    (and ok hit)))
+
+(fn drop-region-snippets [_ctx items]
+  (vim.tbl_filter (fn [i] (not (or (= i.label "#region") (= i.label "#endregion"))))
+                  items))
+
 [{1 "rafamadriz/friendly-snippets" :lazy true}
 
  {1 "saghen/blink.cmp"
@@ -35,9 +51,11 @@
      :AvanteInput      [:avante_commands :avante_mentions :avante_files :avante_shortcuts]}
     :providers
     {:snippets
-     {:score_offset 10}
+     {:score_offset 10
+      :enabled (fn [] (not (in-string-or-comment?)))
+      :transform_items drop-region-snippets}
      :choice  {:name "LuaSnip Choice Nodes" :module :blink-cmp-luasnip-choice :opts {}}
-     :lsp     {:name :lsp :enabled true :module :blink.cmp.sources.lsp :fallbacks [:buffer]}
+     :lsp     {:name :lsp :enabled true :module :blink.cmp.sources.lsp :fallbacks [:buffer] :score_offset 20}
      :dadbod  {:name :Dadbod :module :vim_dadbod_completion.blink}
      :curl    {:name :curl :module :blink.sources.curl}
      :jq      {:name :jq :module :blink.sources.jq}
