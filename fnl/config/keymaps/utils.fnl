@@ -2,12 +2,54 @@
 
 (lset :n :<leader>rk (. (require :utils.editor) :reload_keymaps) {:desc "Reload keymaps"})
 
+(fn export-name []
+  (let [(ok node) (pcall vim.treesitter.get_node)]
+    (when (and ok node)
+      (var n node)
+      (while (and (n:parent) (not= (: (n:parent) :type) :program))
+        (set n (n:parent)))
+      (let [decl (if (= (n:type) :export_statement)
+                     (. (n:field :declaration) 1)
+                     n)
+            target (when decl
+                     (if (= (decl:type) :lexical_declaration)
+                         (decl:named_child 0)
+                         decl))
+            name-node (when target (. (target:field :name) 1))]
+        (when name-node
+          (vim.treesitter.get_node_text name-node 0))))))
+
+(fn run-bun-test [name]
+  (let [file (vim.fn.expand "%:p")
+        test-file (if (file:match "%.test%.")
+                      file
+                      (.. (vim.fn.fnamemodify file ":r") ".test."
+                          (vim.fn.fnamemodify file ":e")))
+        root (or (vim.fs.root file [:bunfig.toml :package.json]) (vim.fn.getcwd))
+        cmd (if name [:bun :test test-file :-t name] [:bun :test test-file])]
+    (vim.cmd :split)
+    (vim.cmd :enew)
+    (vim.fn.jobstart cmd {:term true :cwd root})
+    (let [buf (vim.api.nvim_get_current_buf)
+          label (.. "bun test " (vim.fn.fnamemodify test-file ":t")
+                    (if name (.. " -t " name) ""))]
+      (each [_ b (ipairs (vim.api.nvim_list_bufs))]
+        (when (and (not= b buf)
+                   (= (vim.fn.fnamemodify (vim.api.nvim_buf_get_name b) ":t") label))
+          (vim.api.nvim_buf_delete b {:force true})))
+      (pcall vim.api.nvim_buf_set_name buf label))))
+
 (lset :n :<leader>rb
       (fn []
-        (let [file (vim.fn.expand "%:p")
-              test-file (file:gsub "(%.[^.]+)$" ".test%1")]
-          (vim.cmd (.. "split | terminal bun test " test-file))))
-      {:desc "Bun test (current file)"})
+        (let [name (export-name)]
+          (when (not name)
+            (vim.notify "No enclosing exported function, running whole file"
+                        vim.log.levels.WARN))
+          (run-bun-test name)))
+      {:desc "Bun test (function under cursor)"})
+
+(lset :n :<leader>rB (fn [] (run-bun-test nil))
+      {:desc "Bun test (whole file)"})
 
 (lset :n :<leader>st ":ScratchIssues <CR>"
       {:desc "Scratch: All Issues"})
