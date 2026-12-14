@@ -95,6 +95,9 @@
 (lset :n :P (fn [] ((. (require :hover) :open)))
                    {:desc "Hover"})
 
+(lset :n :<C-S-P> (fn [] ((. (require :workspace.ts-expand) :step)))
+      {:desc "Expand TS type one level deeper"})
+
 ;; LazyVim's <leader>cf omits lsp_format, so filetypes with only an LSP formatter
 ;; (e.g. json) report "No formatter available"; force the LSP fallback.
 (lset [:n :x] :<leader>cf

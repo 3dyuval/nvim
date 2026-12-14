@@ -136,6 +136,10 @@ local function _24_()
 end
 lset("n", "P", _24_, { desc = "Hover" })
 local function _25_()
+  return require("workspace.ts-expand").step()
+end
+lset("n", "<C-S-P>", _25_, { desc = "Expand TS type one level deeper" })
+local function _26_()
   return require("conform").format({ lsp_format = "fallback" })
 end
-return lset({ "n", "x" }, "<leader>cf", _25_, { desc = "Format" })
+return lset({ "n", "x" }, "<leader>cf", _26_, { desc = "Format" })

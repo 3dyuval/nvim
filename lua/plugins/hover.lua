@@ -1,19 +1,13 @@
 -- [nfnl] fnl/plugins/hover.fnl
 local function _1_()
   local tweak = require("colortweak.tweak")
-  local function _2_(params, done)
-    return false
-  end
-  do
-    local _ = { name = "HOVER-TEST", priority = 175, execute = _2_, enabled = false }
-  end
   require("hover").config({
     providers = {
+      "workspace.ts-expand-hover",
       "hover.providers.diagnostic",
       "hover.providers.lsp",
       "hover.providers.fold_preview",
       "hover.providers.man",
-      "hover.providers.highlight",
     },
     preview_opts = { border = "rounded" },
     title = true,
