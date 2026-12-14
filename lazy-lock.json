@@ -92,6 +92,7 @@
   "nvim-web-devicons": { "branch": "master", "commit": "ff24e6b2dca4468aceb55418aa6938273dadb8eb" },
   "octo.nvim": { "branch": "master", "commit": "4b229445735c394ad9659ab28dc9285a26782356" },
   "oil.nvim": { "branch": "master", "commit": "a4f13bead0adbae0744ed8b9920144c9852e8a0f" },
+  "onedarkpro.nvim": { "branch": "main", "commit": "24c806cb85c1f84d9faaff457cf7aa87c685a070" },
   "onoma.nvim": { "branch": "main", "commit": "2b1777597848df8ee301764c288167ae89854d1f" },
   "osaka-jade.nvim": { "branch": "main", "commit": "583df123546b00c03ab713daec2fec4a9043d88d" },
   "palenight.nvim": { "branch": "main", "commit": "d78d57b7b795f4cb9a95ca36ddd1643510ac815a" },
