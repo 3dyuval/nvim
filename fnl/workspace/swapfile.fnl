@@ -3,6 +3,10 @@
   {:pattern [:snacks_win :snacks_picker :snacks_explorer]
    :callback (fn [] (set vim.opt_local.swapfile false))})
 
+(vim.api.nvim_create_autocmd :SwapExists
+  {:pattern "*"
+   :callback (fn [] (set vim.v.swapchoice "e"))})
+
 (vim.api.nvim_create_autocmd :BufReadPre
   {:pattern [(.. (vim.fn.expand "~") "/mnt/*")
              (.. (vim.fn.expand "~") "/.sshfs/*")]
