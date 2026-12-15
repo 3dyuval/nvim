@@ -27,16 +27,23 @@ local function drop_region_snippets(_ctx, items)
   return vim.tbl_filter(_3_, items)
 end
 local function _4_()
+  if vim.bo.filetype == "markdown" then
+    return 3
+  else
+    return 1
+  end
+end
+local function _6_()
   return not in_string_or_comment_3f()
 end
-local function _5_()
+local function _7_()
   if vim.fn.getcmdtype() == ":" then
     return { "cmdline" }
   else
     return {}
   end
 end
-local function _7_()
+local function _9_()
   return (vim.fn.getcmdtype() == ":")
 end
 return {
@@ -54,9 +61,10 @@ return {
     opts = {
       snippets = { preset = "luasnip" },
       sources = {
+        min_keyword_length = _4_,
         per_filetype = {
           sql = { "dadbod", "buffer" },
-          markdown = { "lsp", "buffer", "spell", "thesaurus" },
+          markdown = { "lsp", "snippets", "buffer", "spell", "thesaurus" },
           elixir = { "lsp", "buffer", "snippets" },
           mysql = { "dadbod", "buffer" },
           plsql = { "dadbod", "buffer" },
@@ -77,7 +85,7 @@ return {
           AvanteInput = { "avante_commands", "avante_mentions", "avante_files", "avante_shortcuts" },
         },
         providers = {
-          snippets = { score_offset = 10, enabled = _4_, transform_items = drop_region_snippets },
+          snippets = { score_offset = 10, enabled = _6_, transform_items = drop_region_snippets },
           choice = { name = "LuaSnip Choice Nodes", module = "blink-cmp-luasnip-choice", opts = {} },
           lsp = {
             name = "lsp",
@@ -128,7 +136,7 @@ return {
       },
       cmdline = {
         enabled = true,
-        sources = _5_,
+        sources = _7_,
         keymap = {
           preset = "none",
           ["<Up>"] = { "select_prev", "fallback" },
@@ -138,7 +146,7 @@ return {
           ["<C-p>"] = { "select_prev", "fallback" },
           ["<C-n>"] = { "select_next", "fallback" },
         },
-        completion = { list = { selection = { preselect = true } }, menu = { auto_show = _7_ } },
+        completion = { list = { selection = { preselect = true } }, menu = { auto_show = _9_ } },
       },
       completion = {
         list = { selection = { auto_insert = false, preselect = false } },

@@ -28,9 +28,10 @@
   :opts
   {:snippets {:preset :luasnip}
    :sources
-   {:per_filetype
+   {:min_keyword_length (fn [] (if (= vim.bo.filetype :markdown) 3 1))
+    :per_filetype
     {:sql              [:dadbod :buffer]
-     :markdown         [:lsp :buffer :spell :thesaurus]
+     :markdown         [:lsp :snippets :buffer :spell :thesaurus]
      :elixir           [:lsp :buffer :snippets]
      :mysql            [:dadbod :buffer]
      :plsql            [:dadbod :buffer]
