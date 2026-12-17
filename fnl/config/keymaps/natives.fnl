@@ -1,5 +1,22 @@
 (local lset vim.keymap.set)
 
+;; LazyVim maps <C-l> to window-right, clobbering Neovim 0.13's native <C-l>
+;; (redraw / clear search / clear multicursors). It loads keymaps on VeryLazy,
+;; so vim.schedule defers this past that callback to win the race. Closed
+;; wontfix upstream: https://github.com/LazyVim/LazyVim/issues/7265
+;; TODO: disable all LazyVim keymaps (defaults.keymaps = false, issue #238) and
+;; drop this workaround.
+(vim.schedule
+  (fn []
+    (lset :n :<C-l>
+          (fn []
+            (vim.cmd "nohlsearch")
+            (vim.cmd "diffupdate")
+            (vim.api.nvim_buf_clear_namespace 0
+              (vim.api.nvim_create_namespace :nvim.multicursor) 0 -1)
+            (vim.cmd "mode"))
+          {:desc "Redraw / clear search / clear multicursors"})))
+
 ;; g-prefix restores native commands the Graphite/HAEI layer displaced.
 ;; X = delete operator, K = till-backward — so the natives move to g*.
 (lset [:n :x] :gX :X {:desc "Delete before cursor"})

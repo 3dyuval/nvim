@@ -1,5 +1,15 @@
 -- [nfnl] fnl/config/keymaps/natives.fnl
 local lset = vim.keymap.set
+local function _1_()
+  local function _2_()
+    vim.cmd("nohlsearch")
+    vim.cmd("diffupdate")
+    vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+    return vim.cmd("mode")
+  end
+  return lset("n", "<C-l>", _2_, { desc = "Redraw / clear search / clear multicursors" })
+end
+vim.schedule(_1_)
 lset({ "n", "x" }, "gX", "X", { desc = "Delete before cursor" })
 lset({ "n", "x" }, "gK", "K", { desc = "Lookup keyword" })
 lset({ "n", "x" }, "gh", "K", { desc = "Lookup keyword" })
@@ -14,7 +24,7 @@ lset("n", "xx", "dd", { desc = "Cut line (into register)" })
 lset({ "n", "x" }, "X", "D", { desc = "Cut to EOL (into register)" })
 lset("x", "p", '"_dP', { desc = "Paste over selection (keep yank)" })
 lset("x", "P", '"_dp', { desc = "Paste over selection (keep yank)" })
-local function _1_()
+local function _3_()
   vim.api.nvim_buf_set_text(
     0,
     (vim.fn.line(".") - 1),
@@ -25,4 +35,4 @@ local function _1_()
   )
   return vim.fn.cursor((vim.fn.line(".") + 1), 1)
 end
-return lset("n", "<C-j>", _1_, { desc = "Split line here" })
+return lset("n", "<C-j>", _3_, { desc = "Split line here" })
