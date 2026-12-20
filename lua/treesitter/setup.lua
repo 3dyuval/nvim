@@ -42,7 +42,6 @@ local function setup()
     local lang = (vim.treesitter.language.get_lang(ev.match) or ev.match)
     if lang and (lang ~= "") then
       pcall(vim.treesitter.start, ev.buf, lang)
-      vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
       if ev.match == "vue" then
         local function _7_()
           vim.bo[ev.buf]["indentexpr"] = "v:lua.vue_indent()"

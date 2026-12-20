@@ -42,10 +42,6 @@
  :event "BufReadPost"
  :opts
  {:provider_selector provider-selector
-  ;; Auto-fold imports when the buffer opens.
-  :close_fold_kinds_for_ft {:default [:imports]
-                            :typescript [:imports]
-                            :typescriptreact [:imports]}
   :enable_get_fold_virt_text true
   :preview {:mappings {:scrollB "" :scrollF "" :scrollU "" :scrollD ""
                        :scrollE "" :scrollY "" :jump "" :close "q"}}

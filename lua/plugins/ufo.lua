@@ -42,7 +42,6 @@ return {
   event = "BufReadPost",
   opts = {
     provider_selector = provider_selector,
-    close_fold_kinds_for_ft = { default = { "imports" }, typescript = { "imports" }, typescriptreact = { "imports" } },
     enable_get_fold_virt_text = true,
     preview = {
       mappings = {
