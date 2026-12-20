@@ -436,7 +436,6 @@ vim.keymap.set({ "n" }, "o", "<C-o>", { desc = "Jumplist backward" })
 vim.keymap.set({ "n" }, "O", "<C-i>", { desc = "Jumplist forward" })
 
 vim.keymap.set({ "n" }, "'", "gv", { desc = "Repeat last visual selection" })
-vim.keymap.set({ "n", "o", "x" }, "%", "%", { desc = "Jump to matching bracket" })
 
 -- <M-h> (was gE = end of WORD back) reassigned to close-fold + treewalk-out
 -- (fnl/config/keymaps/movement.fnl). <M-o> keeps end-WORD-forward.
