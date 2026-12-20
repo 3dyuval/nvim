@@ -19,7 +19,7 @@ local function _2_()
   symbol = _4_
   return require("dial.config").augends:register_group({
     default = {
-      augend.integer.alias.decimal_int,
+      augend.integer.new({ natural = true }),
       augend.integer.alias.hex,
       augend.constant.alias.bool,
       augend.date.alias["%Y-%m-%d"],

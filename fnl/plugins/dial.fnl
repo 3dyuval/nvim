@@ -24,7 +24,7 @@
          symbol (fn [words] (augend.constant.new {:elements words :word false :cyclic true}))]
      (: (. (require :dial.config) :augends) :register_group
       {:default
-       [augend.integer.alias.decimal_int
+       [(augend.integer.new {:natural true})
         augend.integer.alias.hex
         augend.constant.alias.bool
         (. augend.date.alias "%Y-%m-%d")
