@@ -36,6 +36,8 @@
         (cyclic ["on" "off"])
         (cyclic ["let" "const"])
         (cyclic ["enable" "disable"])
+        (cyclic ["primary" "secondary" "tertiary"])
+        (cyclic ["lighten" "darken"])
         (symbol ["&&" "||"])
         (symbol ["==" "!="])
         (symbol ["<" ">"])]})))}

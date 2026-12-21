@@ -24,15 +24,34 @@ lset("n", "xx", "dd", { desc = "Cut line (into register)" })
 lset({ "n", "x" }, "X", "D", { desc = "Cut to EOL (into register)" })
 lset("x", "p", '"_dP', { desc = "Paste over selection (keep yank)" })
 lset("x", "P", '"_dp', { desc = "Paste over selection (keep yank)" })
-local function _3_()
-  vim.api.nvim_buf_set_text(
-    0,
-    (vim.fn.line(".") - 1),
-    vim.fn.col("."),
-    (vim.fn.line(".") - 1),
-    vim.fn.col("."),
-    { "", "" }
-  )
-  return vim.fn.cursor((vim.fn.line(".") + 1), 1)
+local function add_attribute()
+  local ok, node = pcall(vim.treesitter.get_node)
+  local tag = (ok and node)
+  while tag and (tag:type() ~= "start_tag") and (tag:type() ~= "self_closing_tag") do
+    tag = tag:parent()
+  end
+  if not tag then
+    return vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("i<CR>", true, false, true), "n", false)
+  else
+    local attr = node
+    while attr and (attr:type() ~= "attribute") and (attr:type() ~= "directive_attribute") do
+      attr = attr:parent()
+    end
+    local _, _0, ter, tec = tag:range()
+    local function _3_()
+      if attr then
+        local _1, _2, aer, aec = attr:range()
+        return { aer, aec }
+      else
+        return { ter, (tec - 1) }
+      end
+    end
+    local _let_4_ = _3_()
+    local row = _let_4_[1]
+    local col = _let_4_[2]
+    vim.api.nvim_buf_set_text(0, row, col, row, col, { " " })
+    vim.api.nvim_win_set_cursor(0, { (row + 1), (col + 1) })
+    return vim.cmd("startinsert")
+  end
 end
-return lset("n", "<C-j>", _3_, { desc = "Split line here" })
+return lset("n", "<C-j>", add_attribute, { desc = "Add attribute to tag (smart)" })

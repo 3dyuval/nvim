@@ -8,3 +8,11 @@
 
 ; Template element
 (template_element) @tag.outer
+
+; Attributes (plain + v-bind/v-for/@event directives)
+[
+  (attribute)
+  (directive_attribute)
+] @attribute.outer
+
+(attribute_value) @attribute.inner

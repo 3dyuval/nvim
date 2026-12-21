@@ -25,6 +25,8 @@ local bindings = {
   ["@fold"] = { ["move-next"] = { "]u" }, ["move-prev"] = { "[u" } },
   ["@tag.inner"] = { select = "rt" },
   ["@tag.outer"] = { select = "tt" },
+  ["@attribute.inner"] = { select = "ra" },
+  ["@attribute.outer"] = { select = "ta", ["move-next"] = { "]a" }, ["move-prev"] = { "[a" } },
   ["@jsx_self_closing_element"] = { select = "te" },
 }
 local function query_group(capture)

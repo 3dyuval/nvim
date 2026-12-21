@@ -29,6 +29,10 @@
    "@fold"            {:move-next ["]u"] :move-prev ["[u"]}
    "@tag.inner"       {:select :rt}
    "@tag.outer"       {:select :tt}
+   "@attribute.inner" {:select :ra}
+   "@attribute.outer" {:select    :ta
+                        :move-next ["]a"]
+                        :move-prev ["[a"]}
    ;; @scope capture not present in textobjects.scm — ts/rs intentionally unbound
    "@jsx_self_closing_element" {:select :te}})
 

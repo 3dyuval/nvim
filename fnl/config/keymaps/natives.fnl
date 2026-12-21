@@ -43,12 +43,33 @@
 (lset :x :p "\"_dP" {:desc "Paste over selection (keep yank)"})
 (lset :x :P "\"_dp" {:desc "Paste over selection (keep yank)"})
 
-;; Insert newline at cursor without staying in insert mode.
-(lset :n :<C-j>
-      (fn []
-        (vim.api.nvim_buf_set_text 0
-          (- (vim.fn.line ".") 1) (vim.fn.col ".")
-          (- (vim.fn.line ".") 1) (vim.fn.col ".")
-          ["" ""])
-        (vim.fn.cursor (+ (vim.fn.line ".") 1) 1))
-      {:desc "Split line here"})
+;; Smart add-attribute: insert ` =""` after the attribute under the cursor (or
+;; before `>` if on none), then drop into insert between the quotes. Falls back
+;; to a plain line split if the cursor isn't inside an html/vue tag.
+(fn add-attribute []
+  (let [(ok node) (pcall vim.treesitter.get_node)]
+    (var tag (and ok node))
+    (while (and tag
+                (not= (tag:type) :start_tag)
+                (not= (tag:type) :self_closing_tag))
+      (set tag (tag:parent)))
+    (if (not tag)
+        (vim.api.nvim_feedkeys
+          (vim.api.nvim_replace_termcodes "i<CR>" true false true) "n" false)
+        (let []
+          (var attr node)
+          (while (and attr
+                      (not= (attr:type) :attribute)
+                      (not= (attr:type) :directive_attribute))
+            (set attr (attr:parent)))
+          (let [[_ _ ter tec] [(tag:range)]
+                ;; insert after the current attribute, else just before `>`
+                [row col] (if attr
+                              (let [[_ _ aer aec] [(attr:range)]] [aer aec])
+                              [ter (- tec 1)])]
+            (vim.api.nvim_buf_set_text 0 row col row col [" "])
+            (vim.api.nvim_win_set_cursor 0 [(+ row 1) (+ col 1)])
+            (vim.cmd "startinsert"))))))
+
+(lset :n :<C-j> add-attribute
+      {:desc "Add attribute to tag (smart)"})

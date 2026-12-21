@@ -13,5 +13,6 @@
 (require :config.keymaps.code)
 (require :config.keymaps.yank)
 (require :config.keymaps.inspect)
+(require :config.keymaps.surround)
 (require :config.keymaps.utils)
 
