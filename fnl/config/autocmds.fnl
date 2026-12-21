@@ -23,6 +23,7 @@
 
 ;; UI
 (require :workspace.kitty-padding)
+(require :workspace.mode-cursor)
 (require :workspace.claude-windows)
 
 ;; Misc one-offs
