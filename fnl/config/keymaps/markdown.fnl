@@ -6,11 +6,19 @@
       (if (= (type tail) :string)
           (vim.keymap.set :n lhs (.. "<Cmd>" base tail "<CR>")
                           {:buffer bufnr :silent true :desc (.. base tail)})
+          ;; {:fn :desc} leaf: run a lua fn instead of an Ex command
+          (and (= (type tail) :table) tail.fn)
+          (vim.keymap.set :n lhs tail.fn {:buffer bufnr :desc tail.desc})
           (register-checkmate bufnr lhs tail)))))
 
+;; <leader>t<CR>: check the todo under the cursor; on a plain line, create one.
+(fn smart-check-or-create []
+  (let [cm (require :checkmate)]
+    (if (cm.get_todo) (cm.check) (cm.create))))
+
 (local tree
-  {:<leader>t {:t "create"
-               :<CR> "toggle"
+  {:<leader>t {:<CR> {:fn smart-check-or-create
+                      :desc "Check todo (create if none)"}
                :y "check"
                :x "uncheck"
                :c "archive"

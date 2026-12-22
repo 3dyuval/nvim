@@ -10,16 +10,25 @@ local function register_checkmate(bufnr, prefix, node)
         ("<Cmd>" .. base .. tail .. "<CR>"),
         { buffer = bufnr, silent = true, desc = (base .. tail) }
       )
+    elseif (type(tail) == "table") and tail.fn then
+      vim.keymap.set("n", lhs, tail.fn, { buffer = bufnr, desc = tail.desc })
     else
       register_checkmate(bufnr, lhs, tail)
     end
   end
   return nil
 end
+local function smart_check_or_create()
+  local cm = require("checkmate")
+  if cm.get_todo() then
+    return cm.check()
+  else
+    return cm.create()
+  end
+end
 local tree = {
   ["<leader>t"] = {
-    t = "create",
-    ["<CR>"] = "toggle",
+    ["<CR>"] = { fn = smart_check_or_create, desc = "Check todo (create if none)" },
     y = "check",
     x = "uncheck",
     c = "archive",
@@ -37,14 +46,14 @@ local function register_links(bufnr)
   return vim.keymap.set("v", "<leader>tl", "gl", { buffer = bufnr, desc = "Add link (visual)" })
 end
 local group = vim.api.nvim_create_augroup("checkmate_keymaps", { clear = true })
-local function _2_(ev)
+local function _3_(ev)
   return register_checkmate(ev.buf, "", tree)
 end
-vim.api.nvim_create_autocmd("FileType", { pattern = "markdown", group = group, callback = _2_ })
-local function _3_(ev)
+vim.api.nvim_create_autocmd("FileType", { pattern = "markdown", group = group, callback = _3_ })
+local function _4_(ev)
   return register_links(ev.buf)
 end
 return vim.api.nvim_create_autocmd(
   "FileType",
-  { pattern = { "markdown", "text", "feature", "gitcommit" }, group = group, callback = _3_ }
+  { pattern = { "markdown", "text", "feature", "gitcommit" }, group = group, callback = _4_ }
 )
