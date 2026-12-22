@@ -6,6 +6,8 @@ colorscheme.lua
 
 usage_data.json
 nvim.log
+# Runtime package lock written by Neovim's pack machinery
+nvim-pack-lock.json
 
 # Local shell / env dotfiles (not part of the nvim config)
 .bash_profile
