@@ -1,14 +1,11 @@
 -- [nfnl] fnl/workspace/mode-cursor.fnl
-vim.o.guicursor = table.concat(
-  {
-    "n-sm:block-CursorNormal",
-    "i-ci-ve:ver25-CursorInsert",
-    "v:block-CursorVisual",
-    "r-cr-o:hor20-CursorReplace",
-    "c:block-CursorCommand",
-  },
-  ","
-)
+vim.o.guicursor = table.concat({
+  "n-sm:block-CursorNormal",
+  "i-ci-ve:ver25-CursorInsert",
+  "v:block-CursorVisual",
+  "r-cr-o:hor20-CursorReplace",
+  "c:block-CursorCommand",
+}, ",")
 local fallback =
   { normal = "#7aa2f7", insert = "#9ece6a", visual = "#bb9af7", replace = "#f7768e", command = "#e0af68" }
 local function apply()
