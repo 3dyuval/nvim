@@ -142,9 +142,6 @@
               ((. (require :workspace.pkg-scripts) :file-to-qf) test-file))))
       {:desc "Vitest -> quickfix (current file)"})
 
-(lset :n :<leader>st ":ScratchIssues <CR>"
-      {:desc "Scratch: All Issues"})
-
 (lset :n :<leader>?
       (fn [] ((. (require :which-key) :show) {:global false}))
       {:desc "Which-key: this buffer's keymaps"})

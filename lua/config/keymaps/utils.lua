@@ -198,7 +198,6 @@ local function _27_()
   end
 end
 lset("n", "<leader>rq", _27_, { desc = "Vitest -> quickfix (current file)" })
-lset("n", "<leader>st", ":ScratchIssues <CR>", { desc = "Scratch: All Issues" })
 local function _29_()
   return require("which-key").show({ global = false })
 end
