@@ -10,6 +10,16 @@
    :u {:cmd code.remove_unused_imports     :desc "Remove unused imports"}
    :F {:cmd code.fix_all                   :desc "Fix all diagnostics"}
    :V {:cmd code.select_ts_version         :desc "Select TS workspace version"}
-   :t {:cmd editor.typescript_check        :desc "TypeScript check (tsc)"}
-   :g {:cmd editor.typescript_check_go     :desc "TypeScript check (tsgo)"}
    :C {:cmd ":Claude<CR>"                  :desc "Claude replace"}})
+
+;; TS checks live on grT/grG in TS/JS buffers only; elsewhere grT stays LSP
+;; go-to-definition (list).
+(local ts-check-group (vim.api.nvim_create_augroup :ts_check_keymaps {:clear true}))
+(vim.api.nvim_create_autocmd :FileType
+  {:pattern [:typescript :typescriptreact :javascript :javascriptreact :vue]
+   :group ts-check-group
+   :callback (fn [ev]
+               (vim.keymap.set :n :grT editor.typescript_check
+                               {:buffer ev.buf :desc "TypeScript check (tsc)"})
+               (vim.keymap.set :n :grG editor.typescript_check_go
+                               {:buffer ev.buf :desc "TypeScript check (tsgo)"}))})
