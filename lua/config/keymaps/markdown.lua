@@ -26,7 +26,16 @@ local function smart_check_or_create()
     return cm.create()
   end
 end
+local function toggle_or_create_checked()
+  local cm = require("checkmate")
+  if cm.get_todo() then
+    return cm.toggle()
+  else
+    return cm.create({ target_state = "checked" })
+  end
+end
 local tree = {
+  ["<C-S-CR>"] = { fn = toggle_or_create_checked, desc = "Toggle todo (create checked if none)" },
   ["<leader>t"] = {
     ["<CR>"] = { fn = smart_check_or_create, desc = "Check todo (create if none)" },
     y = "check",
@@ -46,14 +55,14 @@ local function register_links(bufnr)
   return vim.keymap.set("v", "<leader>tl", "gl", { buffer = bufnr, desc = "Add link (visual)" })
 end
 local group = vim.api.nvim_create_augroup("checkmate_keymaps", { clear = true })
-local function _3_(ev)
+local function _4_(ev)
   return register_checkmate(ev.buf, "", tree)
 end
-vim.api.nvim_create_autocmd("FileType", { pattern = "markdown", group = group, callback = _3_ })
-local function _4_(ev)
+vim.api.nvim_create_autocmd("FileType", { pattern = "markdown", group = group, callback = _4_ })
+local function _5_(ev)
   return register_links(ev.buf)
 end
 return vim.api.nvim_create_autocmd(
   "FileType",
-  { pattern = { "markdown", "text", "feature", "gitcommit" }, group = group, callback = _4_ }
+  { pattern = { "markdown", "text", "feature", "gitcommit" }, group = group, callback = _5_ }
 )

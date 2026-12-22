@@ -16,8 +16,15 @@
   (let [cm (require :checkmate)]
     (if (cm.get_todo) (cm.check) (cm.create))))
 
+;; <C-S-CR>: toggle the todo under the cursor; on a plain line, create a checked one.
+(fn toggle-or-create-checked []
+  (let [cm (require :checkmate)]
+    (if (cm.get_todo) (cm.toggle) (cm.create {:target_state :checked}))))
+
 (local tree
-  {:<leader>t {:<CR> {:fn smart-check-or-create
+  {:<C-S-CR> {:fn toggle-or-create-checked
+              :desc "Toggle todo (create checked if none)"}
+   :<leader>t {:<CR> {:fn smart-check-or-create
                       :desc "Check todo (create if none)"}
                :y "check"
                :x "uncheck"
