@@ -90,6 +90,16 @@
 (lset [ :n :o :x ] :b :b {:desc "Word back" :noremap true})
 (lset [ :n :o :x ] :B :B {:desc "WORD back" :noremap true})
 
+;; comment nav on braces; the freed ( ) take the braces' old paragraph moves
+;; (normal only, so d( / d) sentence deletes stay native).
+(lset [ :n :o :x ] "{" "[m" {:desc "Prev comment start" :noremap true})
+(lset [ :n :o :x ] "}" "]m" {:desc "Next comment start" :noremap true})
+(lset :n "(" "{" {:desc "Prev paragraph" :noremap true})
+(lset :n ")" "}" {:desc "Next paragraph" :noremap true})
+;; diagnostics on brackets (o/x too: d]] deletes up to the next diagnostic).
+(lset [ :n :o :x ] "[[" "[d" {:desc "Prev diagnostic" :noremap true})
+(lset [ :n :o :x ] "]]" "]d" {:desc "Next diagnostic" :noremap true})
+
 ;; buffer paging, wraps at ends.
 (lset :n :<C-k> "<cmd>bprevious<cr>" {:desc "Previous buffer"})
 (lset :n :<C-y> "<cmd>bnext<cr>" {:desc "Next buffer"})
