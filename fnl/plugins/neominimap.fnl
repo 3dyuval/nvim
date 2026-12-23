@@ -7,7 +7,7 @@
          ;; No sign column in minimap windows — its auto-gutter was the empty
          ;; left strip in files with signs (e.g. Vue). Dropping sign-mode git
          ;; annotations in exchange.
-         (set vim.g.neominimap {:auto_enable true
+         (set vim.g.neominimap {:auto_enable false
                                 :layout "float"
                                 :git {:enabled false}
                                 :winopt (fn [opt _winid]

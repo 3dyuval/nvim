@@ -7,11 +7,11 @@ local function _1_()
     return nil
   end
   vim.g.neominimap = {
-    auto_enable = true,
     layout = "float",
     git = { enabled = false },
     winopt = _2_,
     float = { minimap_width = 10, max_minimap_height = 12, window_border = "rounded", margin = { right = 1, top = 1 } },
+    auto_enable = false,
   }
   return nil
 end
