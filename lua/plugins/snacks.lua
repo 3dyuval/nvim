@@ -14,6 +14,9 @@ return {
     opts = {
       image = { enabled = true },
       notifier = { top_down = false },
+      -- Don't intercept :edit <dir>; the builtin dir.lua viewer owns directory
+      -- buffers. The explorer picker (picker.sources.explorer) stays as-is.
+      explorer = { replace_netrw = false },
       gh = {
         keys = {
           comment = false, -- Disable "a" for "Add Comment" - conflicts with Graphite down
@@ -364,9 +367,6 @@ return {
                   -- Git status navigation
                   ["<C-Down>"] = "explorer_git_next", -- Next git status file
                   ["<C-Up>"] = "explorer_git_prev", -- Previous git status file
-                  -- Conflict navigation (using error navigation as proxy for conflicts)
-                  ["]]"] = "explorer_warn_next", -- Next conflict/error
-                  ["[["] = "explorer_error_prev", -- Previous conflict/error
                   ["d"] = false, -- Disable default 'd' delete binding
                   ["D"] = "diff",
                   ["r"] = "explorer_add", -- Create file/folder
