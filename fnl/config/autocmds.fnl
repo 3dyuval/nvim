@@ -12,6 +12,7 @@
 (require :workspace.tailwind)
 
 ;; Filetypes & buffers
+(require :workspace.dir)
 (require :workspace.filetypes)
 (require :workspace.cursor-restore)
 (require :workspace.text-ft)

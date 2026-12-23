@@ -764,7 +764,7 @@ M.context_menu = function(picker, item)
     end
     local options = {}
     local acts = {}
-    table.insert(options, "\243\176\143\135 Open in oil")
+    table.insert(options, "\243\176\136\143 Open dir listing")
     local function _100_()
       local dir
       if item.dir then
@@ -773,7 +773,7 @@ M.context_menu = function(picker, item)
         dir = vim.fn.fnamemodify(item.file, ":h")
       end
       picker:close()
-      return require("oil").open_float(dir)
+      return vim.cmd.edit(vim.fn.fnameescape(dir))
     end
     table.insert(acts, _100_)
     table.insert(options, "\243\176\145\149 Rename")
