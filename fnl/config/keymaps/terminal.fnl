@@ -1,4 +1,21 @@
 (local lset vim.keymap.set)
+
+(lset [:n :x] :<leader>rs
+      (fn [] ((. (require :workspace.kitty-send) :send)))
+      {:desc "Kitty: send line/selection"})
+
+(lset :n :<leader>rr
+      (fn [] ((. (require :workspace.kitty-send) :open) :hsplit))
+      {:desc "Kitty: open runner (bottom)"})
+
+(lset :n :<leader>rR
+      (fn [] ((. (require :workspace.kitty-send) :open) :vsplit))
+      {:desc "Kitty: open runner (right)"})
+
+(lset :n :<leader>rp
+      (fn [] ((. (require :workspace.pkg-scripts) :pick)))
+      {:desc "Run package.json script -> quickfix"})
+
 (lset :t :<C-w>
       (fn []
         (local win (vim.api.nvim_get_current_win))
@@ -7,6 +24,7 @@
         (vim.schedule (fn [] (pcall vim.api.nvim_win_close win false))))
       {:desc "Close terminal window"})
 ;; literals = kitty CSI-u for ctrl+shift+e/a (see ~/.config/kitty passthrough)
+;;
 (lset :t "\x1b[101;6u" "<C-\\><C-n><C-u>" {:desc "Scroll up in terminal"})
 (lset :t "\x1b[97;6u"  "<C-\\><C-n><C-d>" {:desc "Scroll down in terminal"})
 
@@ -21,31 +39,3 @@
           (vim.schedule (fn [] ((. (require :smart-splits) dir)))))
         {:desc (.. "Window " (string.gsub dir "move_cursor_" ""))}))
 
-(fn goto-nearest-terminal [insert?]
-  (var focused false)
-  (each [_ win (ipairs (vim.api.nvim_tabpage_list_wins 0)) :until focused]
-    (let [buf (vim.api.nvim_win_get_buf win)
-          name (vim.api.nvim_buf_get_name buf)]
-      (when (name:match "^term://")
-        (vim.api.nvim_set_current_win win)
-        (set focused true))))
-  (when (not focused)
-    (var best nil)
-    (var best-used -1)
-    (each [_ b (ipairs (vim.fn.getbufinfo))]
-      (when (and (= b.loaded 1) (b.name:match "^term://") (> b.lastused best-used))
-        (set best b.bufnr)
-        (set best-used b.lastused)))
-    (if best
-        (vim.api.nvim_set_current_buf best)
-        (do
-          (vim.cmd "belowright split")
-          (vim.cmd "terminal"))))
-  (when insert?
-    (vim.cmd "startinsert")))
-
-(lset :n "<leader>tt" (fn [] (goto-nearest-terminal false))
-      {:desc "Go to nearest terminal"})
-
-(lset :n "<leader>tr" (fn [] (goto-nearest-terminal true))
-      {:desc "Go to nearest terminal (insert)"})

@@ -1,12 +1,6 @@
 (local lset vim.keymap.set)
 (local {: del-very-lazy} (require :config.keymaps.register))
 
-(del-very-lazy :n [:<leader>fE])
-(lset :n :<leader>sE
-      (fn []
-        ((. (require :utils.picker-extensions) :open_explorer)
-         {:layout {:preset :sidebar} :focus :list :auto_close false}))
-      {:desc "Explorer (persistent, no auto-close)"})
 
 (lset :n :<leader>rg
       (fn []
@@ -52,6 +46,3 @@
           (vim.api.nvim_feedkeys (.. "/" last) :t false)))
       {:desc "Search prefilled with last term"})
 
-(lset :n :<leader>/
-      (fn [] (Snacks.picker.grep))
-      {:desc "Grep (top level)"})

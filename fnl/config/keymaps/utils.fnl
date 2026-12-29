@@ -21,12 +21,32 @@
 (lset :n :<leader>rq test.run_vitest_qf
       {:desc "Vitest -> quickfix (current file)"})
 
+(fn show-shortcuts []
+  ((. (require :which-key) :show) {:global false}))
+
+(fn buffer-has-local-maps? []
+  (let [buf (vim.api.nvim_get_current_buf)]
+    (or (> (length (vim.api.nvim_buf_get_keymap buf :n)) 0)
+        (> (length (vim.api.nvim_buf_get_keymap buf :x)) 0)
+        (> (length (vim.api.nvim_buf_get_keymap buf :v)) 0)
+        (> (length (vim.api.nvim_buf_get_keymap buf :i)) 0))))
+
 (lset :n :<leader>?
-      (fn [] ((. (require :which-key) :show) {:global false}))
+      show-shortcuts
       {:desc "Which-key: this buffer's keymaps"})
+
+(lset :n :?
+      (fn []
+        (if (buffer-has-local-maps?)
+            (show-shortcuts)
+            (vim.api.nvim_feedkeys :? :n false)))
+      {:desc "Shortcuts / search backward"})
 
 (lset :n :<leader>gG ":DiffviewGraph<CR>"
       {:desc "Diffview graph"})
+
+(lset :n :<leader>gD ":DiffBandit git<CR>"
+      {:desc "DiffBandit worktree diff"})
 
 (lset :n :<leader>gn
       (fn [] (vim.cmd (.. "Neogit kind=vsplit cwd=" (vim.fn.expand "%:p:h"))))

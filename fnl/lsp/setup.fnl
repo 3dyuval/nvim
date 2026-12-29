@@ -59,6 +59,11 @@
 ;; + incomplete .vue completion. tsconfig/jsconfig first re-roots vtsls at client/.
 (local ts-root-markers [:tsconfig.json :jsconfig.json :package.json :.git])
 
+(vim.lsp.config :lua-language-server
+                ;; TODO: hide table indices inlay hints
+                {:settings {}}
+
+                )
 (vim.lsp.config :vtsls
                 ;; vtsls is the TS companion for vue_ls's hybrid mode (mandatory since
                 ;; Volar 3.0 removed takeover mode). It attaches to .vue and loads

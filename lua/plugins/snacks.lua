@@ -622,7 +622,7 @@ return {
         mode = { "n", "x" },
       },
       {
-        "<leader>se",
+        "<leader>se", -- [s]earch([e]diting)
         function()
           -- Get list of currently opened buffer file paths
           local open_files = {}
