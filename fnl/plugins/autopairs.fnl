@@ -11,5 +11,18 @@
   :opts {:opts {:enable_close true
                 :enable_rename true
                 :enable_close_on_slash false}}}
+ {1 "3dyuval/tabout.nvim"
+  :lazy false
+  :priority 1000
+  :opts {:tabkey :<Tab>
+         :backwards_tabkey :<S-Tab>
+         :act_as_tab true
+         :act_as_shift_tab false
+         :default_tab :<C-t>
+         :default_shift_tab :<C-d>
+         :enable_backwards true
+         :completion false
+         :ignore_beginning true
+         :exclude []}}
  {1 "nvim-mini/mini.pairs"
   :enabled false}]
