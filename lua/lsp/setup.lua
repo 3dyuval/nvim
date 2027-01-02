@@ -200,6 +200,14 @@ local function goto_definition_first()
 end
 vim.keymap.set("n", "grt", goto_definition_first, { desc = "Go to definition (first)" })
 vim.keymap.set("n", "grT", vim.lsp.buf.definition, { desc = "Go to definition (list)" })
+local function _15_()
+  if vim.bo.filetype == "vue" then
+    return require("lsp.vue-symbols").pick("bottom")
+  else
+    return require("snacks").picker.lsp_symbols({ layout = "bottom" })
+  end
+end
+vim.keymap.set("n", "grs", _15_, { desc = "Symbols" })
 vim.diagnostic.config({
   underline = true,
   severity_sort = true,
@@ -214,7 +222,7 @@ vim.diagnostic.config({
   update_in_insert = false,
   virtual_text = false,
 })
-local function _15_(ev)
+local function _17_(ev)
   local client = vim.lsp.get_client_by_id(ev.data.client_id)
   local buf = ev.buf
   if client and client:supports_method("textDocument/inlayHint") and (vim.bo[buf].buftype == "") then
@@ -223,9 +231,9 @@ local function _15_(ev)
     return nil
   end
 end
-vim.api.nvim_create_autocmd("LspAttach", { callback = _15_ })
-local function _17_()
+vim.api.nvim_create_autocmd("LspAttach", { callback = _17_ })
+local function _19_()
   return require("utils.files").smart_references()
 end
-vim.keymap.set("n", "<leader>cx", _17_, { desc = "Smart References" })
+vim.keymap.set("n", "<leader>cx", _19_, { desc = "Smart References" })
 return vim.keymap.set("n", "<leader>cL", "<cmd>LspInfo<cr>", { desc = "LSP Info" })

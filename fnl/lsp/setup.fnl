@@ -261,8 +261,12 @@
 (vim.keymap.set :n :grT vim.lsp.buf.definition
                 {:desc "Go to definition (list)"})
 
-;; grs: document-symbols picker lives on onoma.nvim's spec now
-;; (fnl/plugins/onoma.fnl → Snacks.picker.get_symbols).
+(vim.keymap.set :n :grs
+                (fn []
+                  (if (= vim.bo.filetype :vue)
+                      ((. (require :lsp.vue-symbols) :pick) :bottom)
+                      ((. (require :snacks) :picker :lsp_symbols) {:layout :bottom})))
+                {:desc :Symbols})
 
 ;; --- Native replacement for LazyVim's nvim-lspconfig config layer ---
 ;; LazyVim's lsp/init.lua config fn is disabled in lua/plugins/lsp.lua. The only

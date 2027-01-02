@@ -14,6 +14,6 @@ return {
   enabled = true,
   version = "*",
   cmd = "Onoma",
-  keys = { { "grs", _1_, mode = { "n" }, desc = "Symbols", silent = true } },
+  keys = { { "<leader>ss", _1_, mode = { "n" }, desc = "Symbols", silent = true } },
   config = _2_,
 }

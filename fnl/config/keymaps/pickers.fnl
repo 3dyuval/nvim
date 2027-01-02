@@ -1,12 +1,8 @@
 (local lset vim.keymap.set)
 
-(lset :n :<leader>ss
-      (fn [] (Snacks.picker.pickers))
-      {:desc "Pickers (all snacks pickers)"})
-
 (lset :n :<leader><leader>
-      (fn [] (Snacks.picker.resume))
-      {:desc "Resume last picker"})
+      (fn [] (vim.cmd "Yazi"))
+      {:desc "Yazi at current file"})
 
 (lset :n :<leader>sr
       (fn []
