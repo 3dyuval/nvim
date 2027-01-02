@@ -11,6 +11,9 @@
                        :border :single
                        :winhighlight "Normal:AerialNormal,FloatBorder:AerialBorder,NormalFloat:AerialNormal,CursorLine:AerialCursorLine"}}
         :backend [:lsp :treesitter]
+        :filter_kind {:_ [:Class :Constructor :Enum :Function :Interface
+                          :Module :Method :Struct]
+                      :fennel false}
         :lazy true
         :attach_mode :global
         :skip_builtins true
