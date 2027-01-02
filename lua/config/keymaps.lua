@@ -148,7 +148,7 @@ map({
 -- <leader>y* clipboard/path-copy (was <leader>p) migrated to fnl/config/keymaps/yank.fnl
 
 -- <leader>c* code actions migrated to fnl/config/keymaps/code.fnl
--- (gD/gR dropped — deprecated to native grt/grr in lsp/setup.fnl)
+-- (gD/gR dropped — deprecated to native grt/grr in fnl/config/keymaps/lsp.fnl)
 
 map({
   [ctrl] = {

@@ -1,4 +1,2 @@
-return {
-  "Olical/nfnl",
-  ft = "fennel", -- Load when opening Fennel files
-}
+-- [nfnl] fnl/plugins/nfnl.fnl
+return { "Olical/nfnl", ft = "fennel" }

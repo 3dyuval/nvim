@@ -1,3 +1,4 @@
+-- [nfnl] fnl/plugins/lazydev.fnl
 return {
   "folke/lazydev.nvim",
   ft = "lua",
@@ -5,7 +6,7 @@ return {
   opts = {
     library = {
       { path = "${3rd}/luv/library" },
-      { path = vim.env.VIMRUNTIME .. "/lua" },
+      { path = (vim.env.VIMRUNTIME .. "/lua") },
       { path = "snacks.nvim" },
       { path = "lazy.nvim" },
     },

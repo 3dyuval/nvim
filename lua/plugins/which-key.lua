@@ -1,23 +1,22 @@
+-- [nfnl] fnl/plugins/which-key.fnl
 return {
   "folke/which-key.nvim",
   event = "VeryLazy",
   opts = {
     spec = {},
-    triggers = {
-      { "<auto>", mode = "nxs" }, -- exclude operator-pending ("o") so cs([ etc. work
-    },
+    triggers = { { "<auto>", mode = "nxs" } },
     plugins = {
-      spelling = false,
       presets = {
-        operators = false,
+        g = false,
         motions = false,
+        nav = false,
+        operators = false,
         text_objects = false,
         windows = false,
-        nav = false,
         z = false,
-        g = false,
       },
-      registers = false, -- Disable register preview to avoid command-line interference
+      registers = false,
+      spelling = false,
     },
   },
 }
