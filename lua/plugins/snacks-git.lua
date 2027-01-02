@@ -9,7 +9,7 @@ return {
           actions = {
             branch_actions_menu = function(picker)
               -- Use the centralized picker-extensions for branch actions
-              local picker_extensions = require("utils.picker-extensions")
+              local picker_extensions = require("workspace.picker-extensions")
               local item = picker_extensions.get_current_item(picker)
               picker_extensions.context_menu(picker, item)
             end,

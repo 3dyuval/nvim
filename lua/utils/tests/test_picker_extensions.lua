@@ -7,7 +7,7 @@ local M = {}
 function M.test_core_utilities()
   print("Testing core picker utility functions...")
 
-  local picker_ext = require("utils.picker-extensions")
+  local picker_ext = require("workspace.picker-extensions")
 
   -- Test validate_picker function through public APIs
   local valid_picker = {

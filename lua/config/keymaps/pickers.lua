@@ -5,7 +5,7 @@ local function _1_()
 end
 lset("n", "<leader><leader>", _1_, { desc = "Yazi at current file" })
 local function _2_()
-  return require("utils.picker-extensions").open_explorer({
+  return require("workspace.picker-extensions").open_explorer({
     layout = { preset = "sidebar" },
     focus = "list",
     auto_close = false,

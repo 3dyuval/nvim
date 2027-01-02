@@ -30,7 +30,7 @@
 --
 -- =============================================================================
 -- Feature: Rename from file picker (key: r)
--- Implementation: lua/utils/picker-extensions.lua:1021
+-- Implementation: lua/workspace/picker-extensions.lua:1021
 -- =============================================================================
 --
 -- Scenario: Rename file from picker
@@ -44,7 +44,7 @@
 --
 -- =============================================================================
 -- Feature: Move multiple selected items (bulk move) (key: m)
--- Implementation: lua/utils/picker-extensions.lua:1295
+-- Implementation: lua/workspace/picker-extensions.lua:1295
 -- =============================================================================
 --
 -- Scenario: Move multiple selected files to a directory
@@ -69,7 +69,7 @@
 --
 -- =============================================================================
 -- Feature: Rename from directory picker (key: r)
--- Implementation: lua/utils/picker-extensions.lua:1117
+-- Implementation: lua/workspace/picker-extensions.lua:1117
 -- =============================================================================
 --
 -- Scenario: Rename directory from picker
@@ -83,7 +83,7 @@
 --
 -- =============================================================================
 -- Feature: Rename from context menu (󰑕 Rename option)
--- Implementation: lua/utils/picker-extensions.lua:1645
+-- Implementation: lua/workspace/picker-extensions.lua:1645
 -- =============================================================================
 --
 -- Scenario: Rename file from context menu

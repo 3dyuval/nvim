@@ -1,4 +1,4 @@
--- [nfnl] fnl/utils/picker-extensions.fnl
+-- [nfnl] fnl/workspace/picker-extensions.fnl
 local M = {}
 local explorer_layout = (vim.g.explorer_layout or "sidebar")
 local function floating_layout_3f(preset)

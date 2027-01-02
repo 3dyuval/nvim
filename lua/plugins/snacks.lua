@@ -2,7 +2,7 @@
 
 -- Use shared explorer from picker-extensions
 local open_explorer = function(opts)
-  require("utils.picker-extensions").open_explorer(opts)
+  require("workspace.picker-extensions").open_explorer(opts)
 end
 
 return {
@@ -228,12 +228,12 @@ return {
         actions = {
           copy = {
             action = function(picker, item)
-              require("utils.picker-extensions").actions.copy(picker, item)
+              require("workspace.picker-extensions").actions.copy(picker, item)
             end,
           },
           toggle_layout = {
             action = function(picker)
-              require("utils.picker-extensions").actions.toggle_layout(picker)
+              require("workspace.picker-extensions").actions.toggle_layout(picker)
             end,
           },
         },
@@ -278,7 +278,7 @@ return {
             },
             -- Custom formatter that respects tree toggle (hides tree lines in flat mode)
             format = function(item, picker)
-              return require("utils.picker-extensions").format_file_tree_aware(item, picker)
+              return require("workspace.picker-extensions").format_file_tree_aware(item, picker)
             end,
             -- filter = function(item)
             --   -- Default explorer behavior - show all files and directories
@@ -304,12 +304,12 @@ return {
               },
               open_multiple_buffers = {
                 action = function(picker)
-                  require("utils.picker-extensions").actions.open_multiple_buffers(picker)
+                  require("workspace.picker-extensions").actions.open_multiple_buffers(picker)
                 end,
               },
               copy_file_path = {
                 action = function(picker, item)
-                  require("utils.picker-extensions").actions.copy_file_path(picker, item)
+                  require("workspace.picker-extensions").actions.copy_file_path(picker, item)
                 end,
               },
               search_in_directory = {
@@ -319,27 +319,27 @@ return {
               },
               diff = {
                 action = function(picker)
-                  require("utils.picker-extensions").actions.diff_selected(picker)
+                  require("workspace.picker-extensions").actions.diff_selected(picker)
                 end,
               },
               context_menu = {
                 action = function(picker, item)
-                  require("utils.picker-extensions").actions.context_menu(picker, item)
+                  require("workspace.picker-extensions").actions.context_menu(picker, item)
                 end,
               },
               toggle_tree = {
                 action = function(picker)
-                  require("utils.picker-extensions").actions.toggle_tree(picker)
+                  require("workspace.picker-extensions").actions.toggle_tree(picker)
                 end,
               },
               confirm_multi = {
                 action = function(picker, item, action)
-                  require("utils.picker-extensions").actions.confirm_multi(picker, item, action)
+                  require("workspace.picker-extensions").actions.confirm_multi(picker, item, action)
                 end,
               },
               toggle_layout = {
                 action = function(picker)
-                  require("utils.picker-extensions").actions.toggle_layout(picker)
+                  require("workspace.picker-extensions").actions.toggle_layout(picker)
                 end,
               },
             },
@@ -406,7 +406,7 @@ return {
             actions = {
               context_menu = {
                 action = function(picker, item)
-                  require("utils.picker-extensions").actions.context_menu(picker, item)
+                  require("workspace.picker-extensions").actions.context_menu(picker, item)
                 end,
               },
             },
@@ -426,7 +426,7 @@ return {
             actions = {
               buffer_context_menu = {
                 action = function(picker, item)
-                  require("utils.picker-extensions").actions.buffer_context_menu(picker, item)
+                  require("workspace.picker-extensions").actions.buffer_context_menu(picker, item)
                 end,
               },
             },
@@ -444,7 +444,7 @@ return {
             actions = {
               git_context_menu = {
                 action = function(picker, item)
-                  require("utils.picker-extensions").actions.git_context_menu(picker, item)
+                  require("workspace.picker-extensions").actions.git_context_menu(picker, item)
                 end,
               },
               search_in_directory = {
@@ -471,7 +471,7 @@ return {
                 keys = {
                   ["p"] = function(picker, item)
                     -- Show git branch context menu with all git actions
-                    local picker_extensions = require("utils.picker-extensions")
+                    local picker_extensions = require("workspace.picker-extensions")
                     local current_item, err = picker_extensions.get_current_item(picker)
                     if not err and current_item then
                       picker_extensions.actions.context_menu(picker, current_item)
@@ -481,7 +481,7 @@ return {
                   end,
                   ["v"] = function(picker, item)
                     -- Direct diff action
-                    local picker_extensions = require("utils.picker-extensions")
+                    local picker_extensions = require("workspace.picker-extensions")
                     local current_item, err = picker_extensions.get_current_item(picker)
                     if not err and current_item then
                       local branch = picker_extensions.get_branch_name(current_item)
@@ -513,7 +513,7 @@ return {
               list = {
                 keys = {
                   ["p"] = function(picker, item)
-                    require("utils.picker-extensions").actions.context_menu(picker, item)
+                    require("workspace.picker-extensions").actions.context_menu(picker, item)
                   end,
                 },
               },

@@ -150,7 +150,7 @@ function M.format_picker_selection(picker, options)
     return
   end
 
-  local picker_extensions = require("utils.picker-extensions")
+  local picker_extensions = require("workspace.picker-extensions")
   local items = {}
 
   -- Get selected or current items

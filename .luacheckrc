@@ -41,7 +41,7 @@ max_line_length = 120
 max_cyclomatic_complexity = 15
 
 -- Per-file configurations
-files["lua/utils/picker-extensions.lua"] = {
+files["lua/workspace/picker-extensions.lua"] = {
   ignore = {
     "432", -- shadowing upvalue argument 'item' (intentional in format_item callbacks)
   },

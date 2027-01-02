@@ -3,7 +3,7 @@
 ;; Ported from lua. Code-formatting actions (conform) were dropped, along with
 ;; three referenced-but-undefined functions (git_conflicts_explorer,
 ;; filter_conflicts_explorer, show_context_menu). Public names stay snake_case
-;; because external callers use require("utils.picker-extensions").<name>.
+;; because external callers use require("workspace.picker-extensions").<name>.
 ;;
 ;; The repeated "selected items, else current item" pattern and the eight
 ;; near-identical context get_items functions collapse into `picker-items`.

@@ -157,7 +157,7 @@ function M.fff()
     end
   end
 
-  local ext = require("utils.picker-extensions")
+  local ext = require("workspace.picker-extensions")
   local layout = get_persisted_layout()
 
   Snacks.picker({

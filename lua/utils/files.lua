@@ -242,7 +242,7 @@ local function show_references_picker(results)
     })
   end
 
-  local picker_ext = require("utils.picker-extensions")
+  local picker_ext = require("workspace.picker-extensions")
   Snacks.picker({
     name = "references",
     items = items,

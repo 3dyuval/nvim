@@ -6,7 +6,7 @@
 
 (lset :n :<leader>sr
       (fn []
-        ((. (require :utils.picker-extensions) :open_explorer)
+        ((. (require :workspace.picker-extensions) :open_explorer)
          {:layout {:preset :sidebar} :focus :list :auto_close false}))
       {:desc "Explorer (persistent, no auto-close)"})
 
