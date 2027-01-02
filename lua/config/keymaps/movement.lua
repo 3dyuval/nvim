@@ -1,25 +1,25 @@
 -- [nfnl] fnl/config/keymaps/movement.fnl
-local lset = vim.keymap.set
-lset({ "n", "o", "x" }, "h", "h", { desc = "Left" })
-lset({ "n", "o", "x" }, "a", "j", { desc = "Down" })
-lset({ "n", "o", "x" }, "e", "k", { desc = "Up" })
-lset({ "n", "o", "x" }, "i", "l", { desc = "Right" })
-lset({ "n", "v" }, "<PageDown>", "<C-d>zz", { desc = "Scroll down" })
-lset({ "n", "v" }, "<PageUp>", "<C-u>zz", { desc = "Scroll up" })
-lset({ "n", "o", "x" }, "<M-o>", "E", { desc = "End of WORD forward" })
-lset("n", "o", "<C-o>", { desc = "Jumplist backward" })
-lset("n", "O", "<C-i>", { desc = "Jumplist forward" })
-lset("n", "gs", require("utils.code").jump_to_matching_tag, { desc = "Jump to matching tag" })
-lset("n", "]s", "]s", { desc = "Next misspelled word" })
-lset("n", "[s", "[s", { desc = "Prev misspelled word" })
+local map = vim.keymap.set
+map({ "n", "o", "x" }, "h", "h", { desc = "Left" })
+map({ "n", "o", "x" }, "a", "j", { desc = "Down" })
+map({ "n", "o", "x" }, "e", "k", { desc = "Up" })
+map({ "n", "o", "x" }, "i", "l", { desc = "Right" })
+map({ "n", "v" }, "<PageDown>", "<C-d>zz", { desc = "Scroll down" })
+map({ "n", "v" }, "<PageUp>", "<C-u>zz", { desc = "Scroll up" })
+map({ "n", "o", "x" }, "<M-o>", "E", { desc = "End of WORD forward" })
+map("n", "o", "<C-o>", { desc = "Jumplist backward" })
+map("n", "O", "<C-i>", { desc = "Jumplist forward" })
+map("n", "gs", require("utils.code").jump_to_matching_tag, { desc = "Jump to matching tag" })
+map("n", "]s", "]s", { desc = "Next misspelled word" })
+map("n", "[s", "[s", { desc = "Prev misspelled word" })
 local function _1_()
   return require("todo-comments").jump_next()
 end
-lset("n", "]t", _1_, { desc = "Next Todo Comment" })
+map("n", "]t", _1_, { desc = "Next Todo Comment" })
 local function _2_()
   return require("todo-comments").jump_prev()
 end
-lset("n", "[t", _2_, { desc = "Previous Todo Comment" })
+map("n", "[t", _2_, { desc = "Previous Todo Comment" })
 local function trouble_or_quickfix(dir, quickfix)
   local function _3_()
     local trouble = require("trouble")
@@ -36,8 +36,8 @@ local function trouble_or_quickfix(dir, quickfix)
   end
   return _3_
 end
-lset("n", "]q", trouble_or_quickfix("next", vim.cmd.cnext), { desc = "Next Trouble/Quickfix Item" })
-lset("n", "[q", trouble_or_quickfix("prev", vim.cmd.cprev), { desc = "Previous Trouble/Quickfix Item" })
+map("n", "]q", trouble_or_quickfix("next", vim.cmd.cnext), { desc = "Next Trouble/Quickfix Item" })
+map("n", "[q", trouble_or_quickfix("prev", vim.cmd.cprev), { desc = "Previous Trouble/Quickfix Item" })
 local function treewalk_skip_folded(dir)
   local function _6_()
     local tw = require("treewalker")
@@ -62,8 +62,8 @@ local function treewalk_skip_folded(dir)
   end
   return _6_
 end
-lset("n", "H", treewalk_skip_folded("left"), { desc = "Treewalk out (skip folded)", silent = true })
-lset("n", "I", treewalk_skip_folded("right"), { desc = "Treewalk in (skip folded)", silent = true })
+map("n", "H", treewalk_skip_folded("left"), { desc = "Treewalk out (skip folded)", silent = true })
+map("n", "I", treewalk_skip_folded("right"), { desc = "Treewalk in (skip folded)", silent = true })
 local function goto_enclosing_node_start()
   if not pcall(vim.treesitter.get_parser, 0) then
     return false
@@ -98,7 +98,7 @@ local function _13_()
   end
   return require("treewalker").left()
 end
-lset("n", "<M-h>", _13_, { desc = "Close enclosing fold + treewalk out", silent = true })
+map("n", "<M-h>", _13_, { desc = "Close enclosing fold + treewalk out", silent = true })
 local function _15_()
   if goto_enclosing_node_start() then
     pcall(vim.cmd, "normal! zo")
@@ -106,7 +106,7 @@ local function _15_()
   end
   return require("treewalker").right()
 end
-lset("n", "<M-i>", _15_, { desc = "Open enclosing fold + treewalk in", silent = true })
+map("n", "<M-i>", _15_, { desc = "Open enclosing fold + treewalk in", silent = true })
 local function _17_()
   if pcall(vim.treesitter.get_parser, 0) then
     local tw = require("treewalker")
@@ -121,25 +121,25 @@ local function _17_()
     return nil
   end
 end
-lset("n", "E", _17_, { desc = "Treewalk prev sibling (else out)", silent = true })
-lset("n", "A", "<cmd>Treewalker Down<cr>", { desc = "Treewalk next sibling", silent = true })
-lset("n", "zh", "zc", { desc = "Close fold (one)", noremap = true })
-lset("n", "zi", "zo", { desc = "Open fold (one)", noremap = true })
-lset("n", "zH", "zM", { desc = "Close all folds", noremap = true })
-lset("n", "zI", "zR", { desc = "Open all folds", noremap = true })
-lset({ "n", "o", "x" }, "k", "t", { desc = "Till before" })
-lset({ "n", "o", "x" }, "K", "T", { desc = "Till before backward" })
-lset({ "n", "o", "x" }, "w", "w", { desc = "Word forward", noremap = true })
-lset({ "n", "o", "x" }, "b", "b", { desc = "Word back", noremap = true })
-lset({ "n", "o", "x" }, "B", "B", { desc = "WORD back", noremap = true })
-lset({ "n", "o", "x" }, "{", "[m", { desc = "Prev comment start", noremap = true })
-lset({ "n", "o", "x" }, "}", "]m", { desc = "Next comment start", noremap = true })
-lset("n", "(", "{", { desc = "Prev paragraph", noremap = true })
-lset("n", ")", "}", { desc = "Next paragraph", noremap = true })
-lset({ "n", "o", "x" }, "[[", "[d", { desc = "Prev diagnostic", noremap = true })
-lset({ "n", "o", "x" }, "]]", "]d", { desc = "Next diagnostic", noremap = true })
-lset("n", "<C-k>", "<cmd>bprevious<cr>", { desc = "Previous buffer" })
-lset("n", "<C-y>", "<cmd>bnext<cr>", { desc = "Next buffer" })
+map("n", "E", _17_, { desc = "Treewalk prev sibling (else out)", silent = true })
+map("n", "A", "<cmd>Treewalker Down<cr>", { desc = "Treewalk next sibling", silent = true })
+map("n", "zh", "zc", { desc = "Close fold (one)", noremap = true })
+map("n", "zi", "zo", { desc = "Open fold (one)", noremap = true })
+map("n", "zH", "zM", { desc = "Close all folds", noremap = true })
+map("n", "zI", "zR", { desc = "Open all folds", noremap = true })
+map({ "n", "o", "x" }, "k", "t", { desc = "Till before" })
+map({ "n", "o", "x" }, "K", "T", { desc = "Till before backward" })
+map({ "n", "o", "x" }, "w", "w", { desc = "Word forward", noremap = true })
+map({ "n", "o", "x" }, "b", "b", { desc = "Word back", noremap = true })
+map({ "n", "o", "x" }, "B", "B", { desc = "WORD back", noremap = true })
+map({ "n", "o", "x" }, "{", "[m", { desc = "Prev comment start", noremap = true })
+map({ "n", "o", "x" }, "}", "]m", { desc = "Next comment start", noremap = true })
+map("n", "(", "{", { desc = "Prev paragraph", noremap = true })
+map("n", ")", "}", { desc = "Next paragraph", noremap = true })
+map({ "n", "o", "x" }, "[[", "[d", { desc = "Prev diagnostic", noremap = true })
+map({ "n", "o", "x" }, "]]", "]d", { desc = "Next diagnostic", noremap = true })
+map("n", "<C-k>", "<cmd>bprevious<cr>", { desc = "Previous buffer" })
+map("n", "<C-y>", "<cmd>bnext<cr>", { desc = "Next buffer" })
 local gs = require("gitsigns")
 local function _20_()
   if vim.wo.diff then
@@ -148,7 +148,7 @@ local function _20_()
     return gs.nav_hunk("next", { target = "all" })
   end
 end
-lset("n", "<C-Down>", _20_, { desc = "Next git hunk" })
+map("n", "<C-Down>", _20_, { desc = "Next git hunk" })
 local function _22_()
   if vim.wo.diff then
     return vim.cmd.normal({ "[c", bang = true })
@@ -156,15 +156,15 @@ local function _22_()
     return gs.nav_hunk("prev", { target = "all" })
   end
 end
-lset("n", "<C-Up>", _22_, { desc = "Prev git hunk" })
+map("n", "<C-Up>", _22_, { desc = "Prev git hunk" })
 local function _24_()
   return require("workspace.mcp-virtual-text").next()
 end
-lset("n", "]i", _24_, { desc = "Next MCP virtual text" })
+map("n", "]i", _24_, { desc = "Next MCP virtual text" })
 local function _25_()
   return require("workspace.mcp-virtual-text").prev()
 end
-lset("n", "[i", _25_, { desc = "Prev MCP virtual text" })
+map("n", "[i", _25_, { desc = "Prev MCP virtual text" })
 local function _26_()
   local ok, err = pcall(vim.cmd.cnext)
   if not ok then
@@ -173,7 +173,7 @@ local function _26_()
     return nil
   end
 end
-lset("n", "]l", _26_, { desc = "Next quickfix item" })
+map("n", "]l", _26_, { desc = "Next quickfix item" })
 local function _28_()
   local ok, err = pcall(vim.cmd.cprev)
   if not ok then
@@ -182,6 +182,6 @@ local function _28_()
     return nil
   end
 end
-lset("n", "[l", _28_, { desc = "Prev quickfix item" })
-lset("n", "<C-S-A>", "<C-e>", { desc = "Scroll line down" })
-return lset("n", "<C-S-E>", "<C-y>", { desc = "Scroll line up" })
+map("n", "[l", _28_, { desc = "Prev quickfix item" })
+map("n", "<C-S-A>", "<C-e>", { desc = "Scroll line down" })
+return map("n", "<C-S-E>", "<C-y>", { desc = "Scroll line up" })

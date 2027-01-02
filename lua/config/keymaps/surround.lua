@@ -1,7 +1,7 @@
 -- [nfnl] fnl/config/keymaps/surround.fnl
-local lset = vim.keymap.set
-lset("x", "s", "<Plug>(nvim-surround-visual)", { desc = "Surround visual selection" })
-lset("x", "gS", "<Plug>(nvim-surround-visual-line)", { desc = "Surround visual selection (newlines)" })
+local map = vim.keymap.set
+map("x", "s", "<Plug>(nvim-surround-visual)", { desc = "Surround visual selection" })
+map("x", "gS", "<Plug>(nvim-surround-visual-line)", { desc = "Surround visual selection (newlines)" })
 return require("which-key").add({
   { "ys", { group = "Add surround" } },
   { "yS", { group = "Add surround (newlines)" } },

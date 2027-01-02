@@ -1,7 +1,7 @@
 -- [nfnl] fnl/config/keymaps/toggles.fnl
 local _local_1_ = require("config.keymaps.register")
 local register = _local_1_.register
-local lset = vim.keymap.set
+local map = vim.keymap.set
 register("<leader>ug", {
   group = "Git Signs",
   g = { cmd = "<leader>uG", desc = "Toggle Git Signs" },
@@ -13,7 +13,7 @@ register("<leader>ug", {
 local function _2_()
   return require("lensline").toggle_view()
 end
-lset("n", "<leader>ul", _2_, { desc = "Toggle lensline" })
+map("n", "<leader>ul", _2_, { desc = "Toggle lensline" })
 local function _3_()
   local current = vim.diagnostic.config().virtual_text
   if current then
@@ -24,16 +24,16 @@ local function _3_()
     return vim.notify("Diagnostic virtual text on")
   end
 end
-lset("n", "<leader>uD", _3_, { desc = "Toggle diagnostic virtual text" })
+map("n", "<leader>uD", _3_, { desc = "Toggle diagnostic virtual text" })
 local function _5_()
   return require("render-markdown").buf_toggle()
 end
-lset("n", "<leader>ur", _5_, { desc = "Toggle render markdown (buffer)" })
+map("n", "<leader>ur", _5_, { desc = "Toggle render markdown (buffer)" })
 local function _6_()
   local b = vim.api.nvim_get_current_buf()
   return vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = b }), { bufnr = b })
 end
-lset("n", "<leader>uh", _6_, { desc = "Toggle inlay hints" })
+map("n", "<leader>uh", _6_, { desc = "Toggle inlay hints" })
 local function _7_()
   return require("snacks").notifier.hide()
 end
@@ -53,4 +53,4 @@ local function _8_()
     return nil
   end
 end
-return lset("n", "<leader>unp", _8_, { desc = "Copy last notification to clipboard" })
+return map("n", "<leader>unp", _8_, { desc = "Copy last notification to clipboard" })

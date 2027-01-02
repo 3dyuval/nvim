@@ -1,11 +1,11 @@
 ;; HAEI text objects: r = inner (native i), t = around (native a).
 ;; Loaded last so visual X (replace) wins over the cut in natives.fnl.
-(local lset vim.keymap.set)
+(local map vim.keymap.set)
 (local code (require :utils.code))
 
-(lset [:o :v] :r :i {:desc "Inner (i)"})
-(lset [:o :v] :t :a {:desc "Around (a)"})
-(lset [:o :v] :X :r {:desc "Replace"})
+(map [:o :v] :r :i {:desc "Inner (i)"})
+(map [:o :v] :t :a {:desc "Around (a)"})
+(map [:o :v] :X :r {:desc "Replace"})
 
 (each [key name (pairs {"(" "parentheses"
                         ")" "parentheses"
@@ -22,13 +22,13 @@
                         :p "paragraph"
                         :b "block"
                         :B "Block"})]
-  (lset [:o :x] (.. :r key) (.. :i key) {:desc (.. "Inner " name)})
-  (lset [:o :x] (.. :t key) (.. :a key) {:desc (.. "Around " name)}))
+  (map [:o :x] (.. :r key) (.. :i key) {:desc (.. "Inner " name)})
+  (map [:o :x] (.. :t key) (.. :a key) {:desc (.. "Around " name)}))
 
 (each [key [object name] (pairs {:d [:w "word"] :D [:W "WORD"]})]
-  (lset [:o :v] (.. :r key) (.. :i object) {:desc (.. "Inner " name)})
-  (lset [:o :v] (.. :t key) (.. :a object) {:desc (.. "Around " name)}))
+  (map [:o :v] (.. :r key) (.. :i object) {:desc (.. "Inner " name)})
+  (map [:o :v] (.. :t key) (.. :a object) {:desc (.. "Around " name)}))
 
-(lset [:o :x] "r`" code.select_fenced_code_block_inner {:desc "Inner code block"})
-(lset [:o :x] "t`" code.select_fenced_code_block_around {:desc "Around code block"})
-(lset [:n :o :v] :te code.select_self_closing_tag {:desc "Select self-closing tag"})
+(map [:o :x] "r`" code.select_fenced_code_block_inner {:desc "Inner code block"})
+(map [:o :x] "t`" code.select_fenced_code_block_around {:desc "Around code block"})
+(map [:n :o :v] :te code.select_self_closing_tag {:desc "Select self-closing tag"})

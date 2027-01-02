@@ -1,5 +1,5 @@
 (local {: register} (require :config.keymaps.register))
-(local lset vim.keymap.set)
+(local map vim.keymap.set)
 
 (register "<leader>ug"
   {:group "Git Signs"
@@ -9,10 +9,10 @@
    :w {:cmd ":Gitsigns toggle_word_diff<CR>"      :desc "Toggle word diff"}
    :b {:cmd ":Gitsigns toggle_current_line_blame<CR>" :desc "Toggle current line blame"}})
 
-(lset :n :<leader>ul (fn [] ((. (require :lensline) :toggle_view)))
+(map :n :<leader>ul (fn [] ((. (require :lensline) :toggle_view)))
       {:desc "Toggle lensline"})
 
-(lset :n :<leader>uD
+(map :n :<leader>uD
       (fn []
         (let [current (. (vim.diagnostic.config) :virtual_text)]
           (if current
@@ -22,10 +22,10 @@
                   (vim.notify "Diagnostic virtual text on")))))
       {:desc "Toggle diagnostic virtual text"})
 
-(lset :n :<leader>ur (fn [] ((. (require :render-markdown) :buf_toggle)))
+(map :n :<leader>ur (fn [] ((. (require :render-markdown) :buf_toggle)))
       {:desc "Toggle render markdown (buffer)"})
 
-(lset :n :<leader>uh
+(map :n :<leader>uh
       (fn []
         (let [b (vim.api.nvim_get_current_buf)]
           (vim.lsp.inlay_hint.enable (not (vim.lsp.inlay_hint.is_enabled {:bufnr b}))
@@ -38,7 +38,7 @@
    :a {:cmd ":NoiceAll<CR>"  :desc "Show all notifications"}
    :l {:cmd ":NoiceLast<CR>" :desc "Show last notification"}})
 
-(lset :n :<leader>unp
+(map :n :<leader>unp
       (fn []
         (let [messages ((. (require :noice.message.manager) :get) {} {:history true :sort true})
               last (. messages (length messages))]

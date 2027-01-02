@@ -1,7 +1,7 @@
-(local lset vim.keymap.set)
+(local map vim.keymap.set)
 (local files (require :utils.files))
 
-(lset :n :<C-w>
+(map :n :<C-w>
       (fn []
         (let [win (vim.api.nvim_get_current_win)]
           (if (not= (. (vim.api.nvim_win_get_config win) :relative) "")
@@ -10,10 +10,10 @@
                 (vim.api.nvim_replace_termcodes :<C-w> true false true) :n))))
       {:desc "Close float / window prefix"})
 
-(lset :n :<C-s> files.save_and_stage_file {:desc "Save and stage file"})
+(map :n :<C-s> files.save_and_stage_file {:desc "Save and stage file"})
 
-(lset :n :<C-S-PageDown> "<Cmd>bnext<CR>" {:desc "Next buffer"})
-(lset :n :<C-S-PageUp> "<Cmd>bprevious<CR>" {:desc "Previous buffer"})
+(map :n :<C-S-PageDown> "<Cmd>bnext<CR>" {:desc "Next buffer"})
+(map :n :<C-S-PageUp> "<Cmd>bprevious<CR>" {:desc "Previous buffer"})
 
 (fn listed-buffer? [buf]
   (and (vim.api.nvim_buf_is_loaded buf) (. vim.bo buf :buflisted)))
