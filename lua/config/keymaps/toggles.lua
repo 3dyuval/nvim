@@ -29,7 +29,6 @@ local function _5_()
   return require("render-markdown").buf_toggle()
 end
 lset("n", "<leader>ur", _5_, { desc = "Toggle render markdown (buffer)" })
-lset("n", "<leader>um", ":Neominimap Toggle<CR>", { desc = "Toggle minimap" })
 local function _6_()
   local b = vim.api.nvim_get_current_buf()
   return vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = b }), { bufnr = b })

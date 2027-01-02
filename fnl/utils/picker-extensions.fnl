@@ -220,8 +220,7 @@
                                   {:key "home" :icon "󰋜" :value (table.concat paths-home "\n")}
                                   {:key "content" :icon "󰈙" :value "file_content_multi" :items items}
                                   {:key "name" :icon "󰈔" :value (table.concat filenames "\n")}
-                                  {:key "path" :icon "󰆏" :value (table.concat paths-abs "\n")}
-                                  {:key "claude" :icon "" :value "claude_add" :items items}])
+                                  {:key "path" :icon "󰆏" :value (table.concat paths-abs "\n")}])
                                (let [f (. items 1 :file)]
                                  [{:key "tree" :icon "" :value "tree_structure" :items items}
                                   {:key "cwd" :icon "󰉋" :value (vim.fn.fnamemodify f ":.")}
@@ -231,8 +230,7 @@
                                   {:key "path" :icon "󰆏" :value f}
                                   {:key "basename" :icon "󰈙" :value (vim.fn.fnamemodify f ":t:r")}
                                   {:key "extension" :icon "󰈙" :value (vim.fn.fnamemodify f ":t:e")}
-                                  {:key "uri" :icon "󰌷" :value (vim.uri_from_fname f)}
-                                  {:key "claude" :icon "" :value "claude_add" :items items}]))
+                                  {:key "uri" :icon "󰌷" :value (vim.uri_from_fname f)}]))
               menu-options []
               option-map {}]
           (each [_ option (ipairs copy-options)]
@@ -250,7 +248,7 @@
                     (let [opt (. option-map idx)]
                       (M._copy_path_apply picker opt is-multi)))))))) ))
 
-;; Apply a chosen copy option (content / tree / claude / plain value).
+;; Apply a chosen copy option (content / tree / plain value).
 (fn M._copy_path_apply [picker opt is-multi]
   (let [result opt.value]
     (if (= opt.key "content")
@@ -297,14 +295,6 @@
                     (string.format "Copied %d file(s) to clipboard (%d lines)" file-count total-lines))))))
         (= opt.key "tree")
         (M._copy_tree opt)
-        (= opt.key "claude")
-        (let [claudecode (require :claudecode)]
-          (var count 0)
-          (each [_ itm (ipairs opt.items)]
-            (when (and itm.file (not (= itm.file "")))
-              (claudecode.send_at_mention itm.file nil nil "snacks_picker")
-              (set count (+ count 1))))
-          (Snacks.notify.info (string.format "Added %d file(s) to Claude" count)))
         (do
           (vim.fn.setreg "+" result)
           (Snacks.notify.info (.. "Yanked `" result "`"))))))
@@ -509,12 +499,6 @@
                                (if item.dir (vim.fn.delete item.file "rf") (os.remove item.file))
                                (vim.notify "Deleted 1 items")
                                (when picker.refresh (picker:refresh)))))
-        (let [selected (picker:selected)
-              claude-label (if (> (length selected) 1)
-                               (.. " Add " (length selected) " files to Claude")
-                               " Add to Claude")]
-          (table.insert options claude-label)
-          (table.insert acts (fn [] (M.claude_add_tree picker item))))
         (vim.ui.select options
           {:prompt (.. menu-title " - Choose action:")
            :format_item (fn [i] i)}
@@ -873,13 +857,6 @@
                     (when file (vim.cmd (.. "edit " (vim.fn.fnameescape file)))))
                   (Snacks.picker.actions.confirm picker item (or action {}))))))))
 
-(fn M.claude_add_tree [picker _item]
-  (let [claudecode (require :claudecode)]
-    (each [_ selected (ipairs (picker:selected {:fallback true}))]
-      (let [path (Snacks.picker.util.path selected)]
-        (when path
-          (claudecode.send_at_mention path nil nil "snacks_picker"))))))
-
 ;; ── exported actions table (consumed by snacks.lua) ────────────────────────
 (set M.actions
   {:open_multiple_buffers M.open_multiple_buffers
@@ -890,7 +867,6 @@
    :diff_selected M.diff_selected
    :handle_directory_expansion M.handle_directory_expansion
    :duplicate_file M.duplicate_file
-   :claude_add_tree M.claude_add_tree
    :context_menu M.context_menu
    :git_context_menu M.git_context_menu
    :buffer_context_menu M.buffer_context_menu

@@ -25,9 +25,6 @@
 (lset :n :<leader>ur (fn [] ((. (require :render-markdown) :buf_toggle)))
       {:desc "Toggle render markdown (buffer)"})
 
-(lset :n :<leader>um ":Neominimap Toggle<CR>"
-      {:desc "Toggle minimap"})
-
 (lset :n :<leader>uh
       (fn []
         (let [b (vim.api.nvim_get_current_buf)]

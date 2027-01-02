@@ -25,7 +25,6 @@
 ;; UI
 (require :workspace.kitty-padding)
 (require :workspace.mode-cursor)
-(require :workspace.claude-windows)
 
 ;; Misc one-offs
 (vim.api.nvim_del_augroup_by_name :lazyvim_wrap_spell)

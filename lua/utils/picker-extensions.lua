@@ -342,7 +342,6 @@ M.copy_file_path = function(picker, item)
         { key = "content", icon = "\243\176\136\153", value = "file_content_multi", items = items },
         { key = "name", icon = "\243\176\136\148", value = table.concat(filenames, "\n") },
         { key = "path", icon = "\243\176\134\143", value = table.concat(paths_abs, "\n") },
-        { key = "claude", icon = "", value = "claude_add", items = items },
       }
     else
       local f = items[1].file
@@ -356,7 +355,6 @@ M.copy_file_path = function(picker, item)
         { key = "basename", icon = "\243\176\136\153", value = vim.fn.fnamemodify(f, ":t:r") },
         { key = "extension", icon = "\243\176\136\153", value = vim.fn.fnamemodify(f, ":t:e") },
         { key = "uri", icon = "\243\176\140\183", value = vim.uri_from_fname(f) },
-        { key = "claude", icon = "", value = "claude_add", items = items },
       }
     end
     local menu_options = {}
@@ -445,17 +443,6 @@ M._copy_path_apply = function(picker, opt, is_multi)
     end
   elseif opt.key == "tree" then
     return M._copy_tree(opt)
-  elseif opt.key == "claude" then
-    local claudecode = require("claudecode")
-    local count = 0
-    for _, itm in ipairs(opt.items) do
-      if itm.file and not (itm.file == "") then
-        claudecode.send_at_mention(itm.file, nil, nil, "snacks_picker")
-        count = (count + 1)
-      else
-      end
-    end
-    return Snacks.notify.info(string.format("Added %d file(s) to Claude", count))
   else
     vim.fn.setreg("+", result)
     return Snacks.notify.info(("Yanked `" .. result .. "`"))
@@ -550,8 +537,8 @@ local function action_count(picker)
   return n
 end
 local function has_explorer_actions_3f(picker, ...)
-  local and_69_ = picker.opts and picker.opts.actions
-  if and_69_ then
+  local and_68_ = picker.opts and picker.opts.actions
+  if and_68_ then
     local names = { ... }
     local found = false
     for _, name in ipairs(names) do
@@ -563,12 +550,12 @@ local function has_explorer_actions_3f(picker, ...)
       else
       end
     end
-    and_69_ = found
+    and_68_ = found
   end
-  return and_69_
+  return and_68_
 end
 local contexts
-local function _72_(picker)
+local function _71_(picker)
   return (
     validate_picker(picker)
     and picker.opts
@@ -578,7 +565,7 @@ local function _72_(picker)
     and (action_count(picker) < 10)
   )
 end
-local function _73_(picker)
+local function _72_(picker)
   return (
     validate_picker(picker)
     and has_explorer_actions_3f(
@@ -594,7 +581,7 @@ local function _73_(picker)
     and (action_count(picker) >= 5)
   )
 end
-local function _74_(picker)
+local function _73_(picker)
   if not validate_picker(picker) then
     return false
   elseif (picker.opts and picker.opts.source) == "git_status" then
@@ -606,7 +593,7 @@ local function _74_(picker)
     return false
   end
 end
-local function _76_(picker)
+local function _75_(picker)
   if not validate_picker(picker) then
     return false
   else
@@ -621,7 +608,7 @@ local function _76_(picker)
     end
   end
 end
-local function _79_(picker)
+local function _78_(picker)
   if not validate_picker(picker) then
     return false
   elseif (picker.opts and picker.opts.source) == "buffers" then
@@ -631,7 +618,7 @@ local function _79_(picker)
     return (not err and cur and cur.bufnr and true)
   end
 end
-local function _81_(picker)
+local function _80_(picker)
   if not validate_picker(picker) then
     return false
   else
@@ -644,7 +631,7 @@ local function _81_(picker)
     end
   end
 end
-local function _84_(picker)
+local function _83_(picker)
   if not validate_picker(picker) then
     return false
   else
@@ -657,7 +644,7 @@ local function _84_(picker)
     end
   end
 end
-local function _87_(picker)
+local function _86_(picker)
   if not validate_picker(picker) then
     return false
   elseif (picker.opts and picker.opts.source) == "git_branches" then
@@ -689,14 +676,14 @@ local function _87_(picker)
   end
 end
 contexts = {
-  sidebar_explorer = { detect = _72_ },
-  explorer = { detect = _73_ },
-  git_status = { detect = _74_ },
-  files = { detect = _76_ },
-  buffers = { detect = _79_ },
-  lsp_symbols = { detect = _81_ },
-  grep = { detect = _84_ },
-  git_branches = { detect = _87_ },
+  sidebar_explorer = { detect = _71_ },
+  explorer = { detect = _72_ },
+  git_status = { detect = _73_ },
+  files = { detect = _75_ },
+  buffers = { detect = _78_ },
+  lsp_symbols = { detect = _80_ },
+  grep = { detect = _83_ },
+  git_branches = { detect = _86_ },
 }
 local context_order =
   { "sidebar_explorer", "explorer", "git_branches", "git_status", "lsp_symbols", "grep", "buffers", "files" }
@@ -735,7 +722,7 @@ local function confirm_rename(picker, item)
   local new_name = vim.fn.input("Rename to: ", vim.fn.fnamemodify(item.file, ":t"))
   if new_name and not (new_name == "") then
     local new_path = (vim.fn.fnamemodify(item.file, ":h") .. "/" .. new_name)
-    local function _95_(to, from, ok)
+    local function _94_(to, from, ok)
       if ok then
         vim.notify(("Renamed to " .. new_name))
         if picker.refresh then
@@ -747,7 +734,7 @@ local function confirm_rename(picker, item)
         return nil
       end
     end
-    return Snacks.rename.rename_file({ from = item.file, to = new_path, on_rename = _95_ })
+    return Snacks.rename.rename_file({ from = item.file, to = new_path, on_rename = _94_ })
   else
     return nil
   end
@@ -765,7 +752,7 @@ M.context_menu = function(picker, item)
     local options = {}
     local acts = {}
     table.insert(options, "\243\176\136\143 Open dir listing")
-    local function _100_()
+    local function _99_()
       local dir
       if item.dir then
         dir = item.file
@@ -775,14 +762,14 @@ M.context_menu = function(picker, item)
       picker:close()
       return vim.cmd.edit(vim.fn.fnameescape(dir))
     end
-    table.insert(acts, _100_)
+    table.insert(acts, _99_)
     table.insert(options, "\243\176\145\149 Rename")
-    local function _102_()
+    local function _101_()
       return confirm_rename(picker, item)
     end
-    table.insert(acts, _102_)
+    table.insert(acts, _101_)
     table.insert(options, "\243\176\134\180 Delete")
-    local function _103_()
+    local function _102_()
       if vim.fn.confirm("Delete 1 items?", "&Yes\n&No", 1) == 1 then
         if item.dir then
           vim.fn.delete(item.file, "rf")
@@ -799,32 +786,18 @@ M.context_menu = function(picker, item)
         return nil
       end
     end
-    table.insert(acts, _103_)
-    do
-      local selected = picker:selected()
-      local claude_label
-      if #selected > 1 then
-        claude_label = (" Add " .. #selected .. " files to Claude")
-      else
-        claude_label = " Add to Claude"
-      end
-      table.insert(options, claude_label)
-      local function _108_()
-        return M.claude_add_tree(picker, item)
-      end
-      table.insert(acts, _108_)
-    end
-    local function _109_(i)
+    table.insert(acts, _102_)
+    local function _106_(i)
       return i
     end
-    local function _110_(choice, idx)
+    local function _107_(choice, idx)
       if choice and idx and acts[idx] then
         return acts[idx]()
       else
         return nil
       end
     end
-    return vim.ui.select(options, { prompt = (menu_title .. " - Choose action:"), format_item = _109_ }, _110_)
+    return vim.ui.select(options, { prompt = (menu_title .. " - Choose action:"), format_item = _106_ }, _107_)
   end
 end
 M.git_context_menu = function(picker, item)
@@ -835,7 +808,7 @@ M.git_context_menu = function(picker, item)
     local options = {}
     local acts = {}
     table.insert(options, "\243\176\138\162 Stage/Unstage")
-    local function _113_()
+    local function _110_()
       do
         local file = item.file
         if item.status and (item.status:match("^M") or item.status:match("^A") or item.status:match("^D")) then
@@ -851,24 +824,24 @@ M.git_context_menu = function(picker, item)
         return nil
       end
     end
-    table.insert(acts, _113_)
+    table.insert(acts, _110_)
     table.insert(options, "\243\176\134\143 Copy Path")
-    local function _116_()
+    local function _113_()
       vim.fn.setreg("+", item.file)
       return vim.notify("Copied 1 paths")
     end
-    table.insert(acts, _116_)
-    local function _117_(i)
+    table.insert(acts, _113_)
+    local function _114_(i)
       return i
     end
-    local function _118_(choice, idx)
+    local function _115_(choice, idx)
       if choice and idx and acts[idx] then
         return acts[idx]()
       else
         return nil
       end
     end
-    return vim.ui.select(options, { prompt = (menu_title .. " - Choose action:"), format_item = _117_ }, _118_)
+    return vim.ui.select(options, { prompt = (menu_title .. " - Choose action:"), format_item = _114_ }, _115_)
   end
 end
 M.buffer_context_menu = function(picker, item)
@@ -879,7 +852,7 @@ M.buffer_context_menu = function(picker, item)
       "\243\176\136\153 " .. (item.name or vim.fn.fnamemodify(vim.api.nvim_buf_get_name((item.bufnr or 0)), ":t"))
     )
     local buf_path
-    local function _121_()
+    local function _118_()
       if item.bufnr and vim.api.nvim_buf_is_loaded(item.bufnr) then
         local fp = vim.api.nvim_buf_get_name(item.bufnr)
         if fp and not (fp == "") then
@@ -891,18 +864,18 @@ M.buffer_context_menu = function(picker, item)
         return nil
       end
     end
-    buf_path = _121_
+    buf_path = _118_
     local options = {}
     local acts = {}
     table.insert(options, "\243\176\134\143 Copy Path")
-    local function _124_()
+    local function _121_()
       local fp = buf_path()
       vim.fn.setreg("+", (fp or ""))
       return vim.notify("Copied 1 paths")
     end
-    table.insert(acts, _124_)
+    table.insert(acts, _121_)
     table.insert(options, "\243\176\150\173 Delete Buffer")
-    local function _125_()
+    local function _122_()
       if item.bufnr then
         vim.api.nvim_buf_delete(item.bufnr, { force = false })
       else
@@ -914,33 +887,33 @@ M.buffer_context_menu = function(picker, item)
         return nil
       end
     end
-    table.insert(acts, _125_)
+    table.insert(acts, _122_)
     table.insert(options, "\243\176\134\147 Save Buffer")
-    local function _128_()
+    local function _125_()
       if item.bufnr and vim.api.nvim_buf_is_loaded(item.bufnr) then
-        local function _129_()
-          local function _130_()
+        local function _126_()
+          local function _127_()
             return vim.cmd("write")
           end
-          return vim.api.nvim_buf_call(item.bufnr, _130_)
+          return vim.api.nvim_buf_call(item.bufnr, _127_)
         end
-        pcall(_129_)
+        pcall(_126_)
       else
       end
       return vim.notify("Saved buffer")
     end
-    table.insert(acts, _128_)
-    local function _132_(i)
+    table.insert(acts, _125_)
+    local function _129_(i)
       return i
     end
-    local function _133_(choice, idx)
+    local function _130_(choice, idx)
       if choice and idx and acts[idx] then
         return acts[idx]()
       else
         return nil
       end
     end
-    return vim.ui.select(options, { prompt = (menu_title .. " - Choose action:"), format_item = _132_ }, _133_)
+    return vim.ui.select(options, { prompt = (menu_title .. " - Choose action:"), format_item = _129_ }, _130_)
   end
 end
 M.duplicate_file = function(picker, item)
@@ -1037,7 +1010,7 @@ M.copy_references = function(picker)
     for i, opt in ipairs(copy_options) do
       menu_options[i] = string.format("%s %s (%s)", opt.icon, opt.key, opt.desc)
     end
-    local function _147_(_, idx)
+    local function _144_(_, idx)
       if idx and copy_options[idx] then
         vim.fn.setreg("+", copy_options[idx].value)
         return vim.notify(
@@ -1048,7 +1021,7 @@ M.copy_references = function(picker)
         return nil
       end
     end
-    return vim.ui.select(menu_options, { prompt = "Copy references:" }, _147_)
+    return vim.ui.select(menu_options, { prompt = "Copy references:" }, _144_)
   end
 end
 local function get_symbol_path(item)
@@ -1336,7 +1309,7 @@ M.copy = function(picker, item)
         preview = preview:gsub("\n", " \226\134\181 ")
         menu_items[i] = string.format("%s %s: %s", (opt.icon or "\243\176\134\143"), opt.label, preview)
       end
-      local function _184_(_, idx)
+      local function _181_(_, idx)
         if idx and options[idx] then
           vim.fn.setreg("+", options[idx].value)
           local count_info
@@ -1350,7 +1323,7 @@ M.copy = function(picker, item)
           return nil
         end
       end
-      return vim.ui.select(menu_items, { prompt = string.format("Copy (%s):", ctx) }, _184_)
+      return vim.ui.select(menu_items, { prompt = string.format("Copy (%s):", ctx) }, _181_)
     end
   end
 end
@@ -1386,7 +1359,7 @@ M.toggle_tree = function(picker)
       if ok then
         local root = Tree:find(picker:cwd())
         if root then
-          local function _190_(node)
+          local function _187_(node)
             if node.dir then
               node.open = true
               return Tree:expand(node)
@@ -1394,7 +1367,7 @@ M.toggle_tree = function(picker)
               return nil
             end
           end
-          Tree:walk(root, _190_, { all = true })
+          Tree:walk(root, _187_, { all = true })
         else
         end
       else
@@ -1428,13 +1401,13 @@ M.confirm_multi = function(picker, item, action)
       local files = {}
       for i, sel in ipairs(selected) do
         if i <= 5 then
-          local _197_
+          local _194_
           if sel.file then
-            _197_ = vim.fn.fnamemodify(sel.file, ":t")
+            _194_ = vim.fn.fnamemodify(sel.file, ":t")
           else
-            _197_ = sel.text
+            _194_ = sel.text
           end
-          table.insert(files, ("  " .. _197_))
+          table.insert(files, ("  " .. _194_))
         else
         end
       end
@@ -1443,14 +1416,14 @@ M.confirm_multi = function(picker, item, action)
       else
       end
       local msg = ("Open " .. #selected .. " files?\n" .. table.concat(files, "\n"))
-      local function _201_(choice)
+      local function _198_(choice)
         if choice == "Yes" then
           return Snacks.picker.actions.confirm(picker, item, (action or {}))
         else
           return nil
         end
       end
-      return vim.ui.select({ "Yes", "No" }, { prompt = msg }, _201_)
+      return vim.ui.select({ "Yes", "No" }, { prompt = msg }, _198_)
     else
       local main_win = picker.main
       local has_winfixbuf = (main_win and vim.api.nvim_win_is_valid(main_win) and vim.wo[main_win].winfixbuf)
@@ -1475,17 +1448,6 @@ M.confirm_multi = function(picker, item, action)
     end
   end
 end
-M.claude_add_tree = function(picker, _item)
-  local claudecode = require("claudecode")
-  for _, selected in ipairs(picker:selected({ fallback = true })) do
-    local path = Snacks.picker.util.path(selected)
-    if path then
-      claudecode.send_at_mention(path, nil, nil, "snacks_picker")
-    else
-    end
-  end
-  return nil
-end
 M.actions = {
   open_multiple_buffers = M.open_multiple_buffers,
   copy_file_path = M.copy_file_path,
@@ -1495,7 +1457,6 @@ M.actions = {
   diff_selected = M.diff_selected,
   handle_directory_expansion = M.handle_directory_expansion,
   duplicate_file = M.duplicate_file,
-  claude_add_tree = M.claude_add_tree,
   context_menu = M.context_menu,
   git_context_menu = M.git_context_menu,
   buffer_context_menu = M.buffer_context_menu,

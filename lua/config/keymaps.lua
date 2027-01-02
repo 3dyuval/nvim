@@ -22,12 +22,6 @@ pcall(vim.keymap.del, "n", "<leader><space>")
 pcall(vim.keymap.del, "n", "<leader>:")
 pcall(vim.keymap.del, "n", "<leader>sb")
 
-vim.keymap.set("n", "<C-Space>", function()
-  pcall(function()
-    require("claudecode.terminal").simple_toggle()
-  end)
-end, { desc = "Toggle Claude Code" })
-
 map({
   [mode] = { "n", "o", "x" },
   ["h"] = { "h", desc = "Left" },
@@ -172,8 +166,6 @@ map({
     },
     s = { files.save_file, desc = "Save file" },
     S = { files.save_and_stage_file, desc = "Save and stage file" },
-    ["/"] = { cmd = ":SearxngAutocomplete", desc = "SearXNG Autocomplete" },
-    ["\\"] = { cmd = ":SearxngEngines", desc = "SearXNG Engines" },
     k = { cmd = "bprev", desc = "Previous buffer" },
     y = { cmd = "bnext", desc = "Next buffer" },
     ["<C-S-PageDown>"] = { cmd = "bnext", desc = "Next buffer" },
@@ -426,7 +418,6 @@ kmu.setup_inspect()
 require("config.keymaps.modes")
 require("config.keymaps.insert")
 require("config.keymaps.terminal")
-require("config.keymaps.claude")
 
 kmu.safe_del({ "n", "x" }, "s")
 vim.keymap.set({ "n" }, "j", "o", { desc = "Open line below" })

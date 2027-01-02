@@ -562,29 +562,6 @@ return {
             },
             focus = "list",
           },
-          -- ════════════════════════════════════════════════════════════════
-          -- SearXNG sources (registered by searxng.nvim plugin)
-          -- ════════════════════════════════════════════════════════════════
-          searxng = {
-            layout = { preset = "ivy" },
-            focus = "list",
-          },
-          searxng_images = {},
-          searxng_videos = {},
-          searxng_news = {
-            layout = { preset = "ivy" },
-            focus = "list",
-          },
-          searxng_autocomplete = {
-            layout = { preset = "vscode" },
-            open_browser = true,
-          },
-          searxng_engines = {
-            layout = { preset = "select" },
-          },
-          searxng_categories = {
-            layout = { preset = "select" },
-          },
         },
       },
     },
@@ -665,10 +642,6 @@ return {
       },
     },
     config = function(_, opts)
-      -- Only setup searxng if the plugin is available
-      pcall(function()
-        require("searxng").setup()
-      end)
       require("snacks").setup(opts)
     end,
   },

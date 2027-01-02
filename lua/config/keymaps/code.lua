@@ -11,7 +11,6 @@ register("<leader>c", {
   u = { cmd = code.remove_unused_imports, desc = "Remove unused imports" },
   F = { cmd = code.fix_all, desc = "Fix all diagnostics" },
   V = { cmd = code.select_ts_version, desc = "Select TS workspace version" },
-  C = { cmd = ":Claude<CR>", desc = "Claude replace" },
 })
 local ts_check_group = vim.api.nvim_create_augroup("ts_check_keymaps", { clear = true })
 local function _2_(ev)

@@ -9,8 +9,7 @@
    :I {:cmd code.add_missing_and_remove_unused  :desc "Add missing + remove unused imports"}
    :u {:cmd code.remove_unused_imports     :desc "Remove unused imports"}
    :F {:cmd code.fix_all                   :desc "Fix all diagnostics"}
-   :V {:cmd code.select_ts_version         :desc "Select TS workspace version"}
-   :C {:cmd ":Claude<CR>"                  :desc "Claude replace"}})
+   :V {:cmd code.select_ts_version         :desc "Select TS workspace version"}})
 
 ;; TS checks live on grT/grG in TS/JS buffers only; elsewhere grT stays LSP
 ;; go-to-definition (list).
