@@ -11,5 +11,6 @@ return register("<leader>h", {
   group = "History",
   s = { cmd = _2_, desc = "Git log (current file)" },
   l = { cmd = _3_, desc = "Git log" },
+  f = { cmd = "<Cmd>DiffviewFileHistory .<CR>", desc = "Diffview file history (all files)" },
   u = { cmd = "<Cmd>undolist<CR>", desc = "View undo list" },
 })

@@ -20,6 +20,7 @@
 
 ;; Git
 (require :workspace.commitlint)
+(require :workspace.diffbandit-haei)
 
 ;; UI
 (require :workspace.kitty-padding)
