@@ -89,7 +89,7 @@
   "palenight.nvim": { "branch": "main", "commit": "d78d57b7b795f4cb9a95ca36ddd1643510ac815a" },
   "persistence.nvim": { "branch": "main", "commit": "b20b2a7887bd39c1a356980b45e03250f3dce49c" },
   "plenary.nvim": { "branch": "master", "commit": "74b06c6c75e4eeb3108ec01852001636d85a932b" },
-  "render-markdown.nvim": { "branch": "main", "commit": "be730c90324bd2bd39af1e1b9cb5453cbde223fd" },
+  "render-markdown.nvim": { "branch": "main", "commit": "5f408cc1c5be16f067159995fef4a7bcd92d8eab" },
   "retro-fallout.nvim": { "branch": "main", "commit": "4cde7b1858ab8f004130784f9fdb4b235ba20480" },
   "rose-pine": { "branch": "main", "commit": "ff483051a47e27d84bdef47703538df1ed9f4a47" },
   "schemastore.nvim": { "branch": "main", "commit": "1b20a98e6d95d2c1f9bb486417e5de1a3ff64296" },

@@ -29,6 +29,7 @@ local function _5_()
   return require("render-markdown").buf_toggle()
 end
 map("n", "<leader>ur", _5_, { desc = "Toggle render markdown (buffer)" })
+map("n", "<leader>uu", "<cmd>DapVirtualTextToggle<CR>", { desc = "Toggle DAP virtual text" })
 local function _6_()
   local b = vim.api.nvim_get_current_buf()
   return vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = b }), { bufnr = b })

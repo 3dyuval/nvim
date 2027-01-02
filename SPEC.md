@@ -153,23 +153,23 @@ P3: Keys that kitty also binds reach nvim only through the IS_NVIM rules in
 ## Text objects and operators
 
 ```
-r = inner (native i)    t = around (native a)         (o, x)
+t = inner (native i)    s = around (native a)         (o, x)
+r stays native (replace single char)
 ```
 
 ```
-O1: r and t take every native object: rw, t(, rp, t". rd/td and rD/tD are
-    aliases for word and WORD. r`/t` select a fenced code block.
+O1: t and s take every native object: tw, s(, tp, s". td/sd and tD/sD are
+    aliases for word and WORD. t`/s` select a fenced code block.
     (fnl/config/keymaps/textobjects.fnl)                                [HOLDS]
 O2: Treesitter objects use the same prefixes: f function, c class,
-    p parameter, l loop, t tag, a attribute; te is a self-closing tag.
+    p parameter, l loop, t tag, a attribute; se is a self-closing tag.
     (fnl/treesitter/textobjects.fnl)                                    [HOLDS]
 O3: d and c discard the text. x is the cut operator and fills the register:
-    xrw, xx, and X to the end of the line. Pasting over a selection keeps the
+    xtw, xx, and X to the end of the line. Pasting over a selection keeps the
     register. (fnl/config/keymaps/natives.fnl)                          [HOLDS]
-O4: In visual mode X replaces each character (native r), since r is taken. [HOLDS]
-O5: In normal mode r and t insert before and after the cursor, L at the start
-    of the line, W and S at the end, j and J open a line below and above.
-    (fnl/config/keymaps/insert.fnl)                                     [HOLDS]
+O4: r is native in every mode (replace single char).                   [HOLDS]
+O5: Insert-mode entry keys are disabled pending rewrite. Native vim keys
+    (i/a/I/A/o/O) apply. (fnl/config/keymaps/insert.fnl)                [BROKEN]
 O6: Undo is native: u, <C-r>, U. That leaves z free for folds.          [HOLDS]
 ```
 
@@ -179,7 +179,6 @@ O6: Undo is native: u, <C-r>, U. That leaves z free for folds.          [HOLDS]
 Load order (fnl/config/keymaps.fnl):
   1. remove clashing LazyVim defaults
   2. require each config.keymaps.* module, in order
-       textobjects comes last, so visual X replaces instead of cutting
   3. remove s in normal and visual mode
 ```
 
@@ -201,8 +200,7 @@ X4: A plugin `keys` entry for a key that is also set elsewhere is a race. Bind
 ## Known gaps
 
 ```
-B1: s should insert in normal mode and surround in visual mode. The last
-    step of the load order removes both, leaving native s.             [BROKEN]
+B1: Insert-mode entry keys (insert.fnl) are disabled pending rewrite.   [BROKEN]
 B2: j in visual mode still moves down, from a LazyVim default.         [BROKEN]
 ```
 
@@ -212,7 +210,7 @@ B2: j in visual mode still moves down, from a LazyVim default.         [BROKEN]
 |---|---|
 | `fnl/config/keymaps.fnl` | Entry point and load order |
 | `fnl/config/keymaps/movement.fnl` | Layers 1 and 2, most of Layer 3, buffer keys |
-| `fnl/config/keymaps/textobjects.fnl` | `r`/`t` objects, visual `X` |
+| `fnl/config/keymaps/textobjects.fnl` | `t`/`s` objects |
 | `fnl/config/keymaps/natives.fnl` | Cut, delete and paste; native commands moved to `g` |
 | `fnl/config/keymaps/insert.fnl` | Ways into insert mode |
 | `fnl/config/keymaps/register.fnl` | `register` for leader groups, `very-lazy` helpers |

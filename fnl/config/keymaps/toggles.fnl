@@ -25,6 +25,9 @@
 (map :n :<leader>ur (fn [] ((. (require :render-markdown) :buf_toggle)))
       {:desc "Toggle render markdown (buffer)"})
 
+(map :n :<leader>uu "<cmd>DapVirtualTextToggle<CR>"
+      {:desc "Toggle DAP virtual text"})
+
 (map :n :<leader>uh
       (fn []
         (let [b (vim.api.nvim_get_current_buf)]

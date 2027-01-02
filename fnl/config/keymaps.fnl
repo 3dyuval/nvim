@@ -24,5 +24,5 @@
 (require :config.keymaps.diagnostics)
 (require :config.keymaps.textobjects)
 
-(each [_ mode (ipairs [:n :x])]
-  (pcall vim.keymap.del mode :s))
+;; s stays: normal = native substitute, visual = nvim-surround trigger,
+;; operator-pending = around textobject prefix.

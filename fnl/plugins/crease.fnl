@@ -3,8 +3,8 @@
 ;; treewalker fold-walk <M-h>/<M-i>) since crease drives Vim's own fold levels.
 ;; Caret step keys are disabled: `i` (crease default `l` was remapped, now
 ;; dropped) keeps its global HAEI meaning, and the on-fold-line editing keys
-;; (x/r/v) are disabled so the cut operator (x), inner-textobject prefix (r)
-;; and visual (v) keep their global meaning.
+;; (x/r/v) are disabled so the cut operator (x), native replace (r) and
+;; visual (v) keep their global meaning.
 {1 "MarcusSanchez/crease.nvim"
  :event "BufReadPost"
  :opts

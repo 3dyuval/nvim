@@ -12,29 +12,29 @@
                         :move-prev      ["[f"]
                         :move-end-next  ["]M"]
                         :move-end-prev  ["[M"]
-                        :select         :tf
+                        :select         :sf
                         :swap-next      "]F"
                         :swap-prev      "[F"}
-   "@function.inner"  {:select :rf}
-   "@class.outer"     {:select :tc}
-   "@class.inner"     {:select :rc}
-   "@parameter.outer" {:select :tp}
-   "@parameter.inner" {:select         :rp
+   "@function.inner"  {:select :tf}
+   "@class.outer"     {:select :sc}
+   "@class.inner"     {:select :tc}
+   "@parameter.outer" {:select :sp}
+   "@parameter.inner" {:select         :tp
                         :move-next ["]p"]
                         :move-prev ["[p"]
                         :swap-next "]P"
                         :swap-prev "[A"}
-   "@loop.outer"      {:select :tl}
-   "@loop.inner"      {:select :rl}
+   "@loop.outer"      {:select :sl}
+   "@loop.inner"      {:select :tl}
    "@fold"            {:move-next ["]u"] :move-prev ["[u"]}
-   "@tag.inner"       {:select :rt}
-   "@tag.outer"       {:select :tt}
-   "@attribute.inner" {:select :ra}
-   "@attribute.outer" {:select    :ta
+   "@tag.inner"       {:select :tt}
+   "@tag.outer"       {:select :st}
+   "@attribute.inner" {:select :ta}
+   "@attribute.outer" {:select    :sa
                         :move-next ["]a"]
                         :move-prev ["[a"]}
-   ;; @scope capture not present in textobjects.scm — ts/rs intentionally unbound
-   "@jsx_self_closing_element" {:select :te}})
+   ;; @scope capture not present in textobjects.scm — ss/ts intentionally unbound
+   "@jsx_self_closing_element" {:select :se}})
 
 ;; Query group per capture. Everything lives in textobjects.scm except
 ;; folds, which the plugin reads from folds.scm.

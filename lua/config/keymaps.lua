@@ -23,8 +23,4 @@ require("config.keymaps.cmdline")
 require("config.keymaps.git")
 require("config.keymaps.github")
 require("config.keymaps.diagnostics")
-require("config.keymaps.textobjects")
-for _, mode in ipairs({ "n", "x" }) do
-  pcall(vim.keymap.del, mode, "s")
-end
-return nil
+return require("config.keymaps.textobjects")

@@ -34,7 +34,7 @@
 
 ;; x is the real cut operator (into the unnamed register), so a delete goes to
 ;; the void but a cut is still available. As an operator it takes any motion or
-;; text object: xrw cut inner word, xt( cut around parens, xx cut line, etc.
+;; text object: xtw cut inner word, xs( cut around parens, xx cut line, etc.
 (map [:n :x] :x :d {:desc "Cut (into register)"})
 (map :n :xx :dd {:desc "Cut line (into register)"})
 (map [:n :x] :X :D {:desc "Cut to EOL (into register)"})

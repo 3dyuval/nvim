@@ -8,13 +8,13 @@
     :highlight_new_as_changed false
     :show_stop_reason true
     :commented false
-    :only_first_definition true
-    :all_references false
+    :only_first_definition false
+    :all_references true
     :display_callback (fn [variable _buf _stackframe _node options]
                         (if (= options.virt_text_pos :inline)
                             (.. " = " variable.value)
                             (.. variable.name " = " variable.value)))
-    :virt_text_pos (if (= (vim.fn.has :nvim-0.10) 1) :inline :eol)
+    :virt_text_pos :eol
     :all_frames false
     :virt_lines false}))
 
@@ -97,11 +97,11 @@
                            :remove :d
                            :repl :y
                            :toggle :s}}))
-  (each [name sign (pairs {:DapBreakpoint {:text "🐞" :texthl :DiagnosticError}
-                           :DapBreakpointCondition {:text "🔶" :texthl :DiagnosticWarn}
-                           :DapBreakpointRejected {:text "🚫" :texthl :DiagnosticError}
-                           :DapLogPoint {:text "📝" :texthl :DiagnosticInfo}
-                           :DapStopped {:text "▶️"
+  (each [name sign (pairs {:DapBreakpoint {:text "󰃤" :texthl :DiagnosticError}
+                           :DapBreakpointCondition {:text "" :texthl :DiagnosticWarn}
+                           :DapBreakpointRejected {:text "" :texthl :DiagnosticError}
+                           :DapLogPoint {:text "" :texthl :DiagnosticInfo}
+                           :DapStopped {:text ""
                                         :texthl :DiagnosticOk
                                         :linehl :DapStoppedLine}})]
     (vim.fn.sign_define name sign))

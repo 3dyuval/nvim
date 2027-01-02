@@ -8,24 +8,18 @@ local function setup_virtual_text()
       return (variable.name .. " = " .. variable.value)
     end
   end
-  local _3_
-  if vim.fn.has("nvim-0.10") == 1 then
-    _3_ = "inline"
-  else
-    _3_ = "eol"
-  end
   return require("nvim-dap-virtual-text").setup({
     enabled = true,
     enabled_commands = true,
     highlight_changed_variables = true,
     show_stop_reason = true,
-    only_first_definition = true,
+    all_references = true,
     display_callback = _1_,
-    virt_text_pos = _3_,
+    virt_text_pos = "eol",
     all_frames = false,
-    all_references = false,
     commented = false,
     highlight_new_as_changed = false,
+    only_first_definition = false,
     virt_lines = false,
   })
 end
@@ -39,17 +33,17 @@ local function js_debug_adapter(path)
 end
 local function prompt_url()
   local co = coroutine.running()
-  local function _5_()
-    local function _6_(url)
+  local function _3_()
+    local function _4_(url)
       if url and (url ~= "") then
         return coroutine.resume(co, url)
       else
         return nil
       end
     end
-    return vim.ui.input({ prompt = "Enter URL: ", default = "http://localhost:3000" }, _6_)
+    return vim.ui.input({ prompt = "Enter URL: ", default = "http://localhost:3000" }, _4_)
   end
-  return coroutine.create(_5_)
+  return coroutine.create(_3_)
 end
 local function _chrome_configs()
   return {
@@ -84,13 +78,13 @@ local function load_launch_json(dap)
     dap.configurations.javascript = {}
     dap.configurations.typescript = {}
     local ok, err
-    local function _8_()
+    local function _6_()
       return require("dap.ext.vscode").load_launchjs(
         path,
         { ["pwa-node"] = js_filetypes, ["pwa-chrome"] = js_filetypes, node = { "javascript", "typescript" } }
       )
     end
-    ok, err = pcall(_8_)
+    ok, err = pcall(_6_)
     if not ok then
       local msg = tostring(err)
       if msg:match("json") or msg:match("parse") then
@@ -133,85 +127,78 @@ local function override_chrome_executable(dap)
   end
 end
 local function setup_ui(dap, ui)
-  local function _15_()
+  local function _13_()
     return ui.setup({
-      mappings = {
-        edit = "m",
-        expand = { "<CR>", "<2-LeftMouse>" },
-        open = "g",
-        remove = "d",
-        repl = "y",
-        toggle = "s",
-      },
+      mappings = { edit = "m", expand = { "<CR>", "<2-LeftMouse>" }, open = "g", remove = "d", repl = "y", toggle = "s" },
     })
   end
-  vim.schedule(_15_)
+  vim.schedule(_13_)
   for name, sign in pairs({
-    DapBreakpoint = { text = "\240\159\144\158", texthl = "DiagnosticError" },
-    DapBreakpointCondition = { text = "\240\159\148\182", texthl = "DiagnosticWarn" },
-    DapBreakpointRejected = { text = "\240\159\154\171", texthl = "DiagnosticError" },
-    DapLogPoint = { text = "\240\159\147\157", texthl = "DiagnosticInfo" },
-    DapStopped = { text = "\226\150\182\239\184\143", texthl = "DiagnosticOk", linehl = "DapStoppedLine" },
+    DapBreakpoint = { text = "\243\176\131\164", texthl = "DiagnosticError" },
+    DapBreakpointCondition = { text = "\238\170\167", texthl = "DiagnosticWarn" },
+    DapBreakpointRejected = { text = "\238\174\140", texthl = "DiagnosticError" },
+    DapLogPoint = { text = "\238\170\171", texthl = "DiagnosticInfo" },
+    DapStopped = { text = "\238\171\145", texthl = "DiagnosticOk", linehl = "DapStoppedLine" },
   }) do
     vim.fn.sign_define(name, sign)
   end
   vim.api.nvim_set_hl(0, "DapStoppedLine", { bg = "#2d3748" })
+  local function _14_()
+    return ui.open()
+  end
+  dap.listeners.before.attach.dapui_config = _14_
+  local function _15_()
+    return ui.open()
+  end
+  dap.listeners.before.launch.dapui_config = _15_
   local function _16_()
-    return ui.open()
+    return ui.close()
   end
-  dap.listeners.before.attach.dapui_config = _16_
+  dap.listeners.before.event_terminated.dapui_config = _16_
   local function _17_()
-    return ui.open()
-  end
-  dap.listeners.before.launch.dapui_config = _17_
-  local function _18_()
     return ui.close()
   end
-  dap.listeners.before.event_terminated.dapui_config = _18_
-  local function _19_()
-    return ui.close()
-  end
-  dap.listeners.before.event_exited.dapui_config = _19_
+  dap.listeners.before.event_exited.dapui_config = _17_
   return nil
 end
 local function setup_keymaps(dap, ui)
-  local function _21_()
+  local function _19_()
     return dap.toggle_breakpoint()
   end
-  local function _22_()
+  local function _20_()
     return dap.continue()
   end
-  local function _23_()
+  local function _21_()
     return dap.step_into()
   end
-  local function _24_()
+  local function _22_()
     return dap.step_over()
   end
-  local function _25_()
+  local function _23_()
     return dap.step_out()
   end
-  local function _26_()
+  local function _24_()
     return dap.repl.open()
   end
-  local function _27_()
+  local function _25_()
     return dap.run_last()
   end
-  local function _28_()
+  local function _26_()
     dap.terminate()
     return ui.close()
   end
-  for lhs, _20_ in pairs({
-    ["<leader>dd"] = { _21_, "Toggle Breakpoint" },
-    ["<leader>dc"] = { _22_, "Continue" },
-    ["<leader>di"] = { _23_, "Step Into" },
-    ["<leader>do"] = { _24_, "Step Over" },
-    ["<leader>du"] = { _25_, "Step Out" },
-    ["<leader>dr"] = { _26_, "Open REPL" },
-    ["<leader>dl"] = { _27_, "Run Last" },
-    ["<leader>dq"] = { _28_, "Terminate" },
+  for lhs, _18_ in pairs({
+    ["<leader>dd"] = { _19_, "Toggle Breakpoint" },
+    ["<leader>dc"] = { _20_, "Continue" },
+    ["<leader>di"] = { _21_, "Step Into" },
+    ["<leader>do"] = { _22_, "Step Over" },
+    ["<leader>du"] = { _23_, "Step Out" },
+    ["<leader>dr"] = { _24_, "Open REPL" },
+    ["<leader>dl"] = { _25_, "Run Last" },
+    ["<leader>dq"] = { _26_, "Terminate" },
   }) do
-    local rhs = _20_[1]
-    local desc = _20_[2]
+    local rhs = _18_[1]
+    local desc = _18_[2]
     vim.keymap.set("n", lhs, rhs, { desc = desc })
   end
   return nil
@@ -236,15 +223,15 @@ local function config()
     dap.configurations.typescript = node_configs()
     dap.configurations.javascript = dap.configurations.typescript
     load_launch_json(dap)
-    local function _30_()
+    local function _28_()
       return override_chrome_executable(dap)
     end
-    vim.defer_fn(_30_, 100)
+    vim.defer_fn(_28_, 100)
     setup_ui(dap, ui)
     return setup_keymaps(dap, ui)
   end
 end
-local function _32_()
+local function _30_()
   if os.execute("./install.sh") ~= 0 then
     return vim.notify("lua-json5 build failed, falling back to regular JSON", vim.log.levels.WARN)
   else
@@ -252,7 +239,7 @@ local function _32_()
   end
 end
 return {
-  { "Joakker/lua-json5", build = _32_, event = "VeryLazy" },
+  { "Joakker/lua-json5", build = _30_, event = "VeryLazy" },
   {
     "mfussenegger/nvim-dap",
     cmd = { "DapContinue", "DapToggleBreakpoint", "DapStepInto", "DapStepOver", "DapStepOut", "DapTerminate" },

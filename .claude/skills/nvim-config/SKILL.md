@@ -18,8 +18,9 @@ This config uses a custom keyboard layout. **Never use standard hjkl or ia in ke
 Capitals `H` `A` `E` `I` walk the syntax tree in the same directions.
 
 ### Text Objects (operator-pending and visual)
-- `r` = inner (native `i`), e.g. `drw`
-- `t` = around (native `a`), e.g. `dt(`
+- `t` = inner (native `i`), e.g. `dtw`
+- `s` = around (native `a`), e.g. `ds(`
+- `r` stays native (replace single char)
 
 Verify any binding against the running instance (`verbose nmap <key>` via
 nvim-mcp) before relying on it — the layout has changed over time.
