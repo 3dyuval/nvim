@@ -76,7 +76,7 @@ map({
   ["<leader>w"] = { cmd = "w", desc = "Save" },
 
   -- Command prefill without execution (becomes :...)
-  ["<leader>o"] = { cmd = "Octo ", exec = false, desc = "Octo command" },
+  ["<leader>o"] = { cmd = "Git ", exec = false, desc = "Git command" },
 
   -- With options
   gf = { notes.smart_follow_link, desc = "Follow link", expr = true },

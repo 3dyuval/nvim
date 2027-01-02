@@ -277,12 +277,6 @@ map({
         end,
         desc = "Issues (filter by author)",
       },
-      C = { cmd = "Octo issue create", desc = "Create new issue" },
-      A = {
-        group = "Assignees",
-        a = { cmd = "Octo assignee add ", exec = false, desc = "Add assignee to issue" },
-        d = { cmd = "Octo assignee remove ", exec = false, desc = "Remove assignee from issue" },
-      },
     },
     p = {
       group = "Pull Requests",
@@ -316,31 +310,6 @@ map({
         end,
         desc = "PRs (draft only)",
       },
-      C = { cmd = "Octo pr create", desc = "Create new PR" },
-      R = {
-        group = "Reviewers",
-        a = { cmd = "Octo reviewer add ", exec = false, desc = "Add reviewer to PR" },
-        d = { cmd = "Octo reviewer remove ", exec = false, desc = "Remove reviewer from PR" },
-      },
-    },
-    v = {
-      group = "Review",
-      s = { cmd = "Octo review start", desc = "Start review" },
-      r = { cmd = "Octo review resume", desc = "Resume review" },
-      S = { cmd = "Octo review submit", desc = "Submit review" },
-      d = { cmd = "Octo review discard", desc = "Discard review" },
-      c = { cmd = "Octo review comments", desc = "Review comments" },
-    },
-    t = {
-      group = "Threads",
-      r = { cmd = "Octo thread resolve", desc = "Resolve thread" },
-      u = { cmd = "Octo thread unresolve", desc = "Unresolve thread" },
-    },
-    r = {
-      group = "Repository",
-      w = { cmd = "Octo repo browser", desc = "Browse repo" },
-      i = { cmd = "Octo repo list", desc = "My repositories" },
-      l = { cmd = "Octo repo url", desc = "Copy url" },
     },
     a = {
       function()
@@ -362,7 +331,6 @@ map({
       end,
       desc = "Add comment",
     },
-    n = { cmd = "Octo notifications", desc = "Notifications" },
   },
 })
 
