@@ -15,18 +15,15 @@
          :ordering_metric "access"
          :locked_first false
          :map_last_accessed false
-         :ui {:mode "floating" ; "floating" | "tabline"
-              :floating {:position "middle-left"
+         :ui {:mode "floating"
+              :floating {:position "top-left"
                          :offset_x 0
-                         :offset_y 0
+                         :offset_y 1
                          :dash_char "─"
                          :border "none"
                          :label_padding 1
                          :minimal_menu nil ; nil | "dashed" | "filename" | "full"
-                         :max_rendered_buffers nil} ; nil = auto-paginate on screen height
-              :tabline {:left_page_symbol "❮"
-                        :right_page_symbol "❯"
-                        :separator_symbol "│"}}
+                         :max_rendered_buffers nil}} ; nil = auto-paginate on screen height
          :highlights {:current :Bold
                       :active :Normal
                       :inactive :Comment

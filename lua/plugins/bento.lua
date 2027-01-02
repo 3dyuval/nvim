@@ -35,19 +35,14 @@ return {
       ui = {
         mode = "floating",
         floating = {
-          position = "middle-left",
+          position = "top-left",
           offset_x = 0,
-          offset_y = 0,
+          offset_y = 1,
           dash_char = "\226\148\128",
           border = "none",
           label_padding = 1,
           minimal_menu = nil,
           max_rendered_buffers = nil,
-        },
-        tabline = {
-          left_page_symbol = "\226\157\174",
-          right_page_symbol = "\226\157\175",
-          separator_symbol = "\226\148\130",
         },
       },
       highlights = {
