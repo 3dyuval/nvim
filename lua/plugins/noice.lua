@@ -13,7 +13,7 @@ return {
     { "<c-f>", false, mode = "n" },
   },
   opts = {
-    cmdline = { view = "cmdline_popup" },
+    cmdline = { view = "cmdline" },
     views = {
       cmdline_popup = {
         relative = "editor",
@@ -49,12 +49,7 @@ return {
       },
     },
     commands = {
-      all = {
-        view = "split",
-        opts = { enter = true, format = "details" },
-        filter = {},
-        filter_opts = { reverse = true },
-      },
+      all = { view = "split", opts = { enter = true, format = "details" }, filter = {}, filter_opts = { reverse = true } },
     },
   },
 }

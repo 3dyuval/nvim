@@ -10,7 +10,7 @@
         {1 :<leader>snt 2 false}
         ;; normal-mode <C-f> belongs to fff (find files)
         {1 :<c-f> 2 false :mode :n}]
- :opts {:cmdline {:view :cmdline_popup}
+ :opts {:cmdline {:view :cmdline}
         ;; negative rows count up from the bottom of the editor
         :views {:cmdline_popup {:relative :editor
                                 :position {:row -2 :col "50%"}
