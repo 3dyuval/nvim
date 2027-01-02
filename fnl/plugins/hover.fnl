@@ -8,7 +8,8 @@
 
    ((. (require :hover) :config)
     {:providers ["hover.providers.diagnostic"
-                 "hover.providers.lsp"
+                 "workspace.hover-lsp"
+                 "hover.providers.dap"
                  "hover.providers.fold_preview"
                  "hover.providers.man"]
      :preview_opts {:border :rounded}
