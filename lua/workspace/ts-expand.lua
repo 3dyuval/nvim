@@ -18,9 +18,6 @@ M.quickinfo = function(client, bufnr, row, offset, level, cb)
     },
   }, _1_, bufnr)
 end
-M.offset = function(line, col)
-  return (vim.str_utfindex(line, "utf-16", math.min(col, #line)) + 1)
-end
 local function clear_mark()
   if state.bufnr and state.mark and vim.api.nvim_buf_is_valid(state.bufnr) then
     pcall(vim.api.nvim_buf_del_extmark, state.bufnr, ns, state.mark)

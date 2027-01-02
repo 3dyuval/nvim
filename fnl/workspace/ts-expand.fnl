@@ -18,9 +18,6 @@
                     (cb (and (not err) res res.body)))
                   bufnr))
 
-(fn M.offset [line col]
-  (+ (vim.str_utfindex line :utf-16 (math.min col (length line))) 1))
-
 (fn clear-mark []
   (when (and state.bufnr state.mark
              (vim.api.nvim_buf_is_valid state.bufnr))

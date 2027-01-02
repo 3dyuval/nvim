@@ -7,8 +7,7 @@
    (local tweak (require :colortweak.tweak))
 
    ((. (require :hover) :config)
-    {:providers ["workspace.ts-expand-hover"
-                 "hover.providers.diagnostic"
+    {:providers ["hover.providers.diagnostic"
                  "hover.providers.lsp"
                  "hover.providers.fold_preview"
                  "hover.providers.man"]
