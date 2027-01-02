@@ -36,4 +36,15 @@ local function _9_()
   local last = vim.fn.getreg("/")
   return vim.api.nvim_feedkeys(("/" .. last), "t", false)
 end
-return lset("n", "<M-/>", _9_, { desc = "Search prefilled with last term" })
+lset("n", "<M-/>", _9_, { desc = "Search prefilled with last term" })
+local function _10_()
+  return Snacks.picker.lines()
+end
+lset("n", "<leader>sl", _10_, { desc = "Search buffer lines" })
+lset("n", "<leader>sD", "<Cmd>ProjectDiagnostics<CR>", { desc = "Project Diagnostics" })
+return lset(
+  "v",
+  "<leader>sF",
+  require("utils.search").grug_far_selection_current_file,
+  { desc = "Search/Replace selection in current file (Grug-far)" }
+)

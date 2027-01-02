@@ -28,7 +28,7 @@ h = left    a = down    e = up    i = right          (mode: n, o, x)
 
 ```
 D1: h/a/e/i map to h/j/k/l in normal, operator, and visual modes   [HOLDS]
-    (lua/config/keymaps.lua — the base `map({[mode]={n,o,x}, ...})`)
+    (fnl/config/keymaps/movement.fnl)
 D2: These are the ONLY bare directional keys. j/k/l/h are not used
     directly in any keymap RHS-as-intent; they are the target, not the key [HOLDS]
 D3: Vertical (a/e) and horizontal (h/i) are symmetric — no axis-specific
@@ -168,11 +168,10 @@ The system stays coherent only because a few overlaps resolve deterministically
 by **load order** and **buffer-locality**. These are the load-bearing invariants.
 
 ```
-Load order (lua/config/keymaps.lua):
-  1. base HAEI + `ga/ge = scroll`         (keymaps.lua top)
-  2. require("config.keymaps.modes")       (line ~728)
-       → require("config.keymaps.movement") → `ga/ge = hunk nav`
-  3. require("config.keymaps-old")         (word motions l/L/D, etc.)
+Load order (fnl/config/keymaps.fnl):
+  1. delete clashing LazyVim defaults
+  2. require each config.keymaps.* area module, in order
+       → textobjects last, so visual X = replace beats the natives cut
 ```
 
 ```
@@ -190,7 +189,7 @@ X4: PageUp/PageDown = scroll globally; <S-PageUp>/<S-PageDown> = prev/next
     file inside diffview panels; <C-S-PageUp/Down> = buffer prev/next.
     The three Page tiers must stay distinct.                               [HOLDS]
 X5: A new global directional/motion binding MUST check it is not shadowed
-    by a later-loaded module (movement, keymaps-old) or a plugin's
+    by a later-loaded module (see keymaps.fnl order) or a plugin's
     buffer-local map before being considered active.                       [UNTESTED]
 X6: ]]/[[ are native (section motion) globally; the snacks explorer
     re-binds them BUFFER-LOCAL to conflict/error nav (snacks.lua).         [HOLDS]
@@ -202,11 +201,10 @@ X7: undo reverted to native — u=undo, <C-r>=redo, U=undo-line. This frees z
 
 | File | Role |
 |---|---|
-| `lua/config/keymaps.lua` | Base HAEI (`h/a/e/i`), operator retirement (`x`→notify), scroll `ga/ge` (later overridden), Page tiers; loads the fnl modules at the bottom |
-| `fnl/config/keymaps/movement.fnl` | Granularity layers: Treewalker (structural), folds, hunk nav `ga/ge` (overrides scroll), till `k/K` |
-| `lua/config/keymaps-old.lua` | Legacy word/WORD motions (`l/L/D`, `<M-h>/<M-o>`), open-line, replace, jumplist — loaded last |
+| `fnl/config/keymaps.fnl` | Entry point and require-order hub: deletes clashing LazyVim defaults, then loads each area module |
+| `fnl/config/keymaps/movement.fnl` | Base HAEI (`h/a/e/i`), Page scroll, jumplist, granularity layers: Treewalker (structural), folds, hunk nav `ga/ge` (overrides scroll), till `k/K` |
+| `fnl/config/keymaps/textobjects.fnl` | `r`/`t` inner/around text objects, visual/operator `X` = replace — loaded last |
 | `fnl/plugins/diffview-plus.fnl` | Buffer-local hunk/conflict nav on `<C-Down>/<C-Up>`; `<C-A>/<C-E>` = window nav, `<S-A>/<S-E>` = file-entry nav |
-| `fnl/config/keymaps/modes.fnl` | Require-order hub: pulls in movement/insert/search/code/yank/toggles/inspect/etc. |
 | `fnl/config/keymaps/register.fnl` | Group-tree binder + `very-lazy`/`del-very-lazy` helpers to win over LazyVim's VeryLazy keys |
 | `fnl/config/keymaps/code.fnl` | `<leader>c*` code actions (organize/fix imports, TS checks) |
 | `fnl/config/keymaps/yank.fnl` | `<leader>y*` clipboard / path-copy (n+v) |

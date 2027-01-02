@@ -3,6 +3,8 @@
 
 (lset :n :<leader>rk (. (require :utils.editor) :reload_keymaps) {:desc "Reload keymaps"})
 
+(lset :n :<leader>rl "<Cmd>Leet run<CR>" {:desc "Leet run (test)"})
+
 (lset :n :<leader>rb
       (fn []
         (let [file (vim.fn.expand "%:p")]

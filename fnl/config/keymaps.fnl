@@ -1,3 +1,5 @@
+(each [_ lhs (ipairs [:<leader>gd "<leader> " :<leader>: :<leader>sb])]
+  (pcall vim.keymap.del :n lhs))
 
 (require :config.keymaps.utils)
 (require :config.keymaps.insert)
@@ -15,5 +17,12 @@
 (require :config.keymaps.yank)
 (require :config.keymaps.inspect)
 (require :config.keymaps.surround)
-(require :config.keymaps.utils)
+(require :config.keymaps.buffers)
+(require :config.keymaps.cmdline)
+(require :config.keymaps.git)
+(require :config.keymaps.github)
+(require :config.keymaps.diagnostics)
+(require :config.keymaps.textobjects)
 
+(each [_ mode (ipairs [:n :x])]
+  (pcall vim.keymap.del mode :s))

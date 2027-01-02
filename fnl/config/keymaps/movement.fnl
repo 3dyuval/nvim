@@ -1,5 +1,37 @@
 (local lset vim.keymap.set)
 
+;; SPEC.md Layer 1 — direction primitives (HAEI).
+(lset [:n :o :x] :h :h {:desc "Left"})
+(lset [:n :o :x] :a :j {:desc "Down"})
+(lset [:n :o :x] :e :k {:desc "Up"})
+(lset [:n :o :x] :i :l {:desc "Right"})
+
+(lset [:n :v] :<PageDown> "<C-d>zz" {:desc "Scroll down"})
+(lset [:n :v] :<PageUp> "<C-u>zz" {:desc "Scroll up"})
+(lset [:n :o :x] :<M-o> :E {:desc "End of WORD forward"})
+(lset :n :o "<C-o>" {:desc "Jumplist backward"})
+(lset :n :O "<C-i>" {:desc "Jumplist forward"})
+(lset :n :gs (. (require :utils.code) :jump_to_matching_tag)
+      {:desc "Jump to matching tag"})
+(lset :n "]s" "]s" {:desc "Next misspelled word"})
+(lset :n "[s" "[s" {:desc "Prev misspelled word"})
+(lset :n "]t" (fn [] ((. (require :todo-comments) :jump_next)))
+      {:desc "Next Todo Comment"})
+(lset :n "[t" (fn [] ((. (require :todo-comments) :jump_prev)))
+      {:desc "Previous Todo Comment"})
+
+(fn trouble-or-quickfix [dir quickfix]
+  (fn []
+    (let [trouble (require :trouble)]
+      (if (trouble.is_open)
+          ((. trouble dir) {:skip_groups true :jump true})
+          (let [(ok err) (pcall quickfix)]
+            (when (not ok) (vim.notify err vim.log.levels.ERROR)))))))
+(lset :n "]q" (trouble-or-quickfix :next vim.cmd.cnext)
+      {:desc "Next Trouble/Quickfix Item"})
+(lset :n "[q" (trouble-or-quickfix :prev vim.cmd.cprev)
+      {:desc "Previous Trouble/Quickfix Item"})
+
 ;; SPEC.md Layer 2 G2 — structural movement = capital HAEI (treewalk).
 ;; H/I skip folded targets: closed fold = opaque.
 ;; dir (left/right); if in a closed fold,

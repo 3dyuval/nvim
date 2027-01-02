@@ -12,7 +12,7 @@ M.reload_keymaps = function()
     if
       module_name:match("^config%.keymaps")
       or module_name:match("^utils%.")
-      or module_name:match("^keymap%-utils")
+      or module_name == "workspace.picker-extensions"
     then
       package.loaded[module_name] = nil
     end

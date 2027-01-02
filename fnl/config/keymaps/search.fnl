@@ -46,3 +46,7 @@
           (vim.api.nvim_feedkeys (.. "/" last) :t false)))
       {:desc "Search prefilled with last term"})
 
+(lset :n :<leader>sl (fn [] (Snacks.picker.lines)) {:desc "Search buffer lines"})
+(lset :n :<leader>sD "<Cmd>ProjectDiagnostics<CR>" {:desc "Project Diagnostics"})
+(lset :v :<leader>sF (. (require :utils.search) :grug_far_selection_current_file)
+      {:desc "Search/Replace selection in current file (Grug-far)"})

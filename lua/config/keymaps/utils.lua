@@ -2,6 +2,7 @@
 local lset = vim.keymap.set
 local test = require("workspace.test")
 lset("n", "<leader>rk", require("utils.editor").reload_keymaps, { desc = "Reload keymaps" })
+lset("n", "<leader>rl", "<Cmd>Leet run<CR>", { desc = "Leet run (test)" })
 local function _1_()
   local file = vim.fn.expand("%:p")
   if file:match("%.md$") then

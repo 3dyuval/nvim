@@ -54,4 +54,6 @@ local function add_attribute()
     return vim.cmd("startinsert")
   end
 end
-return lset("n", "<C-j>", add_attribute, { desc = "Add attribute to tag (smart)" })
+lset("n", "<C-j>", add_attribute, { desc = "Add attribute to tag (smart)" })
+lset("n", "'", "gv", { desc = "Repeat last visual selection" })
+return lset({ "n", "i", "v" }, "<F1>", "<nop>", { desc = "Disabled" })

@@ -105,12 +105,6 @@ end
 
 -- Keymap Inspection Functions
 function M.get_all_keymaps()
-  -- Load the keymap utils module
-  local keymap_utils = require("keymap-utils")
-
-  -- Clear any previous collected data
-  keymap_utils.clear_collected_keymaps()
-
   -- Local collection for vim.keymap.set interception
   local collected_keymaps = {}
 
@@ -181,8 +175,11 @@ function M.get_all_keymaps()
     return original_require(module_name)
   end
 
-  -- Reload keymaps.lua to collect data
-  package.loaded["config.keymaps"] = nil
+  for name in pairs(package.loaded) do
+    if name:match("^config%.keymaps") then
+      package.loaded[name] = nil
+    end
+  end
   local success = pcall(function()
     require("config.keymaps")
   end)

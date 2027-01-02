@@ -73,3 +73,6 @@
 
 (lset :n :<C-j> add-attribute
       {:desc "Add attribute to tag (smart)"})
+
+(lset :n "'" :gv {:desc "Repeat last visual selection"})
+(lset [:n :i :v] :<F1> :<nop> {:desc "Disabled"})

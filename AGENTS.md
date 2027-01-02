@@ -13,7 +13,7 @@ See `.claude/skills/nvim-config/SKILL.md` for full context.
 make format && make test
 ```
 
-**Keymap syntax:** Use `keymap-utils` with `cmd = "Command"` for vim commands
+**Keymap syntax:** In `fnl/config/keymaps/`, use `vim.keymap.set`, or `register` for a leader group (`:cmd "<Cmd>Command<CR>"`)
 
 - After editing `fnl/`, compile with `make compile`
 - Do not add comments to source code unless absolutely necessary
