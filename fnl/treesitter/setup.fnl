@@ -25,7 +25,7 @@
                 ind))))))
 
 (fn setup []
-  (vim.filetype.add {:extension {:ab :amber :heex :heex :kcl :kcl}})
+  (vim.filetype.add {:extension {:heex :heex}})
   (vim.api.nvim_create_autocmd :FileType
     {:callback
      (fn [ev]

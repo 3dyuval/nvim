@@ -2,7 +2,6 @@ local code = require("utils.code")
 local files = require("utils.files")
 local git = require("utils.git")
 local helpers = require("utils.helpers")
-local history = require("utils.history")
 local kmu = require("keymap-utils")
 local search = require("utils.search")
 local smart_diff = require("utils.smart-diff")
@@ -170,18 +169,6 @@ map({
     y = { cmd = "bnext", desc = "Next buffer" },
     ["<C-S-PageDown>"] = { cmd = "bnext", desc = "Next buffer" },
     ["<C-S-PageUp>"] = { cmd = "bprev", desc = "Previous buffer" },
-  },
-})
-
-map({
-  ["<leader>h"] = {
-    b = { cmd = "BrowserBookmarks", desc = "Browser bookmarks" },
-    f = { cmd = "BrowserHistory", desc = "Browser history" },
-    s = { history.smart_file_history, desc = "Smart history picker" },
-    l = { history.git_log_picker, desc = "Git log" },
-    u = { cmd = "undolist", desc = "View undo list" },
-    T = { history.manual_backup_with_tag, desc = "Manual backup with tag" },
-    p = { history.project_files_history, desc = "Project files history" },
   },
 })
 

@@ -37,7 +37,7 @@ _G.vue_indent = function(lnum)
   end
 end
 local function setup()
-  vim.filetype.add({ extension = { ab = "amber", heex = "heex", kcl = "kcl" } })
+  vim.filetype.add({ extension = { heex = "heex" } })
   local function _6_(ev)
     local lang = (vim.treesitter.language.get_lang(ev.match) or ev.match)
     if lang and (lang ~= "") then

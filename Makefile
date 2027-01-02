@@ -74,6 +74,7 @@ test: lint no-utils
 	@echo "Running all tests..."
 	@echo "=== Plenary Tests ==="
 	@nvim --headless \
+		-c "Lazy load plenary.nvim" \
 		-c "PlenaryBustedFile lua/config/tests/surround/test.lua" \
 		-c "PlenaryBustedFile lua/config/tests/tags/test.lua" \
 		-c "PlenaryBustedFile lua/config/tests/fences/test.lua" \

@@ -20,7 +20,6 @@ vim.lsp.enable({
   "html",
   "emmet_language_server",
   "jsonls",
-  "kcl_lsp",
   "shuck",
   "fennel_ls",
   "clangd",
@@ -168,12 +167,6 @@ vim.lsp.config(
   "jsonls",
   { settings = { json = { schemas = require("schemastore").json.schemas(), validate = { enable = true } } } }
 )
-vim.lsp.config("kcl_lsp", {
-  cmd = { vim.fn.expand("~/.local/bin/kcl-language-server"), "server", "-s" },
-  filetypes = { "kcl" },
-  root_markers = { ".git" },
-  single_file_support = true,
-})
 vim.lsp.config("clangd", {
   cmd = {
     "clangd",

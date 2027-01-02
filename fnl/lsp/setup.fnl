@@ -25,7 +25,6 @@
                   :html
                   :emmet_language_server
                   :jsonls
-                  :kcl_lsp
                   :shuck
                   :fennel_ls
                   :clangd])
@@ -208,13 +207,6 @@
                 {:settings {:json {:schemas ((. (require :schemastore) :json
                                                 :schemas))
                                    :validate {:enable true}}}})
-
-(vim.lsp.config :kcl_lsp {:cmd [(vim.fn.expand "~/.local/bin/kcl-language-server")
-                                :server
-                                :-s]
-                          :filetypes [:kcl]
-                          :root_markers [:.git]
-                          :single_file_support true})
 
 ;; PlatformIO (embedded C/C++). platformio.ini is the project root: rooting on it
 ;; anchors clangd at the PlatformIO project even inside a monorepo where .git

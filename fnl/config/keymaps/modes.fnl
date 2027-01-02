@@ -5,6 +5,7 @@
 (require :config.keymaps.movement)
 (require :config.keymaps.markdown)
 (require :config.keymaps.pickers)
+(require :config.keymaps.history)
 (require :config.keymaps.natives)
 (require :config.keymaps.search)
 (require :config.keymaps.database)

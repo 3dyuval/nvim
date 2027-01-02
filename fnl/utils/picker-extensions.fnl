@@ -19,13 +19,7 @@
 (fn preview-for-layout [preset]
   (floating-layout? preset))
 
-(var _path-signal nil)
-(fn path-signal []
-  (when (not _path-signal)
-    (let [(ok t) (pcall require :u.tracker)]
-      (when ok
-        (set _path-signal (t.create_signal nil)))))
-  _path-signal)
+(var last-explorer-path nil)
 
 ;; ── picker validation / safe calls ──────────────────────────────────────
 (fn validate-picker [picker]
@@ -82,13 +76,11 @@
                                 (set vim.g.explorer_was_open false)
                                 (let [item (picker:current)]
                                   (when (and item (or item.file item.dir))
-                                    (let [s (path-signal)]
-                                      (when s (s:set (or item.file item.dir)))))))
+                                    (set last-explorer-path (or item.file item.dir)))))
                     :on_show (fn [picker]
                                (set vim.g.explorer_was_open true)
                                (when (not (floating-layout? explorer-layout))
-                                 (let [s (path-signal)
-                                       path (and s (s:get))]
+                                 (let [path last-explorer-path]
                                    (when path
                                      (picker:find
                                        {:on_done (fn []
