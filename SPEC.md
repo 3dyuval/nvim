@@ -1,223 +1,232 @@
 # Neovim Movement Spec
 
-> The vision and layer model for movement in this config. Assertions describe
-> invariants: `[HOLDS]` = verified against live config, `[UNTESTED]` = intended
-> but not exercised. Individual bindings live in the code — this spec carries
-> only the model needed to reason about interdependencies and conflicts.
+> The model behind movement in this config, and the rules that keep it
+> coherent. Bindings live in the code; this file explains how they fit together.
+>
+> `[HOLDS]` checked against the running config · `[UNTESTED]` read from the
+> config, not exercised · `[BROKEN]` does not do what it is meant to.
 
 ## Vision
 
-Movement is **directional first**. Four home-row keys `h a e i` are the sole
-direction primitives (left / down / up / right). Every other motion is one of
-these *composed with a granularity* — you move in a direction, and a modifier
-of case/prefix chooses **how far** (char → word → structure → fold → change).
+Movement is **directional first**. Four home-row keys, `h a e i`, mean left,
+down, up and right. Other directional motions are one of these combined with a
+**granularity**: the case or modifier says how far to go (character, structure,
+fold, window).
 
-You should be able to *derive* a motion from the two axes below, not memorize a
-flat list. New motions must slot into these axes or they fragment the model.
+Motions with a target rather than a direction are typed instead: `]` forward,
+`[` back, and a letter for the target.
 
-```
-I = Every motion = (direction ∈ {h,a,e,i}) × (granularity layer). Nothing
-    directional is bound outside this model.
-```
+A new motion should be derivable from one of these two systems.
 
-## Layer 1 — Direction primitives (the root)
+## Layer 1: Direction
 
 ```
-h = left    a = down    e = up    i = right          (mode: n, o, x)
+h = left    a = down    e = up    i = right          (n, o, x)
 ```
 
 ```
-D1: h/a/e/i map to h/j/k/l in normal, operator, and visual modes   [HOLDS]
-    (fnl/config/keymaps/movement.fnl)
-D2: These are the ONLY bare directional keys. j/k/l/h are not used
-    directly in any keymap RHS-as-intent; they are the target, not the key [HOLDS]
-D3: Vertical (a/e) and horizontal (h/i) are symmetric — no axis-specific
-    divergence at the base layer (unlike hypr, which diverges on SUPER)   [HOLDS]
+D1: h/a/e/i map to native h/j/k/l in normal, operator-pending and visual
+    mode. (fnl/config/keymaps/movement.fnl)                             [HOLDS]
+D2: Native j/k/l are not directions. In normal mode j opens a line below,
+    k is till, l is native. Use h/a/e/i in hints and docs.              [HOLDS]
+D3: The meaning carries past motion: ge/ga increment and decrement
+    (e = up, a = down). (fnl/plugins/dial.fnl)                          [HOLDS]
 ```
 
-Consequence: because the base occupies `n/o/x`, an operator + direction already
-composes (`<op>a` = op downward). Granularity layers extend the *reach* of a
-direction; they do not re-map the direction itself.
+Operators compose with the base keys for free: `ya` yanks this line and the
+one below.
 
-## Layer 2 — Motion granularity (how far)
-
-Granularity ascends from a single character to a semantic region. Each rung
-keeps the directional intent; the **key form** signals the rung.
+## Layer 2: Granularity
 
 ```
-rung          keys                       meaning                         mode
-────────────  ─────────────────────────  ──────────────────────────────  ──────
-char          h a e i                    ← ↓ ↑ →                          n o x
-word          l / L / D                  word-back / WORD-back / WORD-fwd n o x
-end-of-word   <M-o>                      end WORD fwd                     n o x
-structural    H A E I                    treewalk ← ↓ ↑ → (out/sib/sib/in) n
-fold-walk     <M-h> / <M-i>              close+out / open+in (G2b)        n
-fold          zh zi / zH zI              fold close/open one / all        n
-change/hunk   ga / ge                    next / prev hunk (or ]c/[c)      n
-bracket       %                          matching bracket                n o x
-```
-
-```
-G1: word motions live on l/L/D (back/WORD-back/WORD-fwd); forward word is
-    plain `w` (unshadowed) — d was freed from word-fwd to serve delete     [HOLDS]
-G2: structural nav (Treewalker) is capital HAEI — H/A/E/I walk the SAME
-    four directions as lowercase h/a/e/i: H=out(parent) I=in(child)
-    E=prev-sibling A=next-sibling. Capital = "move by structure".         [HOLDS]
-    (fnl/config/keymaps/movement.fnl) Frees native A (insert-end, on W/S)
-    and E (end-WORD, on <M-o>; <M-h> end-WORD-back was dropped for G2b).
-G2a: structural nav CLIMBS rather than dead-ends. E = prev-sibling, or if
-     there is none, move_out to the parent — so repeated E ascends the tree.
-     Detected by move_up leaving the row unchanged (Treewalker moves by row,
-     anchor.current uses line('.')), guarded on a parser so a non-TS buffer
-     no-ops once. Composes only the public move_up/move_out — no plugin
-     internals. A is plain next-sibling (no climb) by choice; the axis is
-     intentionally asymmetric.                                            [HOLDS]
-G2b: fold-walk — Alt+H/I fold AND walk the H/I axis in one press:
-     <M-h> closes the enclosing node's fold then walks OUT (collapse while
-     ascending); <M-i> opens it then walks IN (expand while descending). The
-     fold targets the START LINE of the enclosing treesitter node (not the
-     raw cursor line), so it is stable wherever the cursor sits in the block.
-     Native zo/zc + public Treewalker left/right — no plugin internals.
-     <M-a>/<M-e> left unbound (sibling axis has no fold pairing).          [HOLDS]
-G2c: plain H/I SKIP closed folds — a closed fold is opaque. H/I do the
-     directional move, and if it lands inside a closed fold they step to the
-     next sibling (Treewalker down) to go PAST it rather than descend in.
-     If no unfolded sibling exists (all-folded dead end), the cursor is
-     restored to where it started. A/E are unaffected.                     [HOLDS]
-G3: fold layer is z-prefix + horizontal HAEI (depth axis, mirroring
-    structural H/I): zh=close-one zi=open-one; capital = all (zH=zM close,
-    zI=zR open). All NATIVE — ufo provides folds but its fold COMMANDS are
-    not bound, so z-commands and G2b fold-walk share one fold model.
-    z is the native fold prefix — freed by reverting undo to native u.     [HOLDS]
-G4: change navigation is ga/ge and is context-aware: gitsigns nav_hunk in
-    a normal buffer, native ]c/[c when vim.wo.diff is set                  [HOLDS]
-G5: key-form conventions — a new motion SHOULD reuse the matching form:
-      capital H/A/E/I  = structural (treewalk) in that direction
-      Alt + h/i        = fold-walk (<M-h> close+out, <M-i> open+in)
-      capital L/D      = WORD (larger word)
-      z-prefix + h/i   = fold (zh/zi one, zH/zI all)
-      g-prefix         = change-nav (ga/ge)                               [UNTESTED]
-```
-
-## Layer 3 — Bracket navigation (typed forward/back)
-
-Where HAEI is *directional* (move by geometry) and structural HAEI walks the
-tree, the `[`/`]` layer is *typed* sequential navigation: **`]` = forward,
-`[` = backward**, and the trailing token picks WHAT you step over. This is the
-nvim-treesitter-textobjects `move` axis.
-
-```
-]<t> / [<t>   next / prev textobject of type <t>       (n x o)
-
-  t   target (from fnl/treesitter/textobjects.fnl)
-  ─   ────────────────────────────────────────────
-  f   function.outer      (]M/[M = function END)
-  C   class.outer
-  p   parameter.inner
-  l   loop
-  s   scope
-  u   fold
+rung          keys                     meaning                        mode
+────────────  ───────────────────────  ─────────────────────────────  ─────
+char          h a e i                  left, down, up, right          n o x
+word          w / b                    next / previous word start     n o x
+WORD          B / <M-o>                previous start / next end      n o x
+till          k / K                    till char forward / backward   n o x
+structural    H A E I                  out, next, previous, in        n
+fold-walk     <M-h> / <M-i>            close and go out / open and in n
+fold          zh zi / zH zI            close, open: one / all         n
+brace         { / }                    previous / next curly brace    n o x
+paragraph     ( / )                    previous / next blank line     n
+change        <C-Up> / <C-Down>        previous / next change (G4)    n
+half page     <PageUp> / <PageDown>    scroll and centre              n x
+view line     <C-S-E> / <C-S-A>        scroll one line up / down      n
+jumplist      o / O                    back / forward                 n
 ```
 
 ```
-I = ] = forward, [ = backward. Single bracket + letter = next/prev textobject.
-
-K1: single-bracket typed nav is treesitter-textobjects move, bound manually
-    per capture (main branch — see textobjects.fnl setup()):
-      ]f [f functions, ]M [M function-end, ]C [C class, ]p [p param,
-      ]l [l loop, ]s [s scope, ]u [u fold                                 [HOLDS]
-K2: capital swap-letter = swap, not move: ]F/[F swap function, ]P/[A swap
-    param. Swap rides the same ]/[ = forward/back sense.                   [HOLDS]
-K3: %% still jumps to the matching bracket (native, n o x). Distinct from
-    the ]/[ layer — % is pair-match, not sequential.                      [HOLDS]
+G1:  w and b are native. There is no "next WORD start": W inserts at the end
+     of the line. Native e (end of word) is up.                         [HOLDS]
+G2:  Capital HAEI moves by syntax tree (Treewalker): H out to the parent,
+     I into the child, A next node, E previous node.                    [HOLDS]
+G2a: A and E look for the nearest node at the same indentation, so they can
+     cross into a neighbouring function. E moves out to the parent only when
+     there is no such node above.                                       [HOLDS]
+G2b: <M-h> closes the enclosing fold and moves out; <M-i> opens it and moves
+     in. Both act on the enclosing node's first line, so they work from
+     anywhere in the block. <M-a> and <M-e> are free.                   [HOLDS]
+G2c: A closed fold is opaque to H and I. Landing in one moves on to the next
+     node; with nowhere to go, the cursor returns to where it started.
+     A and E stop on closed folds as usual.                             [HOLDS]
+G3:  Folds are z plus the horizontal keys, capital for all. They drive Vim's
+     native fold commands, so they agree with G2b and with crease.nvim, which
+     provides the folds. (fnl/plugins/crease.fnl)                       [HOLDS]
+G3a: { and } step through the curly braces of functions, classes and blocks,
+     opening and closing (native [m / ]m). ( and ) step between blank lines
+     (native { / }), in normal mode only, so d( and d) stay native sentence
+     deletes. (fnl/config/keymaps/movement.fnl)                         [HOLDS]
+G4:  <C-Up>/<C-Down> means previous / next change everywhere. What counts as
+     a change depends on where you are:
+       normal buffer    git hunk, staged or not (gitsigns)           [UNTESTED]
+       diff mode        native [c / ]c                               [UNTESTED]
+       diffview         conflict if the file has any, else hunk      [UNTESTED]
+       explorer picker  file with git changes                           [HOLDS]
 ```
 
-## Layer 4 — Buffer / tab paging (gated by the buffer line)
-
-The highest-level nav: page across open buffers, spilling into kitty tabs at the
-edge (smart-splits style, but on the buffer↔tab axis). Gated by whether the
-bento buffer line is visible, so one key means "buffers" when the line is up and
-"tabs" when it isn't.
+Key forms to reuse for a new motion:
 
 ```
-<C-;>              toggle the bento buffer line (showtabline 0 <-> 2)   (n)
-<C-PageUp>         prev — buffer if line visible, else kitty prev tab   (n)
-<C-PageDown>       next — buffer if line visible, else kitty next tab   (n)
+capital H/A/E/I     structure
+Alt + h/i           fold and walk
+z + h/i             folds
+Ctrl + Up/Down      changes (G4)
+Ctrl + h/a/e/i      windows (Layer 4)
+Ctrl+Alt + h/a/e/i  resize windows (Layer 4)
+```
+
+## Layer 3: Typed targets
+
+`]x` goes to the next target and `[x` to the previous one.
+
+```
+key     target                                   mode     source
+──────  ───────────────────────────────────────  ───────  ────────────────
+f       function start                           n o x    treesitter
+M       function end                             n o x    treesitter
+p       parameter                                n o x    treesitter
+a       attribute                                n o x    treesitter
+u       fold                                     n o x    treesitter
+] / [   diagnostic (]] and [[)                   n o x    movement.fnl
+d       diagnostic                               n        LazyVim
+e / w   error / warning                          n        LazyVim
+q       Trouble item if open, else quickfix      n        movement.fnl
+l       quickfix item                            n        movement.fnl
+t       TODO comment                             n        movement.fnl
+s       misspelled word (needs :set spell)       n        native
+i       MCP virtual text                         n        movement.fnl
+b       buffer                                   n        LazyVim
+H       ]H last hunk, [H first hunk              n        git.fnl
 ```
 
 ```
-I = the buffer line's visibility decides buffer-vs-tab paging; at a buffer
-    edge, paging spills into the neighboring kitty tab.
-
-P1: <C-;> toggles vim.o.showtabline 0<->2 — the single source of truth for
-    "buffer line visible". (lua/config/keymaps-old.lua)                   [HOLDS]
-P2: <C-PageUp/Down> = workspace.buffer-nav prev/next. When the line is
-    visible (showtabline != 0): bprev/bnext; at the first/last listed
-    buffer, hand off to kitty previous_tab/next_tab. When hidden: kitty
-    tab nav directly. (fnl/config/keymaps/movement.fnl)                   [HOLDS]
-P3: kitty passes <C-PageUp/Down> and <C-;> through to nvim only when the
-    window has var:IS_NVIM (~/.config/kitty/passthrough.conf); otherwise
-    kitty's own ctrl+page_up/down = previous_tab/next_tab apply.          [HOLDS]
-P4: kitty next_tab/previous_tab WRAP at the ends (modulo, no kitty option
-    to disable); the handoff inherits that wrap.                          [HOLDS]
+K1: Treesitter targets come from one table, fnl/treesitter/textobjects.fnl,
+    which also owns the matching text objects.                          [HOLDS]
+K2: Some capitals move the item rather than the cursor: ]F/[F swap
+    functions, ]P/[A swap parameters, ]B/[B move the buffer tab. The
+    parameter pair is uneven: [P is not bound.                          [HOLDS]
+K3: % jumps to the matching pair, and gs to the matching tag.           [HOLDS]
 ```
 
-## Conflict & precedence rules
+## Layer 4: Windows, buffers, tabs
 
-The system stays coherent only because a few overlaps resolve deterministically
-by **load order** and **buffer-locality**. These are the load-bearing invariants.
+```
+<C-h/a/e/i>                   go to the window in that direction
+<C-M-h/a/e/i>                 resize in that direction
+<C-k> / <C-y>                 previous / next buffer
+<C-S-PageUp> / <C-S-PageDown> previous / next buffer
+<C-;>                         pick a buffer (bento)
+<C-PageUp> / <C-PageDown>     previous / next kitty tab
+```
+
+```
+P1: Window movement continues into the neighbouring kitty split at the edge
+    of nvim. (fnl/plugins/smart-splits.fnl)                          [UNTESTED]
+P2: Kitty keeps <C-PageUp/Down> for its own tabs; nvim never sees them.
+    (~/.config/kitty/kitty.conf)                                     [UNTESTED]
+P3: Keys that kitty also binds reach nvim only through the IS_NVIM rules in
+    kitty.conf and passthrough.conf: Ctrl and Ctrl+Alt HAEI, <C-;>,
+    <C-Up/Down>, <PageUp/Down>.                                      [UNTESTED]
+```
+
+## Text objects and operators
+
+```
+r = inner (native i)    t = around (native a)         (o, x)
+```
+
+```
+O1: r and t take every native object: rw, t(, rp, t". rd/td and rD/tD are
+    aliases for word and WORD. r`/t` select a fenced code block.
+    (fnl/config/keymaps/textobjects.fnl)                                [HOLDS]
+O2: Treesitter objects use the same prefixes: f function, c class,
+    p parameter, l loop, t tag, a attribute; te is a self-closing tag.
+    (fnl/treesitter/textobjects.fnl)                                    [HOLDS]
+O3: d and c discard the text. x is the cut operator and fills the register:
+    xrw, xx, and X to the end of the line. Pasting over a selection keeps the
+    register. (fnl/config/keymaps/natives.fnl)                          [HOLDS]
+O4: In visual mode X replaces each character (native r), since r is taken. [HOLDS]
+O5: In normal mode r and t insert before and after the cursor, L at the start
+    of the line, W and S at the end, j and J open a line below and above.
+    (fnl/config/keymaps/insert.fnl)                                     [HOLDS]
+O6: Undo is native: u, <C-r>, U. That leaves z free for folds.          [HOLDS]
+```
+
+## Precedence
 
 ```
 Load order (fnl/config/keymaps.fnl):
-  1. delete clashing LazyVim defaults
-  2. require each config.keymaps.* area module, in order
-       → textobjects last, so visual X = replace beats the natives cut
+  1. remove clashing LazyVim defaults
+  2. require each config.keymaps.* module, in order
+       textobjects comes last, so visual X replaces instead of cutting
+  3. remove s in normal and visual mode
 ```
 
 ```
-X1: ga/ge are defined TWICE — scroll (keymaps.lua) then hunk-nav
-    (movement.fnl, loaded later). Hunk-nav WINS globally.                  [HOLDS]
-    → "scroll (Graphite)" descs are vestigial; PageUp/PageDown carry scroll.
-X2: Inside diffview, hunk/conflict nav is <C-Down>/<C-Up> (buffer-local,
-    conflict-aware). <C-A>/<C-E> stay directional window-nav (smart-splits
-    down/up) in every diffview context, consistent with their global
-    meaning; <S-A>/<S-E> = prev/next file entry.                           [HOLDS]
-    (fnl/plugins/diffview-plus.fnl)
-X3: `x`/`X` are RETIRED → notify "use d"; `d` is the delete operator.
-    Any "x = delete" claim elsewhere (skills/docs) is stale.              [HOLDS]
-X4: PageUp/PageDown = scroll globally; <S-PageUp>/<S-PageDown> = prev/next
-    file inside diffview panels; <C-S-PageUp/Down> = buffer prev/next.
-    The three Page tiers must stay distinct.                               [HOLDS]
-X5: A new global directional/motion binding MUST check it is not shadowed
-    by a later-loaded module (see keymaps.fnl order) or a plugin's
-    buffer-local map before being considered active.                       [UNTESTED]
-X6: ]]/[[ are native (section motion) globally; the snacks explorer
-    re-binds them BUFFER-LOCAL to conflict/error nav (snacks.lua).         [HOLDS]
-X7: undo reverted to native — u=undo, <C-r>=redo, U=undo-line. This frees z
-    as the native fold prefix (G3). Old z=undo / gz=undo-line are removed. [HOLDS]
+X1: When two modules bind the same key, the later one wins.             [HOLDS]
+X2: Diffview binds its own keys per buffer. <C-Up>/<C-Down> keep their
+    meaning (G4) and <C-a>/<C-e> still move between windows, but A and E
+    become next and previous file, hiding the structural pair.
+    (fnl/plugins/diffview-plus.fnl)                                  [UNTESTED]
+X2a: The explorer picker keeps the directions: a is down, i expands a folder
+    and h collapses it. <C-Up>/<C-Down> follow G4. Letters such as r, x, c
+    and o act on files there instead. (lua/plugins/snacks.lua)       [UNTESTED]
+X3: LazyVim sets its keys on VeryLazy and can overwrite ours. Use very-lazy
+    from register.fnl for a key that must win.                       [UNTESTED]
+X4: A plugin `keys` entry for a key that is also set elsewhere is a race. Bind
+    each key in one place, and turn off a default with {1 lhs 2 false}. [HOLDS]
+```
+
+## Known gaps
+
+```
+B1: s should insert in normal mode and surround in visual mode. The last
+    step of the load order removes both, leaving native s.             [BROKEN]
+B2: j in visual mode still moves down, from a LazyVim default.         [BROKEN]
 ```
 
 ## Files
 
 | File | Role |
 |---|---|
-| `fnl/config/keymaps.fnl` | Entry point and require-order hub: deletes clashing LazyVim defaults, then loads each area module |
-| `fnl/config/keymaps/movement.fnl` | Base HAEI (`h/a/e/i`), Page scroll, jumplist, granularity layers: Treewalker (structural), folds, hunk nav `ga/ge` (overrides scroll), till `k/K` |
-| `fnl/config/keymaps/textobjects.fnl` | `r`/`t` inner/around text objects, visual/operator `X` = replace — loaded last |
-| `fnl/plugins/diffview-plus.fnl` | Buffer-local hunk/conflict nav on `<C-Down>/<C-Up>`; `<C-A>/<C-E>` = window nav, `<S-A>/<S-E>` = file-entry nav |
-| `fnl/config/keymaps/register.fnl` | Group-tree binder + `very-lazy`/`del-very-lazy` helpers to win over LazyVim's VeryLazy keys |
-| `fnl/config/keymaps/code.fnl` | `<leader>c*` code actions (organize/fix imports, TS checks) |
-| `fnl/config/keymaps/yank.fnl` | `<leader>y*` clipboard / path-copy (n+v) |
-| `fnl/config/keymaps/toggles.fnl` | `<leader>u*` toggles: gitsigns, lensline, notifications |
-| `fnl/config/keymaps/inspect.fnl` | `<leader>i*` inspection: textobject HUD, Inspect Pos/Tree, aerial outline |
+| `fnl/config/keymaps.fnl` | Entry point and load order |
+| `fnl/config/keymaps/movement.fnl` | Layers 1 and 2, most of Layer 3, buffer keys |
+| `fnl/config/keymaps/textobjects.fnl` | `r`/`t` objects, visual `X` |
+| `fnl/config/keymaps/natives.fnl` | Cut, delete and paste; native commands moved to `g` |
+| `fnl/config/keymaps/insert.fnl` | Ways into insert mode |
+| `fnl/config/keymaps/register.fnl` | `register` for leader groups, `very-lazy` helpers |
+| `fnl/treesitter/textobjects.fnl` | Treesitter targets, objects and swaps |
+| `fnl/plugins/smart-splits.fnl` | Window movement and resizing |
+| `fnl/plugins/diffview-plus.fnl` | Keys inside diffview |
+| `lua/plugins/snacks.lua` | Keys inside the explorer and other pickers |
 
-## Extending
+## Adding a motion
 
-To add a motion without fragmenting the model:
-
-1. Pick the **direction** from `h/a/e/i` (or a granularity key that already
-   encodes direction, e.g. `ga`/`ge`).
-2. Pick the **rung** and reuse its key-form convention (G5).
-3. Verify **precedence** (X5): grep the later-loaded modules and any plugin
-   buffer-local maps for the key; confirm your binding is the one that wins
-   where you intend, and is correctly shadowed where a mode owns it (diffview).
+1. Directional: pick from `h/a/e/i` and reuse a key form from Layer 2.
+   Typed: pick a free letter for Layer 3.
+2. Check what already uses the key: `:verbose nmap <key>`, then
+   `make test-conflicts`.
+3. Check that it still wins after startup (X3) and in buffers with their own
+   keys, such as diffview (X2) and the explorer (X2a).
+4. Press it, then record the rule here with the right status.
