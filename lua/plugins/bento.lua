@@ -35,9 +35,9 @@ return {
       ui = {
         mode = "floating",
         floating = {
-          position = "top-left",
+          position = "middle-right",
           offset_x = 0,
-          offset_y = 1,
+          offset_y = 0,
           dash_char = "\226\148\128",
           border = "none",
           label_padding = 1,

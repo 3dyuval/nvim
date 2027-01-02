@@ -16,9 +16,9 @@
          :locked_first false
          :map_last_accessed false
          :ui {:mode "floating"
-              :floating {:position "top-left"
+              :floating {:position "middle-right"
                          :offset_x 0
-                         :offset_y 1
+                         :offset_y 0
                          :dash_char "─"
                          :border "none"
                          :label_padding 1
