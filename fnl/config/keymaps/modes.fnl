@@ -11,6 +11,7 @@
 (require :config.keymaps.database)
 (require :config.keymaps.toggles)
 (require :config.keymaps.code)
+(require :config.keymaps.lsp)
 (require :config.keymaps.yank)
 (require :config.keymaps.inspect)
 (require :config.keymaps.surround)
