@@ -143,7 +143,6 @@ Custom picker actions in `fnl/workspace/picker-extensions.fnl`:
 - **Lazygit** - `<leader>gg` or `<leader>gz`
 - **Diffview** - `<leader>gd` diff, `<leader>gf` file history, `<leader>gh` repo log
 - **Gitsigns** - `<leader>gs` stage hunk, `<leader>gx` reset hunk, `<C-Down>`/`<C-Up>` next/prev hunk
-- **AI commit message** - `<leader>gI` (`:AiCommit`)
 - **GitHub issues and PRs** - `<leader>o`, through snacks
 
 ## Surround
@@ -163,7 +162,6 @@ nvim-surround with its default `ys`, `ds` and `cs` keys. See
 - LSP: `fnl/lsp/`
 - Formatters: `fnl/plugins/conform.fnl`
 - Picker: `fnl/workspace/picker-extensions.fnl`
-- AI commit: `lua/utils/ai_commit.lua`, `lua/utils/ai_popup.lua`
 - Surround: `fnl/plugins/surround.fnl`, `fnl/config/keymaps/surround.fnl`
 - Tests: `lua/config/tests/`
 - Movement model: `SPEC.md`

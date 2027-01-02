@@ -7,8 +7,7 @@
     (fn [] ((. (require :gitsigns) name) (unpack args)))))
 
 (register "<leader>g"
-  {:I {:cmd "<Cmd>AiCommit<CR>"            :desc "AI commit popup"}
-   :d {:cmd "<Cmd>DiffviewOpen<CR>"        :desc "Diff view open"}
+  {:d {:cmd "<Cmd>DiffviewOpen<CR>"        :desc "Diff view open"}
    :f {:cmd "<Cmd>DiffviewFileHistory<CR>" :desc "File history"}
    :F {:cmd ":DiffviewFileHistory % --base=LOCAL"
        :desc "File history (working tree on right)"}

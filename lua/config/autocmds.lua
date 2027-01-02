@@ -1,5 +1,4 @@
 -- [nfnl] fnl/config/autocmds.fnl
-require("workspace.ai-commit")
 require("workspace.bug-template")
 require("workspace.tutor")
 require("workspace.schemastore").setup()

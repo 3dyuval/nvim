@@ -2,7 +2,6 @@
 ;; fnl/workspace/; this file only wires them up (and a couple of misc one-offs).
 
 ;; User commands
-(require :workspace.ai-commit)
 (require :workspace.bug-template)
 (require :workspace.tutor)
 ((. (require :workspace.schemastore) :setup))
