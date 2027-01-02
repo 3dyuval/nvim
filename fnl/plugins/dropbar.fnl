@@ -12,7 +12,8 @@
                          (vim.api.nvim_win_is_valid win)
                          (. vim.wo win :winfixbuf)))))
            (dropbar.setup
-             {:sources {:path {:preview source-win-unlocked?}}
+             {:icons {:ui {:bar {:separator "  "}}}
+              :sources {:path {:preview source-win-unlocked?}}
               :bar {:sources
                     (fn [_ _]
                       (let [sources (require :dropbar.sources)]

@@ -17,7 +17,11 @@ local function _1_()
     end
     return { sources.path, { get_symbols = _3_ } }
   end
-  dropbar.setup({ sources = { path = { preview = source_win_unlocked_3f } }, bar = { sources = _2_ } })
+  dropbar.setup({
+    icons = { ui = { bar = { separator = "  " } } },
+    sources = { path = { preview = source_win_unlocked_3f } },
+    bar = { sources = _2_ },
+  })
   return vim.keymap.set("n", "<leader>o.", require("dropbar.api").pick, { desc = "Breadcrumb pick (dropbar)" })
 end
 return { "Bekaboo/dropbar.nvim", event = "VeryLazy", config = _1_ }
