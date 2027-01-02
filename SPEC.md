@@ -27,8 +27,8 @@ h = left    a = down    e = up    i = right          (n, o, x)
 ```
 D1: h/a/e/i map to native h/j/k/l in normal, operator-pending and visual
     mode. (fnl/config/keymaps/movement.fnl)                             [HOLDS]
-D2: Native j/k/l are not directions. In normal mode j opens a line below,
-    k is till, l is native. Use h/a/e/i in hints and docs.              [HOLDS]
+D2: Native j/k/l are not directions. j and l are left native, k is
+    till. Use h/a/e/i in hints and docs.                                [HOLDS]
 D3: The meaning carries past motion: ge/ga increment and decrement
     (e = up, a = down). (fnl/plugins/dial.fnl)                          [HOLDS]
 ```
@@ -53,12 +53,11 @@ paragraph     ( / )                    previous / next blank line     n
 change        <C-Up> / <C-Down>        previous / next change (G4)    n
 half page     <PageUp> / <PageDown>    scroll and centre              n x
 view line     <C-S-E> / <C-S-A>        scroll one line up / down      n
-jumplist      o / O                    back / forward                 n
+jumplist      <C-o> / <C-i>            back / forward (native)        n
 ```
 
 ```
-G1:  w and b are native. There is no "next WORD start": W inserts at the end
-     of the line. Native e (end of word) is up.                         [HOLDS]
+G1:  w, W, b and B are native. Native e (end of word) is up.          [HOLDS]
 G2:  Capital HAEI moves by syntax tree (Treewalker): H out to the parent,
      I into the child, A next node, E previous node.                    [HOLDS]
 G2a: A and E look for the nearest node at the same indentation, so they can
@@ -153,23 +152,24 @@ P3: Keys that kitty also binds reach nvim only through the IS_NVIM rules in
 ## Text objects and operators
 
 ```
-t = inner (native i)    l = around (native a)         (o, x)
+t = inner (native i)    T = around (native a)         (o, x)
 r stays native (replace single char); s stays native (substitute char)
 ```
 
 ```
-O1: t and l take every native object: tw, l(, tp, l". td/ld and tD/lD are
-    aliases for word and WORD. t`/l` select a fenced code block.
+O1: t and T take every native object: tw, T(, t", Tb. td/Td and tD/TD are
+    aliases for word and WORD. t`/T` select a fenced code block.
     (fnl/config/keymaps/textobjects.fnl)                                [HOLDS]
 O2: Treesitter objects use the same prefixes: f function, c class,
-    p parameter, l loop, t tag, a attribute; le is a self-closing tag.
+    l loop, t tag, a attribute; Te is a self-closing tag.
     (fnl/treesitter/textobjects.fnl)                                    [HOLDS]
 O3: d and c discard the text. x is the cut operator and fills the register:
     xtw, xx, and X to the end of the line. Pasting over a selection keeps the
     register. (fnl/config/keymaps/natives.fnl)                          [HOLDS]
 O4: r is native in every mode (replace single char).                   [HOLDS]
-O5: Insert-mode entry keys are disabled pending rewrite. Native vim keys
-    (i/a/I/A/o/O) apply. (fnl/config/keymaps/insert.fnl)                [BROKEN]
+O5: In normal mode H and I insert at the start and end of the line, A and
+    E before and after the cursor. o and O open lines natively.
+    (fnl/config/keymaps/movement.fnl)                                   [HOLDS]
 O6: Undo is native: u, <C-r>, U. That leaves z free for folds.          [HOLDS]
 ```
 
@@ -200,7 +200,6 @@ X4: A plugin `keys` entry for a key that is also set elsewhere is a race. Bind
 ## Known gaps
 
 ```
-B1: Insert-mode entry keys (insert.fnl) are disabled pending rewrite.   [BROKEN]
 B2: j in visual mode still moves down, from a LazyVim default.         [BROKEN]
 ```
 
@@ -209,10 +208,10 @@ B2: j in visual mode still moves down, from a LazyVim default.         [BROKEN]
 | File | Role |
 |---|---|
 | `fnl/config/keymaps.fnl` | Entry point and load order |
-| `fnl/config/keymaps/movement.fnl` | Layers 1 and 2, most of Layer 3, buffer keys |
-| `fnl/config/keymaps/textobjects.fnl` | `t`/`l` objects |
+| `fnl/config/keymaps/movement.fnl` | Layers 1 and 2, most of Layer 3, buffer keys, insert entry |
+| `fnl/config/keymaps/textobjects.fnl` | `t`/`T` objects |
 | `fnl/config/keymaps/natives.fnl` | Cut, delete and paste; native commands moved to `g` |
-| `fnl/config/keymaps/insert.fnl` | Ways into insert mode |
+| `fnl/config/keymaps/insert.fnl` | Old insert keys, commented out |
 | `fnl/config/keymaps/register.fnl` | `register` for leader groups, `very-lazy` helpers |
 | `fnl/treesitter/textobjects.fnl` | Treesitter targets, objects and swaps |
 | `fnl/plugins/smart-splits.fnl` | Window movement and resizing |

@@ -38,9 +38,6 @@
 ;; <M-h>/<M-i> so native I (insert line start), A (append end of line),
 ;; E (end of WORD forward) and H (top of screen) work again.
 
-;; HAEI capitals enter insert mode in the four positions:
-;;   H = start of line (native I)   I = end of line (native A)
-;;   A = before cursor (native i)   E = after cursor  (native a)
 (map :n :H :I {:desc "Insert at start of line"})
 (map :n :I :A {:desc "Insert at end of line (append)"})
 (map :n :A :i {:desc "Insert before cursor"})

@@ -19,7 +19,7 @@ Capitals `H` `A` `E` `I` walk the syntax tree in the same directions.
 
 ### Text Objects (operator-pending and visual)
 - `t` = inner (native `i`), e.g. `dtw`
-- `l` = around (native `a`), e.g. `dl(`
+- `T` = around (native `a`), e.g. `dT(`
 - `r` stays native (replace single char)
 - `s` stays native (substitute char)
 

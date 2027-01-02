@@ -1,5 +1,3 @@
-
-;; Disabled pending rewrite. Native vim insert keys (i/a/I/A/o/O) are active.
 ;; (local map vim.keymap.set)
 ;; (map :n :s :i {:desc "Insert after cursor"})
 ;; (map :n :L :I {:desc "Insert at the start of line"})

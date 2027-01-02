@@ -23,6 +23,3 @@
 (require :config.keymaps.github)
 (require :config.keymaps.diagnostics)
 (require :config.keymaps.textobjects)
-
-;; s stays: normal = native substitute, visual = nvim-surround trigger,
-;; operator-pending = around textobject prefix.

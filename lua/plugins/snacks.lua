@@ -121,8 +121,7 @@ return {
         },
       },
       scope = {
-        -- Disable default textobject/jump keymaps (ii/ai/[i/]i) — they make
-        -- `i` in visual wait for timeoutlen before resolving as right-motion.
+        -- ii/ai make visual `i` wait for timeoutlen.
         keys = {
           textobject = { ii = false, ai = false },
           jump = { ["[i"] = false, ["]i"] = false },

@@ -1,9 +1,7 @@
 (local map vim.keymap.set)
 (local {: very-lazy} (require :config.keymaps.register))
 
-;; Nvim 0.12 defaults bind an/in (and ]a/[a siblings) in x/o to treesitter
-;; "select parent/child node" — they make `i` in visual wait a whole
-;; timeoutlen before resolving to right-motion. Remove them.
+;; Nvim's default an/in make visual `i` wait for timeoutlen.
 (very-lazy (fn []
              (each [_ lhs (ipairs [:an :in])]
                (each [_ mode (ipairs [:x :o])]
@@ -43,7 +41,7 @@
 
 ;; x is the real cut operator (into the unnamed register), so a delete goes to
 ;; the void but a cut is still available. As an operator it takes any motion or
-;; text object: xtw cut inner word, xl( cut around parens, xx cut line, etc.
+;; text object: xtw cut inner word, xT( cut around parens, xx cut line, etc.
 (map [:n :x] :x :d {:desc "Cut (into register)"})
 (map :n :xx :dd {:desc "Cut line (into register)"})
 (map [:n :x] :X :D {:desc "Cut to EOL (into register)"})
