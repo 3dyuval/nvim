@@ -26,8 +26,11 @@ local function _3_()
     return nil
   end
 end
-return vim.api.nvim_create_autocmd("User", {
-  pattern = "BufferClose",
-  group = vim.api.nvim_create_augroup("dashboard_on_last_close", { clear = true }),
-  callback = _3_,
-})
+return vim.api.nvim_create_autocmd(
+  "User",
+  {
+    pattern = "BufferClose",
+    group = vim.api.nvim_create_augroup("dashboard_on_last_close", { clear = true }),
+    callback = _3_,
+  }
+)

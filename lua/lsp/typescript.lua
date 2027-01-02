@@ -33,38 +33,41 @@ local function _4_(err, result, ctx, config)
   end
   return vim.lsp.handlers["textDocument/documentSymbol"](err, result0, ctx, config)
 end
-vim.lsp.config("vtsls", {
-  root_markers = root_markers,
-  filetypes = { "typescript", "typescriptreact", "javascript", "javascriptreact", "vue" },
-  settings = {
-    vtsls = {
-      tsserver = {
-        globalPlugins = {
-          {
-            name = "@vue/typescript-plugin",
-            location = vue_plugin_location,
-            languages = { "vue" },
-            configNamespace = "typescript",
+vim.lsp.config(
+  "vtsls",
+  {
+    root_markers = root_markers,
+    filetypes = { "typescript", "typescriptreact", "javascript", "javascriptreact", "vue" },
+    settings = {
+      vtsls = {
+        tsserver = {
+          globalPlugins = {
+            {
+              name = "@vue/typescript-plugin",
+              location = vue_plugin_location,
+              languages = { "vue" },
+              configNamespace = "typescript",
+            },
           },
         },
+        autoUseWorkspaceTsdk = false,
       },
-      autoUseWorkspaceTsdk = false,
-    },
-    typescript = {
-      preferences = { importModuleSpecifier = "relative" },
-      inlayHints = {
-        parameterNames = { enabled = "literals" },
-        parameterTypes = { enabled = true },
-        variableTypes = { enabled = false },
-        propertyDeclarationTypes = { enabled = false },
-        enumMemberValues = { enabled = true },
+      typescript = {
+        preferences = { importModuleSpecifier = "relative" },
+        inlayHints = {
+          parameterNames = { enabled = "literals" },
+          parameterTypes = { enabled = true },
+          variableTypes = { enabled = false },
+          propertyDeclarationTypes = { enabled = false },
+          enumMemberValues = { enabled = true },
+        },
+      },
+      javascript = {
+        implicitProjectConfig = { checkJs = true, strictFunctionTypes = false, strictNullChecks = false },
+        lib = { "ES2020", "DOM" },
       },
     },
-    javascript = {
-      implicitProjectConfig = { checkJs = true, strictFunctionTypes = false, strictNullChecks = false },
-      lib = { "ES2020", "DOM" },
-    },
-  },
-  handlers = { ["textDocument/publishDiagnostics"] = _1_, ["textDocument/documentSymbol"] = _4_ },
-})
+    handlers = { ["textDocument/publishDiagnostics"] = _1_, ["textDocument/documentSymbol"] = _4_ },
+  }
+)
 return { ["root-markers"] = root_markers }

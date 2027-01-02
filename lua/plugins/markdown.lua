@@ -46,11 +46,7 @@ return {
         sign = false,
       },
       overrides = {
-        filetype = {
-          typescript = { enabled = false },
-          typescriptreact = { enabled = false },
-          vue = { enabled = false },
-        },
+        filetype = { typescript = { enabled = false }, typescriptreact = { enabled = false }, vue = { enabled = false } },
       },
     },
     keys = {},

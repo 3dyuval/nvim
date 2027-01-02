@@ -37,10 +37,13 @@ local function _5_(client)
   end
   return nil
 end
-return vim.lsp.config("vue_ls", {
-  filetypes = { "vue" },
-  root_markers = root_markers,
-  init_options = { vue = { hybridMode = true } },
-  settings = { vue = { complete = { casing = { tags = "kebab", props = "kebab" } } } },
-  on_init = _5_,
-})
+return vim.lsp.config(
+  "vue_ls",
+  {
+    filetypes = { "vue" },
+    root_markers = root_markers,
+    init_options = { vue = { hybridMode = true } },
+    settings = { vue = { complete = { casing = { tags = "kebab", props = "kebab" } } } },
+    on_init = _5_,
+  }
+)

@@ -129,14 +129,7 @@ end
 local function setup_ui(dap, ui)
   local function _13_()
     return ui.setup({
-      mappings = {
-        edit = "m",
-        expand = { "<CR>", "<2-LeftMouse>" },
-        open = "g",
-        remove = "d",
-        repl = "y",
-        toggle = "s",
-      },
+      mappings = { edit = "m", expand = { "<CR>", "<2-LeftMouse>" }, open = "g", remove = "d", repl = "y", toggle = "s" },
     })
   end
   vim.schedule(_13_)

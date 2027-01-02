@@ -117,15 +117,19 @@ M.open_explorer = function(opts)
       return nil
     end
   end
-  config = vim.tbl_deep_extend("force", {
-    layout = { preset = explorer_layout, preview = preview_for_layout(explorer_layout) },
-    auto_close = floating_layout_3f(explorer_layout),
-    win = win_override,
-    actions = { focus_editor = { action = focus_editor } },
-    on_close = _11_,
-    on_show = _13_,
-    root = false,
-  }, (opts or {}))
+  config = vim.tbl_deep_extend(
+    "force",
+    {
+      layout = { preset = explorer_layout, preview = preview_for_layout(explorer_layout) },
+      auto_close = floating_layout_3f(explorer_layout),
+      win = win_override,
+      actions = { focus_editor = { action = focus_editor } },
+      on_close = _11_,
+      on_show = _13_,
+      root = false,
+    },
+    (opts or {})
+  )
   return Snacks.picker.explorer(config)
 end
 M.get_current_item = function(picker)
@@ -1076,16 +1080,22 @@ local function get_copy_options(ctx, _picker, items)
       else
       end
       if item.file and item.pos then
-        table.insert(options, {
-          label = "File:line",
-          value = string.format("%s:%d", vim.fn.fnamemodify(item.file, ":."), item.pos[1]),
-          icon = "\243\176\134\143",
-        })
-        table.insert(options, {
-          label = "File:symbol",
-          value = string.format("%s:%s", vim.fn.fnamemodify(item.file, ":."), name),
-          icon = "\243\176\136\148",
-        })
+        table.insert(
+          options,
+          {
+            label = "File:line",
+            value = string.format("%s:%d", vim.fn.fnamemodify(item.file, ":."), item.pos[1]),
+            icon = "\243\176\134\143",
+          }
+        )
+        table.insert(
+          options,
+          {
+            label = "File:symbol",
+            value = string.format("%s:%s", vim.fn.fnamemodify(item.file, ":."), name),
+            icon = "\243\176\136\148",
+          }
+        )
       else
       end
       return options
@@ -1122,11 +1132,14 @@ local function get_copy_options(ctx, _picker, items)
       local item = items[1]
       local options = {}
       if item.file and item.pos then
-        table.insert(options, {
-          label = "File:line",
-          value = string.format("%s:%d", vim.fn.fnamemodify(item.file, ":."), item.pos[1]),
-          icon = "\243\176\134\143",
-        })
+        table.insert(
+          options,
+          {
+            label = "File:line",
+            value = string.format("%s:%d", vim.fn.fnamemodify(item.file, ":."), item.pos[1]),
+            icon = "\243\176\134\143",
+          }
+        )
       else
       end
       if item.line then
