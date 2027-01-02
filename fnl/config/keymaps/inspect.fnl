@@ -2,11 +2,13 @@
 
 (del-very-lazy :n [:<leader>ui :<leader>uI])
 
-(fn aerial-toggle [expand?]
-  (fn []
-    (let [aerial (require :aerial)]
-      (aerial.toggle)
-      (if expand? (aerial.tree_open_all) (aerial.tree_close_all)))))
+(fn aerial-toggle []
+  (let [aerial (require :aerial)]
+    (aerial.toggle)
+    (aerial.tree_open_all)))
+
+(fn breadcrumb-pick []
+  ((. (require :dropbar.api) :pick)))
 
 (register "<leader>i"
   {:group "Inspect"
@@ -17,7 +19,7 @@
               (vim.api.nvim_input "I"))               :desc "Inspect Tree"}
    :i {:cmd (fn [] ((. (require :workspace.mcp-virtual-text) :qf)))
        :desc "MCP virtual text (quickfix)"}
-   :a {:cmd (aerial-toggle true)  :desc "Aerial (Outline, expanded)"}
-   :h {:cmd (aerial-toggle false) :desc "Aerial (Outline, collapsed)"}
+   :a {:cmd aerial-toggle :desc "Aerial (Outline, expanded)"}
+   :h {:cmd breadcrumb-pick :desc "Breadcrumb pick (dropbar)"}
    :f {:cmd "<Cmd>AerialFocus<CR>" :desc "Aerial (Focus)"}
    :c {:cmd "<Cmd>AerialClose<CR>" :desc "Aerial (Close)"}})

@@ -22,9 +22,4 @@
                           (fn [buf win cursor]
                             (if (next (vim.lsp.get_clients {:bufnr buf}))
                                 (sources.lsp.get_symbols buf win cursor)
-                                (sources.treesitter.get_symbols buf win cursor)))}]))}})
-
-           ;; Open the breadcrumb pick menu.
-           (vim.keymap.set :n :<leader>o.
-                           (. (require :dropbar.api) :pick)
-                           {:desc "Breadcrumb pick (dropbar)"}))}
+                                (sources.treesitter.get_symbols buf win cursor)))}]))}}))}
