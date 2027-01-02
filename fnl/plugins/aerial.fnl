@@ -19,31 +19,6 @@
         :skip_builtins true
         :show_indent_guides true
         :link_tree_to_folds false
-        :icons {:toggle ["🔼" "🔽"]
-                :indent ["" "│"]
-                :treesitter {:Namespace "📁"
-                             :Text "📄"
-                             :Method "🔧"
-                             :Property "🏷️"
-                             :Field "📊"
-                             :Constructor "🔨"
-                             :Enum "🔢"
-                             :Interface "📋"
-                             :Function "📝"
-                             :Variable "📦"
-                             :Class "📚"
-                             :String "🔗"
-                             :Number "🔢"
-                             :Boolean "🔘"
-                             :Array "📋"
-                             :Object "📦"
-                             :Key "🔑"
-                             :Null "💀"
-                             :EnumMember "🔢"
-                             :Struct "🏗️"
-                             :Event "⚡"
-                             :Operator "🔧"
-                             :TypeParameter "🏷️"}}
         :sort [:lsp :treesitter]
         :preselect true
         :jump {:scroll :middle :border :single}}}
