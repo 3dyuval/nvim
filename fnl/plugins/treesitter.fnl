@@ -4,7 +4,6 @@
          :highlight_group    :CursorLine
          :jumplist           true}}
  {1 "arborist-ts/arborist.nvim"
-  :branch "dev"
   :lazy false
   :config (fn []
             (vim.filetype.add {:extension {:keymap :devicetree}})
@@ -12,12 +11,10 @@
              {:update_cadence    :weekly
               :ensure_installed  [:lua :vim :vimdoc :query
                                    :markdown :markdown_inline
-                                   :go :rust :ruby
-                                   :javascript :typescript :tsx :python
+                                   :javascript :typescript :tsx
                                    :bash :json :yaml :toml
                                    :elixir :heex :vue
-                                   :css :scss :html :kcl :devicetree]
-              :overrides {:kcl {:url "https://github.com/KittyCAD/tree-sitter-kcl"}}
+                                   :css :scss :html]
               ;; Filetypes with no real parser — skip install so it doesn't hang
               ;; on "Installing template..." (e.g. chezmoi .tmpl files).
               :ignore [:template]
