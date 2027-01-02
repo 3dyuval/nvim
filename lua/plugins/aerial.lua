@@ -1,13 +1,9 @@
+-- [nfnl] fnl/plugins/aerial.fnl
 return {
   "stevearc/aerial.nvim",
   event = "BufEnter",
-  dependencies = {
-    "nvim-treesitter/nvim-treesitter",
-    "nvim-tree/nvim-web-devicons",
-  },
+  dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-tree/nvim-web-devicons" },
   opts = {
-    -- Show aerial in a floating window
-    open_automatic = false,
     layout = {
       mirror_scroll = true,
       max_height = math.huge,
@@ -19,56 +15,44 @@ return {
         winhighlight = "Normal:AerialNormal,FloatBorder:AerialBorder,NormalFloat:AerialNormal,CursorLine:AerialCursorLine",
       },
     },
-    -- Use treesitter for symbols when available
     backend = { "lsp", "treesitter" },
-    -- Filter symbols
-    filter = nil,
-    -- Lazy load
     lazy = true,
-    -- Only show for buffers with LSP
     attach_mode = "global",
-    -- Skip certain filetypes
     skip_builtins = true,
-    -- Show indent lines
     show_indent_guides = true,
-    -- Don't fold the source buffer when collapsing the aerial tree
-    link_tree_to_folds = false,
-    -- Icons
     icons = {
-      toggle = { "🔼", "🔽" },
-      indent = { "", "│" },
+      toggle = { "\240\159\148\188", "\240\159\148\189" },
+      indent = { "", "\226\148\130" },
       treesitter = {
-        Namespace = "📁",
-        Text = "📄",
-        Method = "🔧",
-        Property = "🏷️",
-        Field = "📊",
-        Constructor = "🔨",
-        Enum = "🔢",
-        Interface = "📋",
-        Function = "📝",
-        Variable = "📦",
-        Class = "📚",
-        String = "🔗",
-        Number = "🔢",
-        Boolean = "🔘",
-        Array = "📋",
-        Object = "📦",
-        Key = "🔑",
-        Null = "💀",
-        EnumMember = "🔢",
-        Struct = "🏗️",
-        Event = "⚡",
-        Operator = "🔧",
-        TypeParameter = "🏷️",
+        Namespace = "\240\159\147\129",
+        Text = "\240\159\147\132",
+        Method = "\240\159\148\167",
+        Property = "\240\159\143\183\239\184\143",
+        Field = "\240\159\147\138",
+        Constructor = "\240\159\148\168",
+        Enum = "\240\159\148\162",
+        Interface = "\240\159\147\139",
+        Function = "\240\159\147\157",
+        Variable = "\240\159\147\166",
+        Class = "\240\159\147\154",
+        String = "\240\159\148\151",
+        Number = "\240\159\148\162",
+        Boolean = "\240\159\148\152",
+        Array = "\240\159\147\139",
+        Object = "\240\159\147\166",
+        Key = "\240\159\148\145",
+        Null = "\240\159\146\128",
+        EnumMember = "\240\159\148\162",
+        Struct = "\240\159\143\151\239\184\143",
+        Event = "\226\154\161",
+        Operator = "\240\159\148\167",
+        TypeParameter = "\240\159\143\183\239\184\143",
       },
     },
-    -- Sort symbols
     sort = { "lsp", "treesitter" },
-    -- Preselect first symbol
     preselect = true,
-    -- Jump to symbol on enter
     jump = { scroll = "middle", border = "single" },
+    link_tree_to_folds = false,
+    open_automatic = false,
   },
-  -- keymaps: <leader>i{a,h,f,c} in config/keymaps/inspect.fnl
 }
