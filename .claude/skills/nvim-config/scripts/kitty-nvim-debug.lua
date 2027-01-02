@@ -87,9 +87,8 @@ Options:
 
 Examples:
   lua kitty-nvim-debug.lua list
-  lua kitty-nvim-debug.lua send "ysiwi"
+  lua kitty-nvim-debug.lua send "ysrwi"
   lua kitty-nvim-debug.lua cmd "lua print('test')"
-  lua kitty-nvim-debug.lua cmd "KMUInspect"
   lua kitty-nvim-debug.lua reload
   lua kitty-nvim-debug.lua launch /tmp/test.lua
 ]])

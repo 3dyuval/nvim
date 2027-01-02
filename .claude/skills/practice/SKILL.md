@@ -12,7 +12,7 @@ description: Interactive practice playground for Neovim keymaps (HAEI/Graphite l
 > - Direction: `h` left, `a` down, `e` up, `i` right (NOT `hjkl`; `j` = open-line).
 > - `k` = till (native `t`), `K` = reverse till (native `T`).
 > - `t` = around text-object prefix (`tw`, `t(`); `r` = inner (`rw`, `r(`).
-> - `f`/`F` and `;`/`,` are native (`,` freed from bento → `\`).
+> - `f`/`F` and `;`/`,` are native.
 >
 > Verify any uncertain key with `:nmap <key>` / `:omap <key>` via nvim-mcp
 > `send_command` before baking it into a hint.
@@ -95,4 +95,4 @@ scratch buffer with `read_full_buf`.
 - `r` = inner (instead of `i`) — `rw` = inner word
 - `t` = around (instead of `a`) — `tw` = around word
 - `ds` = delete surround, `cs` = change surround, `ys` = add surround (vanilla nvim-surround defaults)
-- Visual: `v` to select, `S` to surround (e.g. `viwS(`); `gS` surrounds on new lines
+- Visual: `v` to select, `s` to surround (e.g. `vrws(`); `gS` surrounds on new lines

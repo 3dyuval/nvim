@@ -1,8 +1,7 @@
 # Multiple Cursors — Practice Playground
 
-Native Neovim **0.13 multicursor** (`:h multicursor`). Requires your updated
-nightly (dev-1572+, launched via `~/.local/bin/neovim`). Practice **on this very
-file**: each `---` section is self-contained. After an edit, press `u` to reset
+Native Neovim **0.13 multicursor** (`:h multicursor`). Practice **on this
+very file**: each `---` section is self-contained. After an edit, press `u` to reset
 that section and try again.
 
 ## Cheatsheet — the keys these drills use (your HAEI layout)
@@ -14,7 +13,7 @@ that section and try again.
 | Insert at end of line | `W` / `S`         |                                       |
 | Leave insert          | `<C-n>` or `<Esc>`|                                       |
 | Change operator       | `c`               | change inner word = `crw`             |
-| Delete operator       | `d`               | delete inner word = `drw` (`x` is off)|
+| Delete operator       | `d`               | delete inner word = `drw` (`x` cuts)|
 | Inner / around word   | `rw` / `tw`       | `r`=inner, `t`=around                 |
 | Word forward          | `w`               | native, unshadowed                    |
 | Motions ← ↓ ↑ →       | `h` `a` `e` `i`   |                                       |

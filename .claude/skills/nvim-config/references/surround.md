@@ -1,6 +1,6 @@
 # Surround Configuration
 
-nvim-surround with Graphite layout translations. Config: `/lua/plugins/surround.lua`
+Config: `fnl/plugins/surround.fnl`; visual keys in `fnl/config/keymaps/surround.fnl`.
 
 ## Keymaps
 
@@ -15,22 +15,15 @@ nvim-surround with Graphite layout translations. Config: `/lua/plugins/surround.
 ### Visual Mode
 | Key | Action |
 |-----|--------|
-| `v{motion}s{char}` | Surround selection — `v` to select, `s` to trigger (e.g. `viws(`) |
-| `V{motion}gS{char}` | Surround line selection with newlines (e.g. `VgS(`) |
+| `gS{char}` | Surround selection on new lines (e.g. `VgS(`) |
+| `s{char}` | Surround selection — see Known Issues |
 
-### Delete (Graphite: X=delete)
+### Delete and Change
 | Key | Action |
 |-----|--------|
-| `xs{char}` | Delete surround (Graphite) |
-| `xst` | Delete surrounding tag (Graphite) |
-| `ds{char}` | Delete surround (default) |
-
-### Change (Graphite: W=change)
-| Key | Action |
-|-----|--------|
-| `ws{old}{new}` | Change surround (Graphite) |
-| `cs{old}{new}` | Change surround (default) |
-| `cS{old}{new}` | Change surround (with newlines) |
+| `ds{char}` | Delete surround (`dst` for a tag) |
+| `cs{old}{new}` | Change surround |
+| `cS{old}{new}` | Change surround, on new lines |
 
 ### Insert Mode
 | Key | Action |
@@ -49,8 +42,8 @@ nvim-surround with Graphite layout translations. Config: `/lua/plugins/surround.
 | `]` | `[ text ]` |
 | `{` | `{text}` |
 | `}` | `{ text }` |
-| `>` | `<text>` |
-| `<` | `< text >` |
+| `<` | `<text>` |
+| `>` | `< text >` |
 
 ### Quotes (default behavior)
 | Char | Result |
@@ -64,7 +57,11 @@ nvim-surround with Graphite layout translations. Config: `/lua/plugins/surround.
 | `*` | `**text**` (bold) |
 | `_` | `_text_` (italic) |
 | `~` | `~text~` (strikethrough) |
-| `` ` `` | ` ```lang\ntext\n``` ` (code fence, prompts for lang) |
+| `` ` `` | `` `text` `` (inline code, plugin default) |
+
+### Treesitter (delete and change targets)
+`tf`/`rf` function, `tc`/`rc` class, `tp`/`rp` parameter, `tl`/`rl` loop,
+`ts`/`rs` scope, `tt`/`rt` tag.
 
 ### Prompts
 | Char | Prompt | Example |
@@ -80,20 +77,20 @@ The `i` surround handles:
 ## Aliases
 | Alias | Target |
 |-------|--------|
-| `a` | `>` (angle brackets) |
-| `b` | `)` (parentheses) |
-| `B` | `}` (braces) |
+| `a` | `>` |
+| `b` | any bracket `( [ { <` (adds tight parentheses) |
+| `B` | `}` |
+| `r` | `]` |
 | `q` | any quote (`"`, `'`, `` ` ``) |
 | `s` | any surround |
 
-Note: Default `r` = `]` removed (conflicts with Graphite `r` = inner)
-
 ## Known Issues
 
-`ws` (change surround) has layering issues:
-1. `w→c` remap intercepts before `ws` recognized
-2. Workarounds: disable default `s`, use different prefix, or map specific combos
+Visual `s` is bound in `fnl/config/keymaps/surround.fnl`, but the last lines of
+`fnl/config/keymaps.fnl` delete `s` in normal and visual mode, so it currently
+does what Vim does by default.
 
 ## Buffer Exclusions
 
-Surround disabled only for non-modifiable buffers. Condition table in `surround.lua` (`disable_surround`) — uncomment entries to re-enable stricter checks.
+Surround is off only in non-modifiable buffers (`disable-surround` in
+`fnl/plugins/surround.fnl`).

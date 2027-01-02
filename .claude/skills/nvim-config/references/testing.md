@@ -1,12 +1,12 @@
 # Testing
 
-Tests location: `/lua/config/tests/`
+Tests location: `lua/config/tests/`
 
 ## Running Tests
 
 ```bash
-make test      # Run all tests
-make check     # Code quality check
+make test             # Run Plenary tests
+make test-conflicts   # List keymap conflicts
 ```
 
 ## Test Files
@@ -17,7 +17,8 @@ make check     # Code quality check
 | `fences/test.lua` | Fenced code block text objects (`r\``, `t\``) |
 | `tags/test.lua` | HTML tag selection (`it`, `at`, self-closing) |
 
-`make test` runs these suites directly via `PlenaryBustedFile`.
+The Makefile lists all three, but only the surround suite currently runs: nvim
+exits after the first `PlenaryBustedFile`. Check the output for `Success: 32`.
 
 ## Test Patterns
 
@@ -48,18 +49,18 @@ Reports duplicates and built-in overrides with source locations.
 
 Remote control Neovim via Kitty for live testing.
 
-Location: `scripts/kitty-nvim-debug.lua`
+Location: `.claude/skills/nvim-config/scripts/kitty-nvim-debug.lua`. Run these from
+`.claude/skills/nvim-config/`:
 
 ```bash
 # List nvim instances
 lua scripts/kitty-nvim-debug.lua list
 
 # Send keystrokes (test surround)
-lua scripts/kitty-nvim-debug.lua send "ysiwi"
+lua scripts/kitty-nvim-debug.lua send "ysrwi"
 
 # Send ex command
-lua scripts/kitty-nvim-debug.lua cmd "KMUInspect"
-lua scripts/kitty-nvim-debug.lua cmd "lua print(vim.inspect(vim.keymap.get('n')))"
+lua scripts/kitty-nvim-debug.lua cmd "lua print(vim.inspect(vim.api.nvim_get_keymap('n')))"
 
 # Reload config
 lua scripts/kitty-nvim-debug.lua reload
