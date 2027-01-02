@@ -81,6 +81,9 @@ scratch buffer with `read_full_buf`.
 - [references/2026-10-18-repeat-f-t-dot.vue](references/2026-10-18-repeat-f-t-dot.vue) —
   repeat patterns: `;`/`,` (find-repeat) vs `.` (change-repeat). Log:
   [logs/2026-10-18-repeat-f-t-dot.md](logs/2026-10-18-repeat-f-t-dot.md)
+- [references/2027-01-01-dap-basics.ts](references/2027-01-01-dap-basics.ts) —
+  debugger basics on leetcode-style solutions. Log:
+  [logs/2027-01-01-dap-basics.md](logs/2027-01-01-dap-basics.md)
 
 ## Surround Practice
 
