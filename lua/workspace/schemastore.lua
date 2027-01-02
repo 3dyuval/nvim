@@ -224,16 +224,13 @@ M.open = function()
   local schemas = require("schemastore").json.schemas()
   local items = {}
   for _, s in ipairs(schemas) do
-    table.insert(
-      items,
-      {
-        text = ((s.name or "") .. " " .. (s.url or "") .. " " .. (s.description or "")),
-        _name = s.name,
-        _url = s.url,
-        _desc = s.description,
-        _fileMatch = s.fileMatch,
-      }
-    )
+    table.insert(items, {
+      text = ((s.name or "") .. " " .. (s.url or "") .. " " .. (s.description or "")),
+      _name = s.name,
+      _url = s.url,
+      _desc = s.description,
+      _fileMatch = s.fileMatch,
+    })
   end
   local function _29_(item, _picker)
     return { { (item._name or item.text), "SnacksPickerLabel" }, { ("  " .. (item._url or "")), "SnacksPickerComment" } }

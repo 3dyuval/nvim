@@ -10,18 +10,13 @@ M.quickinfo = function(client, bufnr, row, offset, level, cb)
   local function _1_(err, res)
     return cb((not err and res and res.body))
   end
-  return client:request(
-    "workspace/executeCommand",
-    {
-      command = "typescript.tsserverRequest",
-      arguments = {
-        "quickinfo",
-        { file = vim.api.nvim_buf_get_name(bufnr), line = row, offset = offset, verbosityLevel = level },
-      },
+  return client:request("workspace/executeCommand", {
+    command = "typescript.tsserverRequest",
+    arguments = {
+      "quickinfo",
+      { file = vim.api.nvim_buf_get_name(bufnr), line = row, offset = offset, verbosityLevel = level },
     },
-    _1_,
-    bufnr
-  )
+  }, _1_, bufnr)
 end
 local function clear_mark()
   if state.bufnr and state.mark and vim.api.nvim_buf_is_valid(state.bufnr) then

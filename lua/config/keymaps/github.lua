@@ -27,26 +27,23 @@ local function add_comment()
     return vim.notify("Not in a GitHub PR/Issue buffer", vim.log.levels.WARN)
   end
 end
-register(
-  "<leader>o",
-  {
-    i = {
-      l = { cmd = pick("gh_issue"), desc = "Issues (open)" },
-      i = { cmd = pick("gh_issue", { assignee = "@me" }), desc = "Issues (assigned to me)" },
-      a = { cmd = pick("gh_issue", { state = "all" }), desc = "Issues (all - open + closed)" },
-      c = { cmd = pick("gh_issue", { state = "closed" }), desc = "Issues (closed)" },
-      b = { cmd = issues_by_author, desc = "Issues (filter by author)" },
-    },
-    p = {
-      l = { cmd = pick("gh_pr"), desc = "PRs (open)" },
-      a = { cmd = pick("gh_pr", { state = "all" }), desc = "PRs (all - open + closed + merged)" },
-      m = { cmd = pick("gh_pr", { state = "merged" }), desc = "PRs (merged only)" },
-      c = { cmd = pick("gh_pr", { state = "closed" }), desc = "PRs (closed only)" },
-      d = { cmd = pick("gh_pr", { draft = true }), desc = "PRs (draft only)" },
-    },
-    a = { cmd = add_comment, desc = "Add comment" },
-  }
-)
+register("<leader>o", {
+  i = {
+    l = { cmd = pick("gh_issue"), desc = "Issues (open)" },
+    i = { cmd = pick("gh_issue", { assignee = "@me" }), desc = "Issues (assigned to me)" },
+    a = { cmd = pick("gh_issue", { state = "all" }), desc = "Issues (all - open + closed)" },
+    c = { cmd = pick("gh_issue", { state = "closed" }), desc = "Issues (closed)" },
+    b = { cmd = issues_by_author, desc = "Issues (filter by author)" },
+  },
+  p = {
+    l = { cmd = pick("gh_pr"), desc = "PRs (open)" },
+    a = { cmd = pick("gh_pr", { state = "all" }), desc = "PRs (all - open + closed + merged)" },
+    m = { cmd = pick("gh_pr", { state = "merged" }), desc = "PRs (merged only)" },
+    c = { cmd = pick("gh_pr", { state = "closed" }), desc = "PRs (closed only)" },
+    d = { cmd = pick("gh_pr", { draft = true }), desc = "PRs (draft only)" },
+  },
+  a = { cmd = add_comment, desc = "Add comment" },
+})
 return require("which-key").add({
   { "<leader>o", group = "GitHub" },
   { "<leader>oi", group = "Issues" },

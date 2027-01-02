@@ -81,16 +81,13 @@ local headers = {
 local function build_items(source, kind)
   local out = {}
   for _, e in ipairs(source) do
-    table.insert(
-      out,
-      {
-        label = e.label,
-        detail = e.detail,
-        kind = kind,
-        insertText = e.insertText,
-        insertTextFormat = e.insertTextFormat,
-      }
-    )
+    table.insert(out, {
+      label = e.label,
+      detail = e.detail,
+      kind = kind,
+      insertText = e.insertText,
+      insertTextFormat = e.insertTextFormat,
+    })
   end
   return out
 end

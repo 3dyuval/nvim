@@ -106,15 +106,13 @@ local function open()
     local function _16_()
       return view:rows()
     end
-    return view:render(
-      m.flex({
-        m.block({ column, width = _15_ }),
-        direction = "column",
-        justify = "center",
-        align = "center",
-        height = _16_,
-      })
-    )
+    return view:render(m.flex({
+      m.block({ column, width = _15_ }),
+      direction = "column",
+      justify = "center",
+      align = "center",
+      height = _16_,
+    }))
   end
 end
 local function setup(opts)

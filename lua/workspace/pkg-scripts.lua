@@ -30,18 +30,15 @@ local function read_scripts(pkg_path)
     return nil
   end
 end
-local efm = table.concat(
-  {
-    "%f(%l\\,%c): %t%*[a-z] %m",
-    "%f:%l:%c: %t%*[a-z] %m",
-    "%.%#at %*[^ ](%f:%l:%c)",
-    "%.%#at %f:%l:%c",
-    "\226\157\175 %f:%l:%c",
-    " \226\157\175 %f:%l:%c",
-    "%-G%.%#",
-  },
-  ","
-)
+local efm = table.concat({
+  "%f(%l\\,%c): %t%*[a-z] %m",
+  "%f:%l:%c: %t%*[a-z] %m",
+  "%.%#at %*[^ ](%f:%l:%c)",
+  "%.%#at %f:%l:%c",
+  "\226\157\175 %f:%l:%c",
+  " \226\157\175 %f:%l:%c",
+  "%-G%.%#",
+}, ",")
 local function anchor_dir(dir, script_cmd)
   local sub = (script_cmd and script_cmd:match("^%s*cd%s+([^%s&|;]+)"))
   if sub then
@@ -101,16 +98,13 @@ local function vitest_json__3eitems(data, _anchor)
       else
         fail_msg = nil
       end
-      table.insert(
-        items,
-        {
-          filename = suite.name,
-          lnum = (loc.line or 1),
-          col = (loc.column or 1),
-          type = qtype,
-          text = (glyph .. " " .. name .. dur .. (fail_msg or "")),
-        }
-      )
+      table.insert(items, {
+        filename = suite.name,
+        lnum = (loc.line or 1),
+        col = (loc.column or 1),
+        type = qtype,
+        text = (glyph .. " " .. name .. dur .. (fail_msg or "")),
+      })
     end
   end
   return items
