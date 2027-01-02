@@ -1,4 +1,8 @@
 [{1 "folke/flash.nvim" :enabled false}
+ ;; mini.ai binds il/in/al/an/i{letter}/a{letter} on every char, which makes
+ ;; `i` in visual wait a full timeoutlen before resolving. Textobject prefixes
+ ;; are t/s here; mini.ai is not needed.
+ {1 "nvim-mini/mini.ai" :enabled false}
  ;; dashboard "S" restores the last session
  {1 "folke/persistence.nvim" :enabled true}
  {1 "LazyVim/LazyVim"}

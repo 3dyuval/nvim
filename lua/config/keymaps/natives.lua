@@ -1,15 +1,26 @@
 -- [nfnl] fnl/config/keymaps/natives.fnl
 local map = vim.keymap.set
-local function _1_()
-  local function _2_()
+local _local_1_ = require("config.keymaps.register")
+local very_lazy = _local_1_["very-lazy"]
+local function _2_()
+  for _, lhs in ipairs({ "an", "in" }) do
+    for _0, mode in ipairs({ "x", "o" }) do
+      pcall(vim.keymap.del, mode, lhs)
+    end
+  end
+  return nil
+end
+very_lazy(_2_)
+local function _3_()
+  local function _4_()
     vim.cmd("nohlsearch")
     vim.cmd("diffupdate")
     vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
     return vim.cmd("mode")
   end
-  return map("n", "<C-l>", _2_, { desc = "Redraw / clear search / clear multicursors" })
+  return map("n", "<C-l>", _4_, { desc = "Redraw / clear search / clear multicursors" })
 end
-vim.schedule(_1_)
+vim.schedule(_3_)
 map({ "n", "x" }, "gX", "X", { desc = "Delete before cursor" })
 map({ "n", "x" }, "gK", "K", { desc = "Lookup keyword" })
 map({ "n", "x" }, "gh", "K", { desc = "Lookup keyword" })
@@ -38,7 +49,7 @@ local function add_attribute()
       attr = attr:parent()
     end
     local _, _0, ter, tec = tag:range()
-    local function _3_()
+    local function _5_()
       if attr then
         local _1, _2, aer, aec = attr:range()
         return { aer, aec }
@@ -46,9 +57,9 @@ local function add_attribute()
         return { ter, (tec - 1) }
       end
     end
-    local _let_4_ = _3_()
-    local row = _let_4_[1]
-    local col = _let_4_[2]
+    local _let_6_ = _5_()
+    local row = _let_6_[1]
+    local col = _let_6_[2]
     vim.api.nvim_buf_set_text(0, row, col, row, col, { " " })
     vim.api.nvim_win_set_cursor(0, { (row + 1), (col + 1) })
     return vim.cmd("startinsert")

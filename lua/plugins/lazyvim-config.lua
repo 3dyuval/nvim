@@ -17,6 +17,7 @@ end
 local function _5_() end
 return {
   { "folke/flash.nvim", enabled = false },
+  { "nvim-mini/mini.ai", enabled = false },
   { "folke/persistence.nvim", enabled = true },
   { "LazyVim/LazyVim" },
   { "st-eez/osaka-jade.nvim", lazy = true },

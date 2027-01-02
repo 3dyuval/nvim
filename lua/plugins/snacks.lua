@@ -121,6 +121,12 @@ return {
         },
       },
       scope = {
+        -- Disable default textobject/jump keymaps (ii/ai/[i/]i) — they make
+        -- `i` in visual wait for timeoutlen before resolving as right-motion.
+        keys = {
+          textobject = { ii = false, ai = false },
+          jump = { ["[i"] = false, ["]i"] = false },
+        },
         enabled = function(buf)
           -- Safely get current buffer if none provided
           local bufnr = buf or vim.api.nvim_get_current_buf()

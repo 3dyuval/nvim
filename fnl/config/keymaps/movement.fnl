@@ -9,8 +9,7 @@
 (map [:n :v] :<PageDown> "<C-d>zz" {:desc "Scroll down"})
 (map [:n :v] :<PageUp> "<C-u>zz" {:desc "Scroll up"})
 (map [:n :o :x] :<M-o> :E {:desc "End of WORD forward"})
-(map :n :o "<C-o>" {:desc "Jumplist backward"})
-(map :n :O "<C-i>" {:desc "Jumplist forward"})
+;; o/O stay native (open line below/above); use <C-o>/<C-i> for jumplist.
 (map :n :gs (. (require :utils.code) :jump_to_matching_tag)
       {:desc "Jump to matching tag"})
 (map :n "]s" "]s" {:desc "Next misspelled word"})
@@ -32,80 +31,24 @@
 (map :n "[q" (trouble-or-quickfix :prev vim.cmd.cprev)
       {:desc "Previous Trouble/Quickfix Item"})
 
-;; SPEC.md Layer 2 G2 — structural movement = capital HAEI (treewalk).
-;; H/I skip folded targets: closed fold = opaque.
-;; dir (left/right); if in a closed fold,
-;; then next sibling (down); repeat till unfolded or stuck.
-(fn treewalk-skip-folded [dir]
-  (fn []
-    (let [tw (require :treewalker)
-          origin (vim.api.nvim_win_get_cursor 0)]
-      ((. tw dir))
-      ;; if `down` in the same fold (no progress),
-      ;; then stuck — restore origin.
-      (var guard 50)
-      (var stuck false)
-      (while (and (not stuck) (> guard 0)
-                  (not= (vim.fn.foldclosed (vim.fn.line ".")) -1))
-        (set guard (- guard 1))
-        (let [fold-start (vim.fn.foldclosed (vim.fn.line "."))]
-          (tw.down)
-          (when (= (vim.fn.foldclosed (vim.fn.line ".")) fold-start)
-            (set stuck true))))
-      (when (or stuck (= guard 0))
-        (vim.api.nvim_win_set_cursor 0 origin)))))
-(map :n :H (treewalk-skip-folded :left)
-      {:desc "Treewalk out (skip folded)" :silent true})
-(map :n :I (treewalk-skip-folded :right)
-      {:desc "Treewalk in (skip folded)" :silent true})
-;; SPEC.md Layer 2 G2b — fold-walk: Alt+H/I fold + walk together.
-;;   <M-h> close enclosing fold, then out.
-;;   <M-i> open enclosing fold, then in.
-;; fold on enclosing node's START LINE, not cursor line — stable in block.
-(fn goto-enclosing-node-start []
-  ;; cursor to first line of nearest multi-line ancestor (foldable block).
-  ;; if no treesitter node, then false.
-  (if (not (pcall vim.treesitter.get_parser 0))
-      false
-      (let [node (vim.treesitter.get_node)]
-        (if (not node)
-            false
-            (do
-              (var block nil)
-              (var iter node)
-              (while (and iter (not block))
-                (let [(sr _ er _) (iter:range)]
-                  (if (> er sr)
-                      (set block iter)
-                      (set iter (iter:parent)))))
-              (when block
-                (let [(sr sc) (block:range)]
-                  (vim.api.nvim_win_set_cursor 0 [(+ sr 1) sc])))
-              (not= block nil))))))
-(map :n :<M-h>
-      (fn []
-        (when (goto-enclosing-node-start)
-          (pcall vim.cmd "normal! zc"))
-        ((. (require :treewalker) :left)))
-      {:desc "Close enclosing fold + treewalk out" :silent true})
-(map :n :<M-i>
-      (fn []
-        (when (goto-enclosing-node-start)
-          (pcall vim.cmd "normal! zo"))
-        ((. (require :treewalker) :right)))
-      {:desc "Open enclosing fold + treewalk in" :silent true})
-(map :n :E
-      ;; SPEC.md Layer 2 G2a — prev sibling; if row unchanged, then out.
-      (fn []
-        (when (pcall vim.treesitter.get_parser 0)
-          (let [tw (require :treewalker)
-                row (vim.fn.line ".")]
-            (tw.move_up)
-            (when (= row (vim.fn.line "."))
-              (tw.move_out)))))
-      {:desc "Treewalk prev sibling (else out)" :silent true})
-(map :n :A "<cmd>Treewalker Down<cr>"
-      {:desc "Treewalk next sibling" :silent true})
+;; TODO: re-bind treewalker to ( and ) (prev / next sibling), freeing HAEI
+;; capitals for native insert/append and screen-top. Will need to move the
+;; current ( / ) paragraph nav to another key.
+;; Treewalker bindings disabled pending rewrite — reclaims H/I/E/A and
+;; <M-h>/<M-i> so native I (insert line start), A (append end of line),
+;; E (end of WORD forward) and H (top of screen) work again.
+
+;; `a` in normal is mapped to Down (HAEI), so native `a` (append after cursor)
+;; is unreachable. E = append after cursor.
+(map :n :E :a {:desc "Insert after cursor (append)"})
+;; (fn treewalk-skip-folded [dir] ...)
+;; (map :n :H (treewalk-skip-folded :left) ...)
+;; (map :n :I (treewalk-skip-folded :right) ...)
+;; (fn goto-enclosing-node-start [] ...)
+;; (map :n :<M-h> ...)
+;; (map :n :<M-i> ...)
+;; (map :n :E ...)
+;; (map :n :A "<cmd>Treewalker Down<cr>" ...)
 
 ;; SPEC.md Layer 2 G3 — folds = z-prefix + horizontal HAEI.
 (map :n :zh :zc {:desc "Close fold (one)" :noremap true})

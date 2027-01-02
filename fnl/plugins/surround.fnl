@@ -1,7 +1,7 @@
 ;; nvim-surround — Graphite layout. Add ys / delete ds / change cs; visual
 ;; trigger is `s` (enter visual with native v/V, select, then s). t=inner &
-;; s=around textobjects. Custom surrounds: markdown (* _ ~), ` code fences
-;; (lang prompt), treesitter finds (sf/tf/sc/tc/sp/tp/sl/tl/st/tt), and `i`
+;; l=around textobjects. Custom surrounds: markdown (* _ ~), ` code fences
+;; (lang prompt), treesitter finds (lf/tf/lc/tc/lp/tp/ll/tl/lt/tt), and `i`
 ;; for an arbitrary/tag delimiter.
 (local M {})
 
@@ -61,17 +61,17 @@
    "*" {:add ["**" "**"]}
    "_" {:add ["_" "_"]}
    "~" {:add ["~" "~"]}
-   "sf" (ts-find "@function.outer")
+   "lf" (ts-find "@function.outer")
    "tf" (ts-find "@function.inner")
-   "sc" (ts-find "@class.outer")
+   "lc" (ts-find "@class.outer")
    "tc" (ts-find "@class.inner")
-   "sp" (ts-find "@parameter.outer")
+   "lp" (ts-find "@parameter.outer")
    "tp" (ts-find "@parameter.inner")
-   "sl" (ts-find "@loop.outer")
+   "ll" (ts-find "@loop.outer")
    "tl" (ts-find "@loop.inner")
-   "ss" (ts-find "@scope")
+   "ls" (ts-find "@scope")
    "ts" (ts-find "@scope")
-   "st" (ts-find "@tag.outer")
+   "lt" (ts-find "@tag.outer")
    "tt" (ts-find "@tag.inner")
    "i" {:add custom-delimiter}}
   ;; Single alias: b = any bracket. Adds tight (opening chars: ysiwb -> (hello));

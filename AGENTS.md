@@ -6,7 +6,7 @@ See `.claude/skills/nvim-config/SKILL.md` for full context.
 
 ### Quick Reference
 
-**Layout:** HAEI navigation (H=left, A=down, E=up, I=right), T=inner, S=around
+**Layout:** HAEI navigation (H=left, A=down, E=up, I=right), T=inner, L=around
 
 **Before commits:**
 ```bash

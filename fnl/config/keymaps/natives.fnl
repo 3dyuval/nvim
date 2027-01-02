@@ -1,4 +1,13 @@
 (local map vim.keymap.set)
+(local {: very-lazy} (require :config.keymaps.register))
+
+;; Nvim 0.12 defaults bind an/in (and ]a/[a siblings) in x/o to treesitter
+;; "select parent/child node" — they make `i` in visual wait a whole
+;; timeoutlen before resolving to right-motion. Remove them.
+(very-lazy (fn []
+             (each [_ lhs (ipairs [:an :in])]
+               (each [_ mode (ipairs [:x :o])]
+                 (pcall vim.keymap.del mode lhs)))))
 
 ;; LazyVim maps <C-l> to window-right, clobbering Neovim 0.13's native <C-l>
 ;; (redraw / clear search / clear multicursors). It loads keymaps on VeryLazy,
@@ -34,7 +43,7 @@
 
 ;; x is the real cut operator (into the unnamed register), so a delete goes to
 ;; the void but a cut is still available. As an operator it takes any motion or
-;; text object: xtw cut inner word, xs( cut around parens, xx cut line, etc.
+;; text object: xtw cut inner word, xl( cut around parens, xx cut line, etc.
 (map [:n :x] :x :d {:desc "Cut (into register)"})
 (map :n :xx :dd {:desc "Cut line (into register)"})
 (map [:n :x] :X :D {:desc "Cut to EOL (into register)"})

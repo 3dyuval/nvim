@@ -153,16 +153,16 @@ P3: Keys that kitty also binds reach nvim only through the IS_NVIM rules in
 ## Text objects and operators
 
 ```
-t = inner (native i)    s = around (native a)         (o, x)
-r stays native (replace single char)
+t = inner (native i)    l = around (native a)         (o, x)
+r stays native (replace single char); s stays native (substitute char)
 ```
 
 ```
-O1: t and s take every native object: tw, s(, tp, s". td/sd and tD/sD are
-    aliases for word and WORD. t`/s` select a fenced code block.
+O1: t and l take every native object: tw, l(, tp, l". td/ld and tD/lD are
+    aliases for word and WORD. t`/l` select a fenced code block.
     (fnl/config/keymaps/textobjects.fnl)                                [HOLDS]
 O2: Treesitter objects use the same prefixes: f function, c class,
-    p parameter, l loop, t tag, a attribute; se is a self-closing tag.
+    p parameter, l loop, t tag, a attribute; le is a self-closing tag.
     (fnl/treesitter/textobjects.fnl)                                    [HOLDS]
 O3: d and c discard the text. x is the cut operator and fills the register:
     xtw, xx, and X to the end of the line. Pasting over a selection keeps the
@@ -210,7 +210,7 @@ B2: j in visual mode still moves down, from a LazyVim default.         [BROKEN]
 |---|---|
 | `fnl/config/keymaps.fnl` | Entry point and load order |
 | `fnl/config/keymaps/movement.fnl` | Layers 1 and 2, most of Layer 3, buffer keys |
-| `fnl/config/keymaps/textobjects.fnl` | `t`/`s` objects |
+| `fnl/config/keymaps/textobjects.fnl` | `t`/`l` objects |
 | `fnl/config/keymaps/natives.fnl` | Cut, delete and paste; native commands moved to `g` |
 | `fnl/config/keymaps/insert.fnl` | Ways into insert mode |
 | `fnl/config/keymaps/register.fnl` | `register` for leader groups, `very-lazy` helpers |

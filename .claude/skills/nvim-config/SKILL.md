@@ -19,8 +19,9 @@ Capitals `H` `A` `E` `I` walk the syntax tree in the same directions.
 
 ### Text Objects (operator-pending and visual)
 - `t` = inner (native `i`), e.g. `dtw`
-- `s` = around (native `a`), e.g. `ds(`
+- `l` = around (native `a`), e.g. `dl(`
 - `r` stays native (replace single char)
+- `s` stays native (substitute char)
 
 Verify any binding against the running instance (`verbose nmap <key>` via
 nvim-mcp) before relying on it — the layout has changed over time.
