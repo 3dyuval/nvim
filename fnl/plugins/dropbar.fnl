@@ -7,8 +7,14 @@
            (local dropbar (require :dropbar))
            (local default-enable (. (require :dropbar.configs) :opts :bar :enable))
            (local excluded-ft {:kulala_ui true :kulala_openapi true})
+           (fn source-win-unlocked? []
+             (let [(_ menu) (next _G.dropbar.menus)
+                   win (and menu (. (menu:root) :prev_win))]
+               (not (and win
+                         (vim.api.nvim_win_is_valid win)
+                         (. vim.wo win :winfixbuf)))))
            (dropbar.setup
-             {:sources {}
+             {:sources {:path {:preview source-win-unlocked?}}
               :bar {:enable (fn [buf win extra]
                               (and (not (. excluded-ft (. (. vim.bo buf) :filetype)))
                                    (default-enable buf win extra)))
